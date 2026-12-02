@@ -252,10 +252,10 @@
  },
  "pilot_checks": {
   "taiwan": {
-   "ratio": 5.2534,
-   "ratio30": 2.6985,
+   "ratio": 5.2471,
+   "ratio30": 2.6953,
    "required": 1.075,
-   "p_sufficient": 0.7862,
+   "p_sufficient": 0.786,
    "window": [
     [
      0,
@@ -264,10 +264,10 @@
    ]
   },
   "indpak": {
-   "ratio": 1.6257,
-   "ratio30": 1.6257,
+   "ratio": 1.6073,
+   "ratio30": 1.6073,
    "required": 1.0,
-   "p_sufficient": 0.596,
+   "p_sufficient": 0.5938,
    "window": [
     [
      0,
@@ -276,10 +276,10 @@
    ]
   },
   "korea": {
-   "ratio": 0.1361,
-   "ratio30": 0.1361,
+   "ratio": 0.1247,
+   "ratio30": 0.1247,
    "required": 1.0,
-   "p_sufficient": 0.1594,
+   "p_sufficient": 0.149,
    "window": []
   }
  },

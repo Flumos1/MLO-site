@@ -3,7 +3,7 @@
  "kind": "country",
  "license": "CC BY 4.0",
  "attribution": "ИВМ Ланчестера–Осипова, https://flumos1.github.io/MLO-site/",
- "generated": "2026-11-21",
+ "generated": "2026-12-02",
  "iso3": "SWE",
  "data": {
   "pilot40": {
@@ -12,11 +12,11 @@
    "name_en": "Sweden",
    "set": "pilot40",
    "rank": 18,
-   "ivm": 40.11,
-   "ivm_autonomous": 39.05,
-   "p5": 37.04,
-   "p50": 40.25,
-   "p95": 42.96,
+   "ivm": 40.16,
+   "ivm_autonomous": 39.11,
+   "p5": 37.08,
+   "p50": 40.33,
+   "p95": 43.0,
    "rank_lo": 14,
    "rank_hi": 23,
    "coverage": 0.974,
@@ -24,7 +24,7 @@
    "nuclear_class": 0,
    "lambda": 4.5,
    "pillars": {
-    "GRD": 46.04,
+    "GRD": 46.06,
     "AIR": 31.82,
     "NAV": 17.99,
     "STR": 1.43,
@@ -32,7 +32,7 @@
     "PER": 47.91,
     "ECO": 51.76,
     "IND": 42.94,
-    "LOG": 35.98,
+    "LOG": 36.6,
     "GEO": 50.15,
     "ALL": 56.89,
     "GOV": 60.12

@@ -3,7 +3,7 @@
  "kind": "country",
  "license": "CC BY 4.0",
  "attribution": "ИВМ Ланчестера–Осипова, https://flumos1.github.io/MLO-site/",
- "generated": "2026-11-21",
+ "generated": "2026-12-02",
  "iso3": "IRN",
  "data": {
   "pilot40": {
@@ -12,11 +12,11 @@
    "name_en": "Iran",
    "set": "pilot40",
    "rank": 16,
-   "ivm": 41.06,
-   "ivm_autonomous": 44.11,
-   "p5": 38.71,
-   "p50": 41.45,
-   "p95": 44.23,
+   "ivm": 41.11,
+   "ivm_autonomous": 44.16,
+   "p5": 38.74,
+   "p50": 41.48,
+   "p95": 44.27,
    "rank_lo": 13,
    "rank_hi": 20,
    "coverage": 0.968,
@@ -24,7 +24,7 @@
    "nuclear_class": 1,
    "lambda": 5.44,
    "pillars": {
-    "GRD": 56.58,
+    "GRD": 56.59,
     "AIR": 41.54,
     "NAV": 28.37,
     "STR": 8.84,
@@ -32,7 +32,7 @@
     "PER": 60.61,
     "ECO": 39.55,
     "IND": 32.87,
-    "LOG": 54.77,
+    "LOG": 55.4,
     "GEO": 65.55,
     "ALL": 9.37,
     "GOV": 53.16
