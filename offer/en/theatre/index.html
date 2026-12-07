@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theatre Risk Monitor — demo</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem("ivm-flash-theme") || localStorage.getItem("ivm-theme");
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root{
+    --bg:#07090d; --panel:#0d1219; --panel2:#111926; --line:#1e2a38;
+    --ink:#e9eef6; --muted:#8395a9; --dim:#5d6c7e;
+    --accent:#59e0ff; --lime:#c6f24e; --amber:#ffb340; --warn:#ff6b57;
+    --on-accent:#04212b; --on-lime:#16210a; --on-amber:#2a1a02; --on-warn:#2a0a06;
+    --glow1:rgba(89,224,255,.09); --glow2:rgba(198,242,78,.06);
+    --range:rgba(89,224,255,.22); --stamp-bg:rgba(255,107,87,.05);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme:dark;
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
+    --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
+    --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
+    --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
+    --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
+    --range:rgba(11,127,158,.18); --stamp-bg:rgba(179,56,42,.05);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
+      --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
+      --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
+      --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
+      --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
+      --range:rgba(11,127,158,.18); --stamp-bg:rgba(179,56,42,.05);
+      color-scheme:light;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 15% -10%, var(--glow1), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, var(--glow2), transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .sheet{max-width:1120px;margin:0 auto;padding:24px 20px 56px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:34px;height:34px;border:1px solid var(--accent);border-radius:6px;position:relative;
+    box-shadow:0 0 18px var(--range) inset;flex:none}
+  .mark::before,.mark::after{content:"";position:absolute;background:var(--lime)}
+  .mark::before{left:7px;right:7px;top:16px;height:2px;transform:rotate(-24deg)}
+  .mark::after{left:16px;top:7px;bottom:7px;width:2px;transform:rotate(24deg);opacity:.55}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  .brand h1{margin:5px 0 0;font-size:19px;letter-spacing:.01em}
+  .stamp{border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:7px 10px;
+    font:600 10px/1.25 var(--mono);letter-spacing:.14em;text-transform:uppercase;max-width:260px;text-align:center;
+    transform:rotate(-1.2deg);background:var(--stamp-bg)}
+  .bar-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .nav{display:flex;gap:14px;flex-wrap:wrap;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .nav a{color:var(--muted)} .nav a:hover,.nav a[aria-current]{color:var(--accent)}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+  .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);
+    padding:7px 10px;cursor:pointer;letter-spacing:.06em}
+  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
+  .seg button:hover{color:var(--accent)}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel2),transparent 70%),var(--panel);
+    border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.65}
+  .card.lime::before{background:var(--lime)} .card.amber::before{background:var(--amber)}
+  .card.warn::before{background:var(--warn)}
+  .card h2{margin:0 0 12px;font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .card p{margin:0 0 10px}
+  .lead{font-size:17px;line-height:1.45}
+  .note{font-size:12.5px;color:var(--muted)}
+  .bar{height:9px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);position:relative;margin:12px 0 6px}
+  .bar .range{position:absolute;top:0;bottom:0;background:var(--range);border-left:1px solid var(--accent);border-right:1px solid var(--accent)}
+  .bar .point{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--lime);border-radius:2px}
+  .scale{display:flex;justify-content:space-between;font:500 10px/1 var(--mono);color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font:500 12.5px/1.4 var(--mono)}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  td.r,th.r{text-align:right}
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px}
+  .foot p{margin:0 0 6px}
+  .theatre-title{font:700 22px/1.1 var(--mono);color:var(--ink);margin:0 0 4px}
+  .theatre-sub{font:500 11px/1.4 var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px}
+  .sides-row{display:flex;gap:16px;margin:0 0 14px;flex-wrap:wrap}
+  .side{flex:1;min-width:140px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:10px 14px}
+  .side .slabel{font:600 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 4px}
+  .side .sname{font:600 13px/1.4 var(--mono);color:var(--ink)}
+  .side .scountries{font:500 11px/1.4 var(--mono);color:var(--muted);margin-top:3px}
+  .ratio-row{display:flex;align-items:flex-end;gap:16px;margin:0 0 8px}
+  .ratio-num{font:700 48px/1 var(--mono);letter-spacing:-.03em}
+  .ratio-num.adv-b{color:var(--warn)}
+  .ratio-unit{font:600 11px/1.3 var(--mono);color:var(--muted);padding-bottom:6px}
+  .interval{font:600 13px/1.4 var(--mono);color:var(--accent);margin:0 0 8px}
+  .interp{font-size:13.5px;color:var(--ink);margin:0 0 6px}
+  .badge{display:inline-block;padding:3px 9px;border-radius:3px;font:700 9px/1.6 var(--mono);
+    letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--warn);
+    color:var(--warn);background:var(--stamp-bg);margin:0 0 14px}
+  .log-badge{display:inline-block;padding:3px 8px;border-radius:3px;font:700 9px/1.6 var(--mono);
+    letter-spacing:.12em;text-transform:uppercase}
+  .log-medium{border:1px solid var(--amber);color:var(--amber);background:rgba(255,179,64,.06)}
+  .scenario-tag{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--amber);border:1px solid var(--amber);border-radius:3px;padding:1px 5px;white-space:nowrap}
+  .audit-row{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;
+    font:500 12px/1.6 var(--mono);color:var(--muted)}
+  .audit-row b{color:var(--ink);font-weight:600}
+  .limit-list{margin:10px 0 0;padding-left:20px;font-size:13px;color:var(--muted);line-height:1.6}
+  .limit-list li{margin:0 0 4px}
+  .section-sep{margin:28px 0 16px;border:0;border-top:2px solid var(--line)}
+  @media print{
+    body{background:#fff;color:#111}
+    .card{background:#fff;border-color:#ccc}
+    .card::before{display:none}
+    .stamp{color:#b33;border-color:#b33}
+    a{color:#111}
+    .ratio-num{color:#111}
+    .bar-nav,.tools{display:none}
+  }
+</style>
+</head>
+<body data-href-ru="../index.html" data-href-en="index.html">
+<div class="sheet">
+
+  <!-- header -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div>
+        <div class="kicker">THEATRE / demo</div>
+        <h1>Theatre Risk Monitor</h1>
+      </div>
+    </div>
+    <div class="stamp">RESEARCH_ONLY<br>Not a forecast</div>
+  </div>
+
+  <!-- navigation -->
+  <div class="bar-nav">
+    <nav class="nav" aria-label="Sections">
+      <a href="../../en/index.html">Home</a>
+      <a href="../../en/dossier/index.html">Dossier</a>
+      <a href="../../en/scenario/index.html">Scenarios</a>
+      <a href="../../en/flash/index.html">Flash</a>
+      <a href="../../en/lab/index.html">Lab</a>
+      <a href="../../en/monitor/index.html">Monitor</a>
+      <a href="index.html" aria-current="page">Theatres</a>
+    </nav>
+    <div class="tools">
+      <span class="seg" id="theme-switch" role="group" aria-label="Light / Dark">
+        <button type="button" data-theme-set="light">Light</button>
+        <button type="button" data-theme-set="dark">Dark</button>
+      </span>
+      <span class="seg" id="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-set="ru">RU</button>
+        <button type="button" data-lang-set="en">EN</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- description -->
+  <div class="card lime" style="margin-bottom:16px">
+    <h2>About the Theatre Monitor</h2>
+    <p class="lead">Scenario-based assessment of the military power balance between coalitions on a theatre of operations — across three planning horizons. All figures are derived from IVM "Lanchester–Osipov" pilot dataset 2025.</p>
+    <p class="note">This is a demonstration page. Values are computed by <code>tools/theatre_monitor.py v0.1</code>. The monitor is not a forecast of combat operations, operational outcomes, or political decisions.</p>
+  </div>
+
+  <!-- RESEARCH_ONLY -->
+  <div class="card warn" style="margin-bottom:20px">
+    <h2>Status</h2>
+    <p style="font:600 13px/1.5 var(--mono);color:var(--warn)">RESEARCH_ONLY — scenario estimate of potential, not a forecast</p>
+    <p class="note">Estimates are produced by summing IVM scores across coalition members (additive approximation). Readiness parameters and horizon degradation factors are scenario assumptions. Baltic states (EST/LVA/LTU) are absent from the 40-country pilot set and are proxied by the nearest NATO allies present. Do not use for investment, insurance, or military planning decisions without independent expert review.</p>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- THEATRE 1: BALTIC -->
+  <!-- ======================================================= -->
+  <hr class="section-sep">
+  <div style="margin-bottom:12px">
+    <div class="theatre-title">Baltic Theatre</div>
+    <div class="theatre-sub">Scenario · Distance 600 km · Terrain: flat/forest · Date: 07.12.2026</div>
+  </div>
+
+  <div class="sides-row" style="margin-bottom:16px">
+    <div class="side">
+      <div class="slabel">Side A</div>
+      <div class="sname">Russia + Belarus</div>
+      <div class="scountries">RUS · BLR</div>
+    </div>
+    <div class="side">
+      <div class="slabel">Side B</div>
+      <div class="sname">NATO Eastern Flank</div>
+      <div class="scountries">POL · DEU · SWE · FIN<br><span style="font-size:10px;color:var(--warn)">EST/LVA/LTU absent from pilot40 — proxied by nearest NATO allies</span></div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:16px">
+
+    <div class="card">
+      <div class="badge">RESEARCH_ONLY</div>
+      <h2>Horizon 30 days</h2>
+      <div class="ratio-row">
+        <div class="ratio-num adv-b" aria-label="Power ratio 0.539">0.539</div>
+        <div class="ratio-unit">power ratio<br>A/B (mid)</div>
+      </div>
+      <div class="interval" aria-label="90% interval 0.361 to 0.806">90% interval: [0.361 — 0.806]</div>
+      <div class="bar" role="img" aria-label="Uncertainty interval visualisation, scale 0–2">
+        <div class="range" style="left:18%;right:59.7%"></div>
+        <div class="point" style="left:calc(27% - 1.5px)"></div>
+      </div>
+      <div class="scale"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2+</span></div>
+      <p class="interp" style="margin-top:10px">Moderate superiority B</p>
+      <p class="degrade">Horizon factor: 1.00 <span class="scenario-tag">SCENARIO</span></p>
+      <p class="note" style="margin-top:8px">Logistics risk: <span class="log-badge log-medium">MEDIUM</span></p>
+    </div>
+
+    <div class="card lime">
+      <div class="badge">RESEARCH_ONLY</div>
+      <h2>Horizon 90 days</h2>
+      <div class="ratio-row">
+        <div class="ratio-num adv-b" aria-label="Power ratio 0.512">0.512</div>
+        <div class="ratio-unit">power ratio<br>A/B (mid)</div>
+      </div>
+      <div class="interval" aria-label="90% interval 0.343 to 0.765">90% interval: [0.343 — 0.765]</div>
+      <div class="bar" role="img" aria-label="Uncertainty interval visualisation, scale 0–2">
+        <div class="range" style="left:17.15%;right:61.75%"></div>
+        <div class="point" style="left:calc(25.6% - 1.5px)"></div>
+      </div>
+      <div class="scale"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2+</span></div>
+      <p class="interp" style="margin-top:10px">Moderate superiority B</p>
+      <p class="degrade">Horizon factor: 0.95 <span class="scenario-tag">SCENARIO</span></p>
+      <p class="note" style="margin-top:8px">Logistics risk: <span class="log-badge log-medium">MEDIUM</span></p>
+    </div>
+
+    <div class="card amber">
+      <div class="badge">RESEARCH_ONLY</div>
+      <h2>Horizon 180 days</h2>
+      <div class="ratio-row">
+        <div class="ratio-num adv-b" aria-label="Power ratio 0.458">0.458</div>
+        <div class="ratio-unit">power ratio<br>A/B (mid)</div>
+      </div>
+      <div class="interval" aria-label="90% interval 0.307 to 0.685">90% interval: [0.307 — 0.685]</div>
+      <div class="bar" role="img" aria-label="Uncertainty interval visualisation, scale 0–2">
+        <div class="range" style="left:15.35%;right:65.75%"></div>
+        <div class="point" style="left:calc(22.9% - 1.5px)"></div>
+      </div>
+      <div class="scale"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2+</span></div>
+      <p class="interp" style="margin-top:10px">Moderate superiority B</p>
+      <p class="degrade">Horizon factor: 0.85 <span class="scenario-tag">SCENARIO</span></p>
+      <p class="note" style="margin-top:8px">Logistics risk: <span class="log-badge log-medium">MEDIUM</span></p>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-bottom:8px">
+    <h2>Scenario parameters — Baltic</h2>
+    <div class="audit-row">
+      <b>Side A</b><span>RUS + BLR · readiness 0.80</span>
+      <b>Side B</b><span>POL + DEU + SWE + FIN · readiness 0.85</span>
+      <b>Distance</b><span>600 km · Terrain: flat/forest</span>
+      <b>Note</b><span>EST/LVA/LTU absent from pilot40 — NATO proxied by POL+DEU+SWE+FIN; IVM interval from p5/p95 of pilot set</span>
+      <b>λ status</b><span>SCENARIO — λ=5.0, no independent source</span>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- THEATRE 2: HORMUZ -->
+  <!-- ======================================================= -->
+  <hr class="section-sep">
+  <div style="margin-bottom:12px">
+    <div class="theatre-title">Strait of Hormuz</div>
+    <div class="theatre-sub">Blockade scenario · Distance 1200 km · Terrain: maritime · Date: 07.12.2026</div>
+  </div>
+
+  <div class="sides-row" style="margin-bottom:16px">
+    <div class="side">
+      <div class="slabel">Side A</div>
+      <div class="sname">Iran</div>
+      <div class="scountries">IRN</div>
+    </div>
+    <div class="side">
+      <div class="slabel">Side B</div>
+      <div class="sname">Coalition</div>
+      <div class="scountries">USA · SAU</div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:16px">
+
+    <div class="card">
+      <div class="badge">RESEARCH_ONLY</div>
+      <h2>Horizon 30 days</h2>
+      <div class="ratio-row">
+        <div class="ratio-num adv-b" aria-label="Power ratio 0.323">0.323</div>
+        <div class="ratio-unit">power ratio<br>A/B (mid)</div>
+      </div>
+      <div class="interval" aria-label="90% interval 0.216 to 0.483">90% interval: [0.216 — 0.483]</div>
+      <div class="bar" role="img" aria-label="Uncertainty interval visualisation, scale 0–2">
+        <div class="range" style="left:10.8%;right:75.85%"></div>
+        <div class="point" style="left:calc(16.15% - 1.5px)"></div>
+      </div>
+      <div class="scale"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2+</span></div>
+      <p class="interp" style="margin-top:10px">Significant superiority B</p>
+      <p class="degrade">Horizon factor: 1.00 <span class="scenario-tag">SCENARIO</span></p>
+      <p class="note" style="margin-top:8px">Logistics risk: <span class="log-badge log-medium">MEDIUM</span></p>
+    </div>
+
+    <div class="card lime">
+      <div class="badge">RESEARCH_ONLY</div>
+      <h2>Horizon 90 days</h2>
+      <div class="ratio-row">
+        <div class="ratio-num adv-b" aria-label="Power ratio 0.307">0.307</div>
+        <div class="ratio-unit">power ratio<br>A/B (mid)</div>
+      </div>
+      <div class="interval" aria-label="90% interval 0.206 to 0.459">90% interval: [0.206 — 0.459]</div>
+      <div class="bar" role="img" aria-label="Uncertainty interval visualisation, scale 0–2">
+        <div class="range" style="left:10.3%;right:77.05%"></div>
+        <div class="point" style="left:calc(15.35% - 1.5px)"></div>
+      </div>
+      <div class="scale"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2+</span></div>
+      <p class="interp" style="margin-top:10px">Significant superiority B</p>
+      <p class="degrade">Horizon factor: 0.95 <span class="scenario-tag">SCENARIO</span></p>
+      <p class="note" style="margin-top:8px">Logistics risk: <span class="log-badge log-medium">MEDIUM</span></p>
+    </div>
+
+    <div class="card amber">
+      <div class="badge">RESEARCH_ONLY</div>
+      <h2>Horizon 180 days</h2>
+      <div class="ratio-row">
+        <div class="ratio-num adv-b" aria-label="Power ratio 0.275">0.275</div>
+        <div class="ratio-unit">power ratio<br>A/B (mid)</div>
+      </div>
+      <div class="interval" aria-label="90% interval 0.184 to 0.411">90% interval: [0.184 — 0.411]</div>
+      <div class="bar" role="img" aria-label="Uncertainty interval visualisation, scale 0–2">
+        <div class="range" style="left:9.2%;right:79.45%"></div>
+        <div class="point" style="left:calc(13.75% - 1.5px)"></div>
+      </div>
+      <div class="scale"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2+</span></div>
+      <p class="interp" style="margin-top:10px">Significant superiority B</p>
+      <p class="degrade">Horizon factor: 0.85 <span class="scenario-tag">SCENARIO</span></p>
+      <p class="note" style="margin-top:8px">Logistics risk: <span class="log-badge log-medium">MEDIUM</span></p>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-bottom:8px">
+    <h2>Scenario parameters — Hormuz</h2>
+    <div class="audit-row">
+      <b>Side A</b><span>IRN · readiness 0.80</span>
+      <b>Side B</b><span>USA + SAU · readiness 0.85</span>
+      <b>Distance</b><span>1200 km · Terrain: maritime</span>
+      <b>Note</b><span>Strait blockade scenario. Parameters are scenario assumptions, not calibrated against historical data.</span>
+      <b>λ status</b><span>SCENARIO — λ=5.0, no independent source</span>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- SUMMARY TABLE -->
+  <!-- ======================================================= -->
+  <hr class="section-sep">
+  <div class="card" style="margin-bottom:16px">
+    <h2>Summary table — 90-day horizon</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Theatre</th>
+          <th>Side A</th>
+          <th>Side B</th>
+          <th class="r">Ratio mid</th>
+          <th class="r">90% interval</th>
+          <th>Interpretation</th>
+          <th>Log. risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Baltic</td>
+          <td>RUS + BLR</td>
+          <td>POL+DEU+SWE+FIN</td>
+          <td class="r">0.512</td>
+          <td class="r">[0.343 — 0.765]</td>
+          <td>Moderate sup. B</td>
+          <td><span class="log-badge log-medium">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td>Hormuz</td>
+          <td>IRN</td>
+          <td>USA + SAU</td>
+          <td class="r">0.307</td>
+          <td class="r">[0.206 — 0.459]</td>
+          <td>Significant sup. B</td>
+          <td><span class="log-badge log-medium">MEDIUM</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">All values RESEARCH_ONLY — scenario estimates from IVM pilot40 dataset. readiness_A=0.80, readiness_B=0.85, horizon factor h90=0.95.</p>
+  </div>
+
+  <!-- limitations -->
+  <div class="card warn">
+    <h2>Limitations and warnings</h2>
+    <ul class="limit-list">
+      <li>The power ratio is a scenario estimate of <em>potential</em>, not a prediction of combat outcomes or political decisions.</li>
+      <li>The coalition calculation is <strong>additive</strong> — real alliance integration, system compatibility, and command structures are not modelled.</li>
+      <li>EST/LVA/LTU are absent from the 40-country pilot set; the Baltic scenario uses the nearest NATO allies in the set as a proxy.</li>
+      <li>Readiness and horizon_factor parameters are scenario assumptions, not measurements.</li>
+      <li>IVM measures potential, not actual readiness, current force posture, or combat effectiveness.</li>
+      <li>Nuclear deterrence, third parties, surprise, EW, and morale are not modelled.</li>
+      <li>Data are from the 2025 pilot snapshot. Current force conditions may differ substantially.</li>
+      <li>Do not use for investment, insurance, military planning, or public statements without independent verification.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <p>IVM "Lanchester–Osipov" · <a href="../../en/index.html">offer/en/index.html</a> · Contact: braimstill@gmail.com</p>
+    <p>RESEARCH_ONLY · Not a forecast · Not investment advice · tools/theatre_monitor.py v0.1</p>
+  </div>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-set]");
+    function paintTheme() {
+      var cur = root.getAttribute("data-theme") || "dark";
+      themeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur));
+      });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeSet);
+        try {
+          localStorage.setItem("ivm-flash-theme", b.dataset.themeSet);
+          localStorage.setItem("ivm-theme", b.dataset.themeSet);
+        } catch (e) {}
+        paintTheme();
+      });
+    });
+    paintTheme();
+    var langBtns = document.querySelectorAll("[data-lang-set]");
+    var curLang = document.documentElement.lang === "en" ? "en" : "ru";
+    langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
+        var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+        if (target) location.href = target;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
