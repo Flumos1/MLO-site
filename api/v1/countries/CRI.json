@@ -3,7 +3,7 @@
  "kind": "country",
  "license": "CC BY 4.0",
  "attribution": "ИВМ Ланчестера–Осипова, https://flumos1.github.io/MLO-site/",
- "generated": "2026-12-02",
+ "generated": "2026-12-07",
  "iso3": "CRI",
  "data": {
   "extended": {
@@ -36,6 +36,11 @@
     "GEO": 36.99,
     "ALL": 14.07,
     "GOV": 53.56
+   },
+   "imputation_warning": {
+    "flag": true,
+    "imputed_share": 0.331,
+    "note": "Более 10% показателей восстановлены методом импутации. Результат менее надёжен."
    }
   },
   "ext_series": {
@@ -68,6 +73,11 @@
     "GEO": 36.99,
     "ALL": 19.99,
     "GOV": 39.08
+   },
+   "imputation_warning": {
+    "flag": true,
+    "imputed_share": 0.237,
+    "note": "Более 10% показателей восстановлены методом импутации. Результат менее надёжен."
    }
   }
  }
