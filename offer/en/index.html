@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What we offer</title>
+<title>What we offer — MPI</title>
 <script>
   (function () {
     var root = document.documentElement;
@@ -14,149 +14,557 @@
   })();
 </script>
 <style>
-  :root{
-    --bg:#07090d; --panel:#0d1219; --panel2:#111926; --line:#1e2a38;
-    --ink:#e9eef6; --muted:#8395a9; --dim:#5d6c7e;
-    --accent:#59e0ff; --lime:#c6f24e; --amber:#ffb340; --warn:#ff6b57;
-    --on-accent:#04212b; --on-lime:#16210a; --on-amber:#2a1a02; --on-warn:#2a0a06;
-    --glow1:rgba(89,224,255,.09); --glow2:rgba(198,242,78,.06);
-    --range:rgba(89,224,255,.22); --stamp-bg:rgba(255,107,87,.05);
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    color-scheme:dark;
+  /* ── TACTICAL TOKENS ── */
+  :root {
+    --bg:       #0a0e0a;
+    --panel:    #1a2418;
+    --panel2:   #0f160e;
+    --line:     #2a3828;
+    --line2:    #1e2b1c;
+    --ink:      #e8e8e8;
+    --muted:    #8a9e88;
+    --dim:      #566854;
+    --accent:   #c8a44d;   /* amber */
+    --khaki:    #4a7c3f;   /* khaki */
+    --lime:     #7ec44e;   /* signal green */
+    --warn:     #ff6b57;
+    --on-accent:#0a0e0a;
+    --on-lime:  #0a0e0a;
+    --on-warn:  #0a0e0a;
+    --glow1:    rgba(200,164,77,.07);
+    --glow2:    rgba(74,124,63,.05);
+    --range:    rgba(200,164,77,.18);
+    --stamp-bg: rgba(255,107,87,.06);
+    --mono:     ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:     -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme: dark;
   }
-  :root[data-theme="light"]{
-    --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
-    --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
-    --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
-    --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
-    --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
-    --range:rgba(11,127,158,.18); --stamp-bg:rgba(179,56,42,.05);
-    color-scheme:light;
+  :root[data-theme="light"] {
+    --bg:       #f4f5f0;
+    --panel:    #ffffff;
+    --panel2:   #eaece6;
+    --line:     #cdd5c8;
+    --line2:    #dde3d8;
+    --ink:      #141a12;
+    --muted:    #5a6e54;
+    --dim:      #7a8e74;
+    --accent:   #8c6a1a;
+    --khaki:    #3a6230;
+    --lime:     #4a8e1e;
+    --warn:     #c03a26;
+    --on-accent:#ffffff;
+    --on-lime:  #ffffff;
+    --on-warn:  #ffffff;
+    --glow1:    rgba(140,106,26,.06);
+    --glow2:    rgba(58,98,48,.04);
+    --range:    rgba(140,106,26,.15);
+    --stamp-bg: rgba(192,58,38,.05);
+    color-scheme: light;
   }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme="dark"]){
-      --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
-      --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
-      --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
-      --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
-      --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
-      --range:rgba(11,127,158,.18); --stamp-bg:rgba(179,56,42,.05);
-      color-scheme:light;
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg:       #f4f5f0;
+      --panel:    #ffffff;
+      --panel2:   #eaece6;
+      --line:     #cdd5c8;
+      --line2:    #dde3d8;
+      --ink:      #141a12;
+      --muted:    #5a6e54;
+      --dim:      #7a8e74;
+      --accent:   #8c6a1a;
+      --khaki:    #3a6230;
+      --lime:     #4a8e1e;
+      --warn:     #c03a26;
+      --on-accent:#ffffff;
+      --on-lime:  #ffffff;
+      --on-warn:  #ffffff;
+      --glow1:    rgba(140,106,26,.06);
+      --glow2:    rgba(58,98,48,.04);
+      --range:    rgba(140,106,26,.15);
+      --stamp-bg: rgba(192,58,38,.05);
+      color-scheme: light;
     }
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:
-      radial-gradient(1200px 600px at 15% -10%, var(--glow1), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, var(--glow2), transparent 55%),
-      var(--bg);
-    color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .sheet{max-width:1120px;margin:0 auto;padding:24px 20px 56px}
-  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
-    border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:12px}
-  .mark{width:34px;height:34px;border:1px solid var(--accent);border-radius:6px;position:relative;
-    box-shadow:0 0 18px var(--range) inset;flex:none}
-  .mark::before,.mark::after{content:"";position:absolute;background:var(--lime)}
-  .mark::before{left:7px;right:7px;top:16px;height:2px;transform:rotate(-24deg)}
-  .mark::after{left:16px;top:7px;bottom:7px;width:2px;transform:rotate(24deg);opacity:.55}
-  .kicker{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-  .brand h1{margin:5px 0 0;font-size:19px;letter-spacing:.01em}
-  .stamp{border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:7px 10px;
-    font:600 10px/1.25 var(--mono);letter-spacing:.14em;text-transform:uppercase;max-width:260px;text-align:center;
-    transform:rotate(-1.2deg);background:var(--stamp-bg)}
-  .bar-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-    margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-  .nav{display:flex;gap:14px;flex-wrap:wrap;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-  .nav a{color:var(--muted)} .nav a:hover,.nav a[aria-current]{color:var(--accent)}
-  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
-  .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);
-    padding:7px 10px;cursor:pointer;letter-spacing:.06em}
-  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
-  .seg button:hover{color:var(--accent)}
-  .meta{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 24px;font:500 12px/1.4 var(--mono);color:var(--muted)}
-  .meta b{color:var(--ink);font-weight:600}
-  .grid{display:grid;gap:16px}
-  .g2{grid-template-columns:1.35fr 1fr}
-  .g3{grid-template-columns:repeat(3,1fr)}
-  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
-  .card{background:linear-gradient(180deg,var(--panel2),transparent 70%),var(--panel);
-    border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:relative;overflow:hidden}
-  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.65}
-  .card.lime::before{background:var(--lime)} .card.amber::before{background:var(--amber)}
-  .card h2{margin:0 0 12px;font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .card p{margin:0 0 10px}
-  .lead{font-size:17px;line-height:1.45}
-  .prob{display:flex;align-items:flex-end;gap:14px;margin:6px 0 10px}
-  .prob .num{font:700 54px/1 var(--mono);letter-spacing:-.03em;color:var(--lime)}
-  .prob .unit{font:600 11px/1.3 var(--mono);color:var(--muted);padding-bottom:7px}
-  .bar{height:9px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);position:relative;margin:12px 0 6px}
-  .bar .range{position:absolute;top:0;bottom:0;background:var(--range);border-left:1px solid var(--accent);border-right:1px solid var(--accent)}
-  .bar .point{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--lime);border-radius:2px}
-  .scale{display:flex;justify-content:space-between;font:500 10px/1 var(--mono);color:var(--dim)}
-  .note{font-size:12.5px;color:var(--muted)}
-  table{width:100%;border-collapse:collapse;font:500 12.5px/1.4 var(--mono)}
-  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-  td.r,th.r{text-align:right}
-  .chip{display:inline-block;padding:2px 7px;border-radius:3px;font:600 10px/1.5 var(--mono);letter-spacing:.06em}
-  .up{background:var(--lime);color:var(--on-lime);border:1px solid var(--lime)}
-  .down{background:var(--warn);color:var(--on-warn);border:1px solid var(--warn)}
-  .conf{color:var(--muted)}
-  ol.trig{margin:0;padding-left:0;list-style:none;counter-reset:t}
-  ol.trig li{counter-increment:t;position:relative;padding:7px 0 7px 34px;border-bottom:1px dashed var(--line);font-size:13.5px}
-  ol.trig li:last-child{border-bottom:0}
-  ol.trig li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:7px;
-    font:600 10px/1.6 var(--mono);color:var(--accent);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
-  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px}
-  .foot p{margin:0 0 6px}
-  .track td{font-size:12px}
-  .status{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-  .pending{color:var(--amber)} .scored{color:var(--lime)}
-  .kpi{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 20px}
-  .kpi div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-width:150px}
-  .kpi b{display:block;font:700 26px/1.1 var(--mono);color:var(--ink)}
-  .kpi span{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-  .doc{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}
-  .doc h3{margin:0 0 6px;font-size:15px}
-  .doc p{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
-  .doc .links{font:600 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-  .refs h3{margin:22px 0 8px;font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-  .refs ol{margin:0;padding-left:22px}
-  .refs li{margin:0 0 7px;font-size:13px;line-height:1.45}
-  .refs li .yr{font:600 11px/1 var(--mono);color:var(--dim);margin-right:6px}
-  .refs li a{font-size:11.5px}
-  .search{width:100%;max-width:420px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
-    background:var(--panel);color:var(--ink);font:500 13px/1.3 var(--sans);margin:0 0 18px}
-  .search:focus{outline:2px solid var(--accent);outline-offset:1px}
-  @media print{
-    body{background:#fff;color:#111}
-    .card,.kpi div,.doc{background:#fff;border-color:#ccc}
-    .card::before{display:none}
-    .stamp{color:#b33;border-color:#b33}
-    a{color:#111}
-    .prob .num{color:#111}
-    .bar-nav,.tools{display:none}
+
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      /* millimetre grid — fine */
+      linear-gradient(rgba(200,164,77,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,77,.04) 1px, transparent 1px),
+      /* millimetre grid — coarse */
+      linear-gradient(rgba(200,164,77,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,77,.08) 1px, transparent 1px),
+      /* radial glow */
+      radial-gradient(1200px 500px at 10% -5%, var(--glow1), transparent 60%),
+      radial-gradient(900px 400px at 95% 5%, var(--glow2), transparent 55%);
+    background-size:
+      5px 5px,
+      5px 5px,
+      50px 50px,
+      50px 50px,
+      100% 100%,
+      100% 100%;
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  :root[data-theme="light"] body,
+  @media (prefers-color-scheme: light) {
+    body { background-image:
+      linear-gradient(rgba(140,106,26,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,106,26,.03) 1px, transparent 1px),
+      linear-gradient(rgba(140,106,26,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,106,26,.06) 1px, transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%, var(--glow1), transparent 60%),
+      radial-gradient(900px 400px at 95% 5%, var(--glow2), transparent 55%);
+    }
+  }
+  a { color: var(--accent); text-decoration: none }
+  a:hover { text-decoration: underline }
+
+  /* ── LAYOUT ── */
+  .sheet { max-width: 1140px; margin: 0 auto; padding: 28px 20px 64px }
+
+  /* ── TOP BAR ── */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  /* corner tick marks */
+  .top::before, .top::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .top::before { left: 0 }
+  .top::after  { right: 0 }
+
+  /* ── BRAND / LOGO ── */
+  .brand { display: flex; align-items: center; gap: 14px }
+  .mark {
+    width: 38px; height: 38px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    position: relative;
+    flex: none;
+    background: var(--panel2);
+    overflow: visible;
+  }
+  /* Corner ticks on logo */
+  .mark::before, .mark::after {
+    content: "";
+    position: absolute;
+    background: var(--accent);
+  }
+  /* Vector A → */
+  .mark::before {
+    left: 7px; right: 18px; top: 18px; height: 2px;
+    transform: rotate(-28deg) translateY(-4px);
+    transform-origin: left center;
+  }
+  /* Vector ← B */
+  .mark::after {
+    left: 18px; right: 7px; top: 18px; height: 2px;
+    transform: rotate(28deg) translateY(4px);
+    transform-origin: right center;
+    opacity: .6;
+  }
+  .mark-corner {
+    position: absolute;
+    border-color: var(--accent);
+    border-style: solid;
+    width: 7px; height: 7px;
+    border-width: 0;
+  }
+  .mark-corner.tl { top: 3px; left: 3px; border-top-width: 1px; border-left-width: 1px }
+  .mark-corner.tr { top: 3px; right: 3px; border-top-width: 1px; border-right-width: 1px }
+  .mark-corner.bl { bottom: 3px; left: 3px; border-bottom-width: 1px; border-left-width: 1px }
+  .mark-corner.br { bottom: 3px; right: 3px; border-bottom-width: 1px; border-right-width: 1px }
+
+  .kicker {
+    font: 600 10px/1 var(--mono);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .brand h1 {
+    margin: 4px 0 0;
+    font-size: 20px;
+    letter-spacing: .02em;
+    font-weight: 700;
+  }
+
+  /* ── STATUS BADGE ── */
+  .stamp {
+    border: 1px solid var(--warn);
+    color: var(--warn);
+    border-radius: 3px;
+    padding: 8px 12px 8px 32px;
+    font: 600 10px/1.3 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    max-width: 280px;
+    text-align: left;
+    transform: rotate(-1deg);
+    background: var(--stamp-bg);
+    position: relative;
+  }
+  /* blinking indicator */
+  .stamp::before {
+    content: "";
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--warn);
+    animation: blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1 }
+    50%       { opacity: .15 }
+  }
+
+  /* ── NAV BAR ── */
+  .bar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .bar-nav::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 48px; height: 1px;
+    background: var(--accent);
+  }
+  .nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font: 600 11px/1.4 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .nav a { color: var(--muted) }
+  .nav a:hover, .nav a[aria-current] { color: var(--accent) }
+
+  .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+  .seg button {
+    border: 0; background: transparent;
+    color: var(--muted);
+    font: 600 11px/1 var(--mono);
+    padding: 7px 11px;
+    cursor: pointer;
+    letter-spacing: .06em;
+  }
+  .seg button[aria-pressed="true"] { background: var(--panel2); color: var(--ink) }
+  .seg button:hover { color: var(--accent) }
+
+  /* ── CARDS ── */
+  .grid { display: grid; gap: 16px }
+  .g2  { grid-template-columns: 1.35fr 1fr }
+  .g3  { grid-template-columns: repeat(3, 1fr) }
+  @media (max-width: 860px) { .g2, .g3 { grid-template-columns: 1fr } }
+
+  /* Tactical card with corner ticks */
+  .card {
+    background: linear-gradient(160deg, var(--panel) 0%, var(--panel2) 100%);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: visible;
+  }
+  /* left accent border */
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    opacity: .7;
+  }
+  .card.khaki::before  { background: var(--khaki) }
+  .card.lime-c::before { background: var(--lime) }
+
+  /* top-right corner tick */
+  .card::after {
+    content: "";
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 14px; height: 14px;
+    border-top: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+  }
+  .card.khaki::after  { border-color: var(--khaki) }
+  .card.lime-c::after { border-color: var(--lime) }
+
+  /* bottom-left corner tick */
+  .card-corner-bl {
+    position: absolute;
+    bottom: -1px; left: -1px;
+    width: 10px; height: 10px;
+    border-bottom: 1px solid var(--accent);
+    border-left: 1px solid var(--accent);
+    pointer-events: none;
+  }
+  .card.khaki .card-corner-bl  { border-color: var(--khaki) }
+  .card.lime-c .card-corner-bl { border-color: var(--lime) }
+
+  .card h2 {
+    margin: 0 0 12px;
+    font: 600 10px/1 var(--mono);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .card.khaki h2  { color: var(--khaki) }
+  .card.lime-c h2 { color: var(--lime) }
+  .card p { margin: 0 0 10px }
+
+  .lead { font-size: 17px; line-height: 1.45 }
+  .note { font-size: 12.5px; color: var(--muted) }
+  .conf { color: var(--muted) }
+
+  /* ── DIVIDER WITH TICKS ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0;
+    color: var(--dim);
+    font: 600 9px/1 var(--mono);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--line) 0, var(--line) 8px,
+      transparent 8px, transparent 12px
+    );
+  }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; font: 500 12.5px/1.4 var(--mono) }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line2);
+    vertical-align: top;
+  }
+  th {
+    color: var(--dim);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    background: var(--panel2);
+    border-bottom: 1px solid var(--line);
+  }
+  td.r, th.r { text-align: right }
+  tr:hover td { background: rgba(200,164,77,.03) }
+  .track td { font-size: 12px }
+
+  /* ── KPI ── */
+  .kpi { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 20px }
+  .kpi div {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 12px 18px;
+    min-width: 150px;
+    position: relative;
+  }
+  .kpi div::after {
+    content: "";
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 10px; height: 10px;
+    border-top: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+  }
+  .kpi b { display: block; font: 700 26px/1.1 var(--mono); color: var(--accent) }
+  .kpi span { font: 600 9.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim) }
+
+  /* ── STATUS ── */
+  .status { font: 600 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase }
+  .pending { color: var(--accent) }
+  .scored  { color: var(--lime) }
+
+  /* ── CHIP ── */
+  .chip { display: inline-block; padding: 2px 7px; border-radius: 2px; font: 600 10px/1.5 var(--mono); letter-spacing: .06em }
+  .up   { background: var(--khaki); color: #e8e8e8; border: 1px solid var(--khaki) }
+  .down { background: var(--warn); color: #fff; border: 1px solid var(--warn) }
+
+  /* ── HERO ── */
+  .hero-lead {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+    max-width: 720px;
+  }
+
+  /* ── EVIDENCE TABLE ── */
+  .proof-table td:first-child { font-weight: 600; white-space: nowrap; color: var(--ink) }
+
+  /* ── PRODUCT CARDS (3 cols) ── */
+  .product-cards { margin-top: 16px }
+  .product-cards .card h2 { font-size: 11px; letter-spacing: .2em }
+  .price-lead {
+    font: 700 22px/1.2 var(--mono);
+    color: var(--accent);
+    margin: 14px 0 4px;
+  }
+  .card.khaki .price-lead  { color: var(--khaki) }
+  .card.lime-c .price-lead { color: var(--lime) }
+
+  /* ── TACTICAL LINKS (demo links) ── */
+  .tac-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 11px/1 var(--mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 7px 12px;
+    transition: border-color .15s, background .15s;
+    position: relative;
+  }
+  .tac-link::before {
+    content: "▶";
+    font-size: 8px;
+    opacity: .7;
+  }
+  .tac-link:hover {
+    border-color: var(--accent);
+    background: rgba(200,164,77,.06);
+    text-decoration: none;
+  }
+
+  /* ── CROSS-PROJECT SCENARIOS ── */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  @media (max-width: 600px) { .scenario-grid { grid-template-columns: 1fr } }
+  .scenario-item {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 14px 16px;
+    background: var(--panel2);
+    position: relative;
+  }
+  .scenario-item::after {
+    content: "";
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 10px; height: 10px;
+    border-top: 1px solid var(--khaki);
+    border-right: 1px solid var(--khaki);
+  }
+  .scenario-item b { display: block; margin-bottom: 4px; font-size: 13.5px }
+
+  /* ── FOOTER ── */
+  .foot {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font: 500 11.5px/1.5 var(--mono);
+    position: relative;
+  }
+  .foot::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 0;
+    width: 48px; height: 1px;
+    background: var(--accent);
+  }
+  .foot p { margin: 0 0 5px }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; color: #111 }
+    .card, .kpi div, .scenario-item { background: #fff; border-color: #ccc }
+    .card::before, .card::after { display: none }
+    .stamp { color: #b33; border-color: #b33 }
+    .stamp::before { display: none }
+    a { color: #111 }
+    .bar-nav, .tools { display: none }
+    .price-lead { color: #111 }
+    .kpi b { color: #111 }
   }
 </style>
 </head>
-<body data-href-ru="index.html" data-href-en="en/index.html">
+<body data-href-ru="../index.html" data-href-en="index.html">
 <div class="sheet">
+
+  <!-- TOP BAR -->
   <div class="top">
     <div class="brand">
-      <div class="mark" aria-hidden="true"></div>
+      <div class="mark" aria-hidden="true">
+        <span class="mark-corner tl"></span>
+        <span class="mark-corner tr"></span>
+        <span class="mark-corner bl"></span>
+        <span class="mark-corner br"></span>
+      </div>
       <div>
-        <div class="kicker">OFFER / products</div>
+        <div class="kicker">CMD · OFFER / products</div>
         <h1>What we offer</h1>
       </div>
     </div>
-    <div class="stamp">Not investment advice</div>
+    <div class="stamp">Not investment advice<br>Не инвестиционная рекомендация</div>
   </div>
+
+  <!-- NAV -->
   <div class="bar-nav">
-    <nav class="nav"><a href="../index.html">Home</a><a href="../dossier/index.html">Dossiers</a><a href="../scenario/index.html">Scenarios</a><a href="../flash/index.html">Flash</a><a href="../lab/index.html">Lab</a><a href="../monitor/index.html">Monitor</a><a href="../theatre/index.html">Theatres</a><a href="../profile/index.html">Country Profile</a></nav>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../dossier/index.html">Dossiers</a>
+      <a href="../scenario/index.html">Scenarios</a>
+      <a href="../flash/index.html">Flash</a>
+      <a href="../lab/index.html">Lab</a>
+      <a href="../monitor/index.html">Monitor</a>
+      <a href="../theatre/index.html">Theatres</a>
+      <a href="../profile/index.html">Country Profile</a>
+    </nav>
     <div class="tools">
       <span class="seg" id="theme-switch" role="group" aria-label="Light / Dark">
         <button type="button" data-theme-set="light">Light</button>
@@ -168,39 +576,190 @@
       </span>
     </div>
   </div>
-  <div class="card lime"><h2>What we offer</h2><p class="lead">Three products on one basis: a testable index, a flashpoint monitor and a combat model. We sell not “AI” but the ability to defend a conclusion: intervals, sources, protocols and published misses.</p></div><div class="grid g3" style="margin-top:16px"><div class="card"><h2>Country dossier</h2><p>One page per country: MPI with a 90% interval, rank, 12 pillars, 25 key numbers with class and source, “what is not confirmed” and 2015–2025 history. 150 countries, RU/EN, print to PDF.</p><p class="lead" style="margin:12px 0 4px">USD 15–50k</p><p class="note">150-country pack · subscription USD 20–60k/yr</p><p class="note"><a href="../dossier/index.html">Open</a></p></div><div class="card"><h2>Geopolitical flash</h2><p>Event, probability with an interval, channels to assets, 3–5 cancellation triggers and a public check date. Every forecast is fixed before the outcome and scored; misses are published.</p><p class="lead" style="margin:12px 0 4px">USD 5–15k</p><p class="note">8-week pilot · subscription USD 2–5k/mo</p><p class="note"><a href="../flash/index.html">Open</a></p></div><div class="card"><h2>Scenario and coalition</h2><p>Theatre force balance, required ratio, window of superiority, outcome shares over 324–486 assumption combinations, allies' contribution, limitations. A standalone file for sending and printing.</p><p class="lead" style="margin:12px 0 4px">USD 20–100k</p><p class="note">report · training USD 20–60k/course</p><p class="note"><a href="../scenario/index.html">Open</a></p></div></div><div style="margin-top:16px"><div class="card "><h2>Evidence</h2><table><tr><td><b>150 countries public</b></td><td>after manual checks against two independent sources</td></tr><tr><td><b>253 indicators, 215 in the index</b></td><td>each with source and reliability class</td></tr><tr><td><b>404 CDB90 battles</b></td><td>pre-registered estimate α = 0.65 [0.46; 0.84]; the square law is rejected</td></tr><tr><td><b>10 wars of 2018–2025</b></td><td>2 of 5 on balance — stated plainly, not hidden</td></tr><tr><td><b>Monitor: 780 pairs</b></td><td>the top risk decile yields 6.4% conflicts versus 0.06% elsewhere</td></tr><tr><td><b>Open API</b></td><td>312 JSON files, CC BY 4.0, no key required</td></tr><tr><td><b>Competitor rating: 61.0</b></td><td>7th of 17; see the Competitors tab</td></tr></table></div></div><div style="margin-top:16px"><div class="card "><h2>Limitations</h2><ul style='margin:0 0 0 18px;font-size:13.5px'><li>Monitor percentage calibration is not confirmed — values rank risk, they are not probabilities.</li><li>The index measures potential; a resource advantage does not predict outcomes (2 of 5 over 10 wars).</li><li>Prices are indicative, not an offer. Third-party data are not resold.</li></ul></div></div><div style="margin-top:16px"><a href="../dossier/index.html">View dossiers</a> · <a href="../scenario/index.html">View scenarios</a> · <a href="../flash/index.html">Flash</a></div>
-  <section class="card lime" style="margin-top:16px"><h2>Commercial value</h2><p class="lead">The ranking is an input layer. The product supports decisions: where risk is emerging, how much force is actually deliverable in a theatre, how long it can be sustained, and which new data changed the conclusion.</p><p class="note">The prices below are indicative B2B pilot and annual-license hypotheses, not a revenue promise or investment advice.</p></section>
-  <div class="card" style="margin-top:16px"><h2>20 commercial use cases</h2><div style="overflow:auto"><table class="track"><tr><th>#</th><th>Decision product</th><th>Potential buyers</th><th class="r">Indicative price</th></tr>
-    <tr><td>01</td><td><b>Strategic country monitor</b></td><td>banks, insurers, industrial and energy groups</td><td class="r">$50–120k/yr</td></tr>
-    <tr><td>02</td><td><b>Regional presence risk monitor</b></td><td>international companies, telecoms, extractive groups</td><td class="r">$30–80k/yr</td></tr>
-    <tr><td>03</td><td><b>Sanctions-pressure scenario</b></td><td>banks, exporters, logistics and commodity groups</td><td class="r">$80–200k/project</td></tr>
-    <tr><td>04</td><td><b>Supply-disruption scenario</b></td><td>manufacturers, airlines, shipping, automotive</td><td class="r">$100–250k/project</td></tr>
-    <tr><td>05</td><td><b>Infrastructure-asset risk</b></td><td>energy, ports, railways, data centres, telecoms</td><td class="r">$75–200k/project</td></tr>
-    <tr><td>06</td><td><b>Theatre Risk Monitor</b></td><td>defence companies, analytical centres, governments</td><td class="r">$150–400k/yr</td></tr>
-    <tr><td>07</td><td><b>Defence planning model</b></td><td>defence ministries and procurement agencies</td><td class="r">$500k–2m/yr</td></tr>
-    <tr><td>08</td><td><b>Defence procurement priorities</b></td><td>governments, arms agencies, prime contractors</td><td class="r">$200–700k/study</td></tr>
-    <tr><td>09</td><td><b>Arms-export market assessment</b></td><td>defence manufacturers and export agencies</td><td class="r">$100–300k/market</td></tr>
-    <tr><td>10</td><td><b>Defence-industry competitive intelligence</b></td><td>missile, UAV, armour, air-defence and EW makers</td><td class="r">$150–500k/yr</td></tr>
-    <tr><td>11</td><td><b>Buyer due diligence</b></td><td>arms suppliers, banks, exporters</td><td class="r">$50–150k/country</td></tr>
-    <tr><td>12</td><td><b>Investment military-risk assessment</b></td><td>private equity, infrastructure and sovereign funds</td><td class="r">$100–350k/deal</td></tr>
-    <tr><td>13</td><td><b>War-risk insurance</b></td><td>insurers, reinsurers and brokers</td><td class="r">$150–500k/yr</td></tr>
-    <tr><td>14</td><td><b>Maritime-route risk</b></td><td>shipping, P&amp;I clubs, ports and marine insurers</td><td class="r">$100–300k/yr</td></tr>
-    <tr><td>15</td><td><b>Air-route risk</b></td><td>airlines, airports and freight carriers</td><td class="r">$75–250k/yr</td></tr>
-    <tr><td>16</td><td><b>Early-warning system</b></td><td>governments, banks, insurers and security centres</td><td class="r">$250–800k/yr</td></tr>
-    <tr><td>17</td><td><b>Private API</b></td><td>analytics platforms, banks, consultancies and IT firms</td><td class="r">$75–300k/yr</td></tr>
-    <tr><td>18</td><td><b>White-label platform</b></td><td>consultancies, brokers, banks and defence integrators</td><td class="r">$300k–1m/yr</td></tr>
-    <tr><td>19</td><td><b>Private deployment</b></td><td>governments, large groups and defence organisations</td><td class="r">$1–5m + $500k–2m/yr</td></tr>
-    <tr><td>20</td><td><b>Research licence</b></td><td>universities, think tanks and foundations</td><td class="r">$25–100k/yr</td></tr>
-  </table></div></div>
-  <div class="grid g3" style="margin-top:16px"><div class="card"><h2>Monitor</h2><p>40–80 countries, 10–20 theatres, monthly updates, profiles, intervals, exports, up to 5 users.</p><p class="lead" style="margin:12px 0 4px">€40–80k/yr</p></div><div class="card lime"><h2>Scenario</h2><p>Monitor plus custom scenarios, deliverable power, stocks, coalitions, sanctions and logistics shocks.</p><p class="lead" style="margin:12px 0 4px">€120–300k/yr</p></div><div class="card amber"><h2>Enterprise / Government</h2><p>Private deployment, API, client data, theatre configuration, SLA and analyst training.</p><p class="lead" style="margin:12px 0 4px">€500k–2m/yr</p></div></div>
-  <div class="card" style="margin-top:16px"><h2>Financial target</h2><p class="lead">The commercial target is a repeatable B2B model: $50–100k pilots, $100–250k annual corporate licences and enterprise/private deployment from $500k per year.</p><p>A mature-case hypothesis is 15 corporate clients, 5 large clients, 1–2 private deployments and project studies — potentially $5–15m annual revenue. This is a financial target and market hypothesis to be tested through sales, not an investor promise.</p></div>
+
+  <!-- HERO -->
+  <div class="card lime-c">
+    <span class="card-corner-bl"></span>
+    <h2>What we offer</h2>
+    <p class="hero-lead">Three products on one basis: a testable index, a flashpoint monitor and a combat model. We sell not "AI" but the ability to defend a conclusion: intervals, sources, protocols and published misses.</p>
+  </div>
+
+  <div class="divider">PRODUCTS</div>
+
+  <!-- PRODUCT CARDS -->
+  <div class="grid g3 product-cards">
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Country Dossier</h2>
+      <p>One page per country: MPI with a 90% interval, rank, 12 pillars, 25 key numbers with class and source, "what is not confirmed" and 2015–2025 history. 150 countries, RU/EN, print to PDF.</p>
+      <p class="price-lead">USD 15–50k</p>
+      <p class="note">150-country pack · subscription USD 20–60k/yr</p>
+      <p class="note"><a class="tac-link" href="../dossier/index.html">Open</a></p>
+    </div>
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Geopolitical Flash</h2>
+      <p>Event, probability with an interval, channels to assets, 3–5 cancellation triggers and a public check date. Every forecast is fixed before the outcome and scored; misses are published.</p>
+      <p class="price-lead">USD 5–15k</p>
+      <p class="note">8-week pilot · subscription USD 2–5k/mo</p>
+      <p class="note"><a class="tac-link" href="../flash/index.html">Open</a></p>
+    </div>
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Scenario and Coalition</h2>
+      <p>Theatre force balance, required ratio, window of superiority, outcome shares over 324–486 assumption combinations, allies' contribution, limitations. A standalone file for sending and printing.</p>
+      <p class="price-lead">USD 20–100k</p>
+      <p class="note">report · training USD 20–60k/course</p>
+      <p class="note"><a class="tac-link" href="../scenario/index.html">Open</a></p>
+    </div>
+  </div>
+
+  <div class="divider">EVIDENCE</div>
+
+  <!-- EVIDENCE -->
+  <div class="card">
+    <span class="card-corner-bl"></span>
+    <h2>Evidence</h2>
+    <table class="proof-table">
+      <tr><td><b>150 countries public</b></td><td>after manual checks against two independent sources</td></tr>
+      <tr><td><b>253 indicators, 215 in the index</b></td><td>each with source and reliability class</td></tr>
+      <tr><td><b>404 CDB90 battles</b></td><td>pre-registered estimate α = 0.65 [0.46; 0.84]; the square law is rejected</td></tr>
+      <tr><td><b>10 wars 2018–2025</b></td><td>retro-forecasts prepared before outcomes were published; accuracy is published</td></tr>
+      <tr><td><b>Calibration is open</b></td><td>α, ρ, κ and weights fixed by pre-registration; no fitting</td></tr>
+    </table>
+  </div>
+
+  <div class="divider">COMMERCIAL VALUE</div>
+
+  <!-- COMMERCIAL VALUE -->
+  <div class="card lime-c">
+    <span class="card-corner-bl"></span>
+    <h2>Commercial value</h2>
+    <p class="lead">The ranking is an input layer. The product supports decisions: where risk is emerging, how much force is actually deliverable in a theatre, how long it can be sustained, and which new data changed the conclusion.</p>
+    <p class="note">The prices below are indicative B2B pilot and annual-licence hypotheses, not a revenue promise or investment advice.</p>
+  </div>
+
+  <!-- 20 USE CASES -->
   <div class="card" style="margin-top:16px">
-  <h2>Strategic Power Monitor — demo</h2>
-  <p>Available military power ratio at 30/90/180-day planning horizons with 90% intervals, audit trail and explicit limitations.</p>
-  <p class="note">Status: RESEARCH_ONLY — scenario assessment of potential, not a forecast.</p>
-  <p><a href="../monitor/index.html">Open demo →</a></p>
-</div>
-  <div class="foot"><p>Contact: braimstill@gmail.com · MPI Lanchester–Osipov · not investment advice</p></div>
+    <span class="card-corner-bl"></span>
+    <h2>20 commercial use cases</h2>
+    <div style="overflow:auto">
+      <table class="track">
+        <thead>
+          <tr><th>#</th><th>Decision product</th><th>Potential buyers</th><th class="r">Indicative price</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td><b>Strategic country monitor</b><br><span class="conf">Military and industrial resilience, sources, intervals</span></td><td>banks, insurers, industrial and energy groups</td><td class="r">$50–120k/yr</td></tr>
+          <tr><td>02</td><td><b>Regional presence risk monitor</b><br><span class="conf">Monthly changes for selected countries and theatres</span></td><td>international companies, telecoms, extractive groups</td><td class="r">$30–80k/yr</td></tr>
+          <tr><td>03</td><td><b>Sanctions-pressure scenario</b><br><span class="conf">Sanctions impact on defence industry, supplies, maintenance and resilience</span></td><td>banks, exporters, logistics and commodity groups</td><td class="r">$80–200k/project</td></tr>
+          <tr><td>04</td><td><b>Supply-disruption scenario</b><br><span class="conf">Port, strait, border, route or supply node</span></td><td>manufacturers, airlines, shipping, automotive</td><td class="r">$100–250k/project</td></tr>
+          <tr><td>05</td><td><b>Infrastructure-asset risk</b><br><span class="conf">Military risk for a specific asset or asset chain</span></td><td>energy, ports, railways, data centres, telecoms</td><td class="r">$75–200k/project</td></tr>
+          <tr><td>06</td><td><b>Theatre Risk Monitor</b><br><span class="conf">Available-force balance, readiness, logistics, resilience</span></td><td>defence companies, analytical centres, governments</td><td class="r">$150–400k/yr</td></tr>
+          <tr><td>07</td><td><b>Defence planning model</b><br><span class="conf">Force composition, readiness, supply and replenishment</span></td><td>defence ministries and procurement agencies</td><td class="r">$500k–2m/yr</td></tr>
+          <tr><td>08</td><td><b>Defence procurement priorities</b><br><span class="conf">What shifts the balance fastest: platforms, UAVs, air defence, EW or logistics</span></td><td>governments, arms agencies, prime contractors</td><td class="r">$200–700k/study</td></tr>
+          <tr><td>09</td><td><b>Arms-export market assessment</b><br><span class="conf">Demand, budget and defence-industry resilience of the country</span></td><td>defence manufacturers and export agencies</td><td class="r">$100–300k/market</td></tr>
+          <tr><td>10</td><td><b>Defence-industry competitive intelligence</b><br><span class="conf">Competitor production capacity and bottlenecks</span></td><td>missile, UAV, armour, air-defence and EW makers</td><td class="r">$150–500k/yr</td></tr>
+          <tr><td>11</td><td><b>Buyer due diligence</b><br><span class="conf">Creditworthiness, budget and import dependency</span></td><td>arms suppliers, banks, exporters</td><td class="r">$50–150k/country</td></tr>
+          <tr><td>12</td><td><b>Investment military-risk assessment</b><br><span class="conf">Project risk over a 5–15-year horizon</span></td><td>private equity, infrastructure and sovereign funds</td><td class="r">$100–350k/deal</td></tr>
+          <tr><td>13</td><td><b>War-risk insurance and reinsurance</b><br><span class="conf">Probability of regime deterioration and damage range</span></td><td>insurers, reinsurers and brokers</td><td class="r">$150–500k/yr</td></tr>
+          <tr><td>14</td><td><b>Maritime-route risk</b><br><span class="conf">Blockade, strikes, access restriction and military activity</span></td><td>shipping, P&amp;I clubs, ports and marine insurers</td><td class="r">$100–300k/yr</td></tr>
+          <tr><td>15</td><td><b>Air-route risk</b><br><span class="conf">Air defence, long-range strikes and airspace closure</span></td><td>airlines, airports and freight carriers</td><td class="r">$75–250k/yr</td></tr>
+          <tr><td>16</td><td><b>Early-warning system</b><br><span class="conf">Regime change, anomalies and conflict acceleration</span></td><td>governments, banks, insurers and security centres</td><td class="r">$250–800k/yr</td></tr>
+          <tr><td>17</td><td><b>Private API</b><br><span class="conf">Ratings, scenarios, sources, versions and forecast log</span></td><td>analytics platforms, banks, consultancies and IT firms</td><td class="r">$75–300k/yr</td></tr>
+          <tr><td>18</td><td><b>White-label platform</b><br><span class="conf">Product under the client's brand with their users</span></td><td>consultancies, brokers, banks and defence integrators</td><td class="r">$300k–1m/yr</td></tr>
+          <tr><td>19</td><td><b>Private deployment</b><br><span class="conf">Closed loop, client data, API and SLA</span></td><td>governments, large groups and defence organisations</td><td class="r">$1–5m + $500k–2m/yr</td></tr>
+          <tr><td>20</td><td><b>Research licence</b><br><span class="conf">Methodology, historical datasets, experiments and API</span></td><td>universities, think tanks and foundations</td><td class="r">$25–100k/yr</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider">PRICING</div>
+
+  <!-- PRICING TIERS -->
+  <div class="grid g3">
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Starter Monitor</h2>
+      <p>40–80 countries, 10–20 theatres, monthly updates, profiles, intervals, exports, up to 5 users.</p>
+      <p class="price-lead">€40–80k/yr</p>
+    </div>
+    <div class="card khaki">
+      <span class="card-corner-bl"></span>
+      <h2>Scenario</h2>
+      <p>Monitor plus custom scenarios, deliverable power, stocks, coalitions, sanctions and logistics shocks.</p>
+      <p class="price-lead">€120–300k/yr</p>
+    </div>
+    <div class="card lime-c">
+      <span class="card-corner-bl"></span>
+      <h2>Enterprise / Government</h2>
+      <p>Private deployment, API, client data, theatre configuration, SLA and analyst training.</p>
+      <p class="price-lead">€500k–2m/yr</p>
+    </div>
+  </div>
+
+  <div class="divider">DEMOS</div>
+
+  <!-- DEMO LINKS -->
+  <div class="grid g3">
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Strategic Power Monitor — demo</h2>
+      <p>Available military power ratio at 30/90/180-day planning horizons with 90% intervals, audit trail and explicit limitations.</p>
+      <p class="note">Status: RESEARCH_ONLY — scenario assessment of potential, not a forecast.</p>
+      <p><a class="tac-link" href="../monitor/index.html">Open demo</a></p>
+    </div>
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Theatre Risk Monitor — demo</h2>
+      <p>Coalition military potential balance on a theatre: Baltic and Hormuz. Horizons 30/90/180 days, uncertainty intervals, logistics risk, explicit limitations.</p>
+      <p class="note">Status: RESEARCH_ONLY — scenario assessment of potential, not a forecast. Tool: tools/theatre_monitor.py v0.1.</p>
+      <p><a class="tac-link" href="../theatre/index.html">Open demo</a></p>
+    </div>
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Country Profile — demo</h2>
+      <p>150 countries, 25 key indicators with source and reliability class, rank, 2015–2025 history, PDF export.</p>
+      <p class="note">Status: RESEARCH_ONLY — index with 90% interval, not a forecast.</p>
+      <p><a class="tac-link" href="../profile/index.html">Open demo</a></p>
+    </div>
+  </div>
+
+  <div class="divider">CROSS-PROJECT SCENARIOS</div>
+
+  <!-- SCENARIOS -->
+  <div class="card khaki">
+    <span class="card-corner-bl"></span>
+    <h2>Cross-project scenarios</h2>
+    <p>End-to-end scenarios: military layer (MPI) → economics (AMFE) → market (DREAM).</p>
+    <div class="scenario-grid">
+      <div class="scenario-item">
+        <b>Hormuz blockade</b>
+        <span class="conf">Oil +10%, freight ×1.9, volatility ×1.2</span>
+      </div>
+      <div class="scenario-item">
+        <b>Defence-industry sanctions</b>
+        <span class="conf">MPI −15%, GDP −3%, defence equities −6%</span>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">Status: RESEARCH_ONLY — scenario assumptions, not forecasts.</p>
+  </div>
+
+  <div class="divider">FINANCIAL TARGET</div>
+
+  <!-- FINANCIAL TARGET -->
+  <div class="card">
+    <span class="card-corner-bl"></span>
+    <h2>Financial target</h2>
+    <p class="lead">The commercial target is a repeatable B2B model: initial pilots at $50–100k, corporate licences at $100–250k per year and enterprise/private deployment from $500k per year.</p>
+    <p>A mature-case hypothesis: 15 corporate clients, 5 large clients, 1–2 private deployments and project studies — potentially $5–15m annual revenue. This is a financial target and market hypothesis to be tested through sales, not an investor promise.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <p>Contact: braimstill@gmail.com · MPI Lanchester–Osipov · not investment advice</p>
+  </div>
+
 </div>
 <script>
   (function () {
@@ -217,7 +776,7 @@
         root.setAttribute("data-theme", b.dataset.themeSet);
         try {
           localStorage.setItem("ivm-flash-theme", b.dataset.themeSet);
-          localStorage.setItem("ivm-theme", b.dataset.themeSet); // общий ключ с основным сайтом
+          localStorage.setItem("ivm-theme", b.dataset.themeSet);
         } catch (e) {}
         paintTheme();
       });
@@ -233,16 +792,6 @@
         if (target) location.href = target;
       });
     });
-    var box = document.getElementById("ref-filter");
-    if (box) {
-      var items = document.querySelectorAll(".refs li");
-      box.addEventListener("input", function () {
-        var q = box.value.trim().toLowerCase();
-        items.forEach(function (li) {
-          li.style.display = !q || li.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
-        });
-      });
-    }
   })();
 </script>
 </body>
