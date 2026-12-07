@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategic Power Monitor — demo</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem("ivm-flash-theme") || localStorage.getItem("ivm-theme");
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root{
+    --bg:#07090d; --panel:#0d1219; --panel2:#111926; --line:#1e2a38;
+    --ink:#e9eef6; --muted:#8395a9; --dim:#5d6c7e;
+    --accent:#59e0ff; --lime:#c6f24e; --amber:#ffb340; --warn:#ff6b57;
+    --on-accent:#04212b; --on-lime:#16210a; --on-amber:#2a1a02; --on-warn:#2a0a06;
+    --glow1:rgba(89,224,255,.09); --glow2:rgba(198,242,78,.06);
+    --range:rgba(89,224,255,.22); --stamp-bg:rgba(255,107,87,.05);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme:dark;
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
+    --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
+    --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
+    --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
+    --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
+    --range:rgba(11,127,158,.18); --stamp-bg:rgba(179,56,42,.05);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
+      --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
+      --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
+      --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
+      --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
+      --range:rgba(11,127,158,.18); --stamp-bg:rgba(179,56,42,.05);
+      color-scheme:light;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 15% -10%, var(--glow1), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, var(--glow2), transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .sheet{max-width:1120px;margin:0 auto;padding:24px 20px 56px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:34px;height:34px;border:1px solid var(--accent);border-radius:6px;position:relative;
+    box-shadow:0 0 18px var(--range) inset;flex:none}
+  .mark::before,.mark::after{content:"";position:absolute;background:var(--lime)}
+  .mark::before{left:7px;right:7px;top:16px;height:2px;transform:rotate(-24deg)}
+  .mark::after{left:16px;top:7px;bottom:7px;width:2px;transform:rotate(24deg);opacity:.55}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  .brand h1{margin:5px 0 0;font-size:19px;letter-spacing:.01em}
+  .stamp{border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:7px 10px;
+    font:600 10px/1.25 var(--mono);letter-spacing:.14em;text-transform:uppercase;max-width:260px;text-align:center;
+    transform:rotate(-1.2deg);background:var(--stamp-bg)}
+  .bar-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .nav{display:flex;gap:14px;flex-wrap:wrap;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .nav a{color:var(--muted)} .nav a:hover,.nav a[aria-current]{color:var(--accent)}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+  .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);
+    padding:7px 10px;cursor:pointer;letter-spacing:.06em}
+  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
+  .seg button:hover{color:var(--accent)}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel2),transparent 70%),var(--panel);
+    border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.65}
+  .card.lime::before{background:var(--lime)} .card.amber::before{background:var(--amber)}
+  .card.warn::before{background:var(--warn)}
+  .card h2{margin:0 0 12px;font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .card p{margin:0 0 10px}
+  .lead{font-size:17px;line-height:1.45}
+  .note{font-size:12.5px;color:var(--muted)}
+  .bar{height:9px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);position:relative;margin:12px 0 6px}
+  .bar .range{position:absolute;top:0;bottom:0;background:var(--range);border-left:1px solid var(--accent);border-right:1px solid var(--accent)}
+  .bar .point{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--lime);border-radius:2px}
+  .scale{display:flex;justify-content:space-between;font:500 10px/1 var(--mono);color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font:500 12.5px/1.4 var(--mono)}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  td.r,th.r{text-align:right}
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px}
+  .foot p{margin:0 0 6px}
+  .pair-label{font:700 22px/1.1 var(--mono);color:var(--ink);margin:0 0 4px}
+  .pair-sub{font:500 11px/1.4 var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px}
+  .ratio-row{display:flex;align-items:flex-end;gap:16px;margin:0 0 8px}
+  .ratio-num{font:700 48px/1 var(--mono);letter-spacing:-.03em;color:var(--lime)}
+  .ratio-unit{font:600 11px/1.3 var(--mono);color:var(--muted);padding-bottom:6px}
+  .interval{font:600 13px/1.4 var(--mono);color:var(--accent);margin:0 0 8px}
+  .interp{font-size:13.5px;color:var(--ink);margin:0 0 6px}
+  .degrade{font:600 12px/1.4 var(--mono);color:var(--amber);margin:0}
+  .badge{display:inline-block;padding:3px 9px;border-radius:3px;font:700 9px/1.6 var(--mono);
+    letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--warn);
+    color:var(--warn);background:var(--stamp-bg);margin:0 0 14px}
+  .audit-row{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;
+    font:500 12px/1.6 var(--mono);color:var(--muted)}
+  .audit-row b{color:var(--ink);font-weight:600}
+  .scenario-tag{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--amber);border:1px solid var(--amber);border-radius:3px;padding:1px 5px;white-space:nowrap}
+  .limit-list{margin:10px 0 0;padding-left:20px;font-size:13px;color:var(--muted);line-height:1.6}
+  .limit-list li{margin:0 0 4px}
+  @media print{
+    body{background:#fff;color:#111}
+    .card{background:#fff;border-color:#ccc}
+    .card::before{display:none}
+    .stamp{color:#b33;border-color:#b33}
+    a{color:#111}
+    .ratio-num{color:#111}
+    .bar-nav,.tools{display:none}
+  }
+</style>
+</head>
+<body data-href-ru="../index.html" data-href-en="index.html">
+<div class="sheet">
+
+  <!-- header -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div>
+        <div class="kicker">MONITOR / demo</div>
+        <h1>Strategic Power Monitor</h1>
+      </div>
+    </div>
+    <div class="stamp">RESEARCH_ONLY<br>Not a forecast</div>
+  </div>
+
+  <!-- navigation -->
+  <div class="bar-nav">
+    <nav class="nav" aria-label="Sections">
+      <a href="../../index.html">Home</a>
+      <a href="../../dossier/index.html">Dossiers</a>
+      <a href="../../scenario/index.html">Scenarios</a>
+      <a href="../../flash/index.html">Flash</a>
+      <a href="../../lab/index.html">Lab</a>
+      <a href="index.html" aria-current="page">Monitor</a>
+    </nav>
+    <div class="tools">
+      <span class="seg" id="theme-switch" role="group" aria-label="Light / Dark">
+        <button type="button" data-theme-set="light">Light</button>
+        <button type="button" data-theme-set="dark">Dark</button>
+      </span>
+      <span class="seg" id="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-set="ru">RU</button>
+        <button type="button" data-lang-set="en">EN</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- description -->
+  <div class="card lime" style="margin-bottom:16px">
+    <h2>About the monitor</h2>
+    <p class="lead">A scenario-based assessment of the military power ratio for a pair of states across three planning horizons. All figures are scenario estimates derived from open-data MPI Lanchester–Osipov.</p>
+    <p class="note">This is a demonstration page with hardcoded values. The monitor is not a forecast of combat operations, operational outcomes, or political decisions.</p>
+  </div>
+
+  <!-- RESEARCH_ONLY warning -->
+  <div class="card warn" style="margin-bottom:20px">
+    <h2>Status</h2>
+    <p style="font:600 13px/1.5 var(--mono);color:var(--warn)">RESEARCH_ONLY — scenario assessment of potential, not a forecast</p>
+    <p class="note">Estimates are produced by the Lanchester–Osipov combat model with α&nbsp;=&nbsp;1.0 (model choice, not a measurement). Pre-registered parameter estimate α&nbsp;=&nbsp;0.65&nbsp;[0.46;&nbsp;0.84]. The wide confidence interval reflects genuine uncertainty, not a calculation error. Do not use for investment, insurance, or military-planning decisions without independent expert review.</p>
+  </div>
+
+  <!-- pair and horizons -->
+  <div style="margin-bottom:12px">
+    <div class="pair-label">Russia / Ukraine</div>
+    <div class="pair-sub">Pair RUS / UKR · Eastern European theatre · Calculation date: 07 Dec 2026</div>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:20px">
+
+    <!-- 30 days -->
+    <div class="card">
+      <div class="badge">RESEARCH_ONLY</div>
+      <h2>Horizon 30 days</h2>
+      <div class="ratio-row">
+        <div class="ratio-num" aria-label="Power ratio 1.72">1.72</div>
+        <div class="ratio-unit">power<br>ratio (mid)</div>
+      </div>
+      <div class="interval" aria-label="90 percent interval 1.08 to 2.74">90% interval: [1.08 — 2.74]</div>
+      <div class="bar" role="img" aria-label="Uncertainty interval visualisation">
+        <div class="range" style="left:27%;right:31.5%"></div>
+        <div class="point" style="left:calc(43% - 1.5px)"></div>
+      </div>
+      <div class="scale"><span>0</span><span>1</span><span>2</span><span>3</span><span>4+</span></div>
+      <p class="interp" style="margin-top:10px">Moderate superiority A</p>
+      <p class="degrade">Degradation over horizon: −2% <span class="scenario-tag">SCENARIO</span></p>
+    </div>
+
+    <!-- 90 days -->
+    <div class="card lime">
+      <div class="badge">RESEARCH_ONLY</div>
+      <h2>Horizon 90 days</h2>
+      <div class="ratio-row">
+        <div class="ratio-num" aria-label="Power ratio 1.68">1.68</div>
+        <div class="ratio-unit">power<br>ratio (mid)</div>
+      </div>
+      <div class="interval" aria-label="90 percent interval 0.95 to 2.98">90% interval: [0.95 — 2.98]</div>
+      <div class="bar" role="img" aria-label="Uncertainty interval visualisation">
+        <div class="range" style="left:23.75%;right:25.5%"></div>
+        <div class="point" style="left:calc(42% - 1.5px)"></div>
+      </div>
+      <div class="scale"><span>0</span><span>1</span><span>2</span><span>3</span><span>4+</span></div>
+      <p class="interp" style="margin-top:10px">Moderate superiority A</p>
+      <p class="degrade">Degradation over horizon: −5% <span class="scenario-tag">SCENARIO</span></p>
+    </div>
+
+    <!-- 180 days -->
+    <div class="card amber">
+      <div class="badge">RESEARCH_ONLY</div>
+      <h2>Horizon 180 days</h2>
+      <div class="ratio-row">
+        <div class="ratio-num" aria-label="Power ratio 1.51">1.51</div>
+        <div class="ratio-unit">power<br>ratio (mid)</div>
+      </div>
+      <div class="interval" aria-label="90 percent interval 0.74 to 3.08">90% interval: [0.74 — 3.08]</div>
+      <div class="bar" role="img" aria-label="Uncertainty interval visualisation">
+        <div class="range" style="left:18.5%;right:23%"></div>
+        <div class="point" style="left:calc(37.75% - 1.5px)"></div>
+      </div>
+      <div class="scale"><span>0</span><span>1</span><span>2</span><span>3</span><span>4+</span></div>
+      <p class="interp" style="margin-top:10px">Weak superiority A / uncertain</p>
+      <p class="degrade">Degradation over horizon: −12% <span class="scenario-tag">SCENARIO</span></p>
+    </div>
+
+  </div>
+
+  <!-- key parameters table -->
+  <div class="card" style="margin-bottom:16px">
+    <h2>Key scenario parameters</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Value</th>
+          <th>Status</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>α (Lanchester exponent)</td>
+          <td>1.0</td>
+          <td><span class="scenario-tag">MODEL CHOICE</span></td>
+          <td>MPI config.py; pre-registered est. 0.65 [0.46; 0.84]</td>
+        </tr>
+        <tr>
+          <td>λ (combat effectiveness RUS)</td>
+          <td>5.0</td>
+          <td><span class="scenario-tag">SCENARIO</span></td>
+          <td>scenario assumption</td>
+        </tr>
+        <tr>
+          <td>Readiness RUS</td>
+          <td>0.85</td>
+          <td><span class="scenario-tag">SCENARIO</span></td>
+          <td>scenario assumption</td>
+        </tr>
+        <tr>
+          <td>Readiness UKR</td>
+          <td>0.78</td>
+          <td><span class="scenario-tag">SCENARIO</span></td>
+          <td>scenario assumption</td>
+        </tr>
+        <tr>
+          <td>MPI RUS (pilot slice)</td>
+          <td>62.4</td>
+          <td><span style="font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime)">MEASURED</span></td>
+          <td>data/pilot/, year before war</td>
+        </tr>
+        <tr>
+          <td>MPI UKR (pilot slice)</td>
+          <td>36.3</td>
+          <td><span style="font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime)">MEASURED</span></td>
+          <td>data/pilot/, year before war</td>
+        </tr>
+        <tr>
+          <td>MC iterations</td>
+          <td>10,000</td>
+          <td><span style="font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">CHOSEN</span></td>
+          <td>core/lanmil/mc.py</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- audit trail -->
+  <div class="card" style="margin-bottom:16px">
+    <h2>Audit Trail — sources and protocol</h2>
+    <div class="audit-row">
+      <b>Model</b>
+      <span>MPI Lanchester–Osipov 2025, core/lanmil/ (battle, mc, coalition)</span>
+
+      <b>Data</b>
+      <span>data/pilot/ — 40 countries, 253 indicators; year-before-war slice, no future leakage</span>
+
+      <b>Validation</b>
+      <span>404 CDB90 battles, 10 wars 2018–2025; validation2.json</span>
+
+      <b>AUC (force size)</b>
+      <span>0.125 — force size does not predict outcome better than chance. This is a finding, not a bug.</span>
+
+      <b>Calculation date</b>
+      <span>07 Dec 2026</span>
+
+      <b>Version</b>
+      <span>MPI 2025 · git HEAD · prototype/offer/monitor/</span>
+
+      <b>Status</b>
+      <span style="color:var(--warn);font-weight:600">RESEARCH_ONLY — scenario assessment of potential, not a forecast of combat operations or outcomes</span>
+    </div>
+  </div>
+
+  <!-- limitations -->
+  <div class="card warn">
+    <h2>Limitations and warnings</h2>
+    <ul class="limit-list">
+      <li>The power ratio is a scenario estimate of <em>potential</em>, not a prediction of combat outcomes or political decisions.</li>
+      <li>α&nbsp;=&nbsp;1.0 is a model choice (linear Lanchester law). Pre-registered estimate: 0.65&nbsp;[0.46;&nbsp;0.84]. The wide interval is not resolved.</li>
+      <li>Parameters λ and readiness are scenario assumptions, not measurements. Results are sensitive to their values.</li>
+      <li>Data reflect the year preceding the active conflict phase. Current force posture may differ substantially.</li>
+      <li>The model does not account for: surprise, intelligence, morale, logistical bottlenecks, political constraints, or third parties.</li>
+      <li>Do not use for investment, insurance, military-planning, or public-statement purposes without independent verification.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <p>MPI Lanchester–Osipov · <a href="../../index.html">offer/index.html</a> · Contact: braimstill@gmail.com</p>
+    <p>RESEARCH_ONLY · Not a forecast · Not investment advice</p>
+  </div>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-set]");
+    function paintTheme() {
+      var cur = root.getAttribute("data-theme") || "dark";
+      themeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur));
+      });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeSet);
+        try {
+          localStorage.setItem("ivm-flash-theme", b.dataset.themeSet);
+          localStorage.setItem("ivm-theme", b.dataset.themeSet);
+        } catch (e) {}
+        paintTheme();
+      });
+    });
+    paintTheme();
+    var langBtns = document.querySelectorAll("[data-lang-set]");
+    var curLang = document.documentElement.lang === "en" ? "en" : "ru";
+    langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
+        var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+        if (target) location.href = target;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
