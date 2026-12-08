@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Литература и источники — ИВМ «Ланчестер–Осипов»</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem("ivm-flash-theme") || localStorage.getItem("ivm-theme");
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg:#0a0e0a;--panel:#1a2418;--panel2:#0f160e;--line:#2a3828;--line2:#1e2b1c;
+    --ink:#e8e8e8;--muted:#8a9e88;--dim:#566854;--accent:#c8a44d;--khaki:#4a7c3f;
+    --lime:#7ec44e;--warn:#ff6b57;--on-accent:#0a0e0a;--on-lime:#0a0e0a;--on-warn:#0a0e0a;
+    --glow1:rgba(200,164,77,.07);--glow2:rgba(74,124,63,.05);
+    --range:rgba(200,164,77,.18);--stamp-bg:rgba(255,107,87,.06);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme:dark;
+  }
+  :root[data-theme="light"] {
+    --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+    --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+    --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+    --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+    --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+  }
+  @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+    --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+    --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+    --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+    --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+    --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+  }}
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(200,164,77,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(200,164,77,.04) 1px,transparent 1px),
+      linear-gradient(rgba(200,164,77,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(200,164,77,.08) 1px,transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%,var(--glow1),transparent 60%),
+      radial-gradient(900px 400px at 95% 5%,var(--glow2),transparent 55%);
+    background-size:5px 5px,5px 5px,50px 50px,50px 50px,100% 100%,100% 100%;
+    color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  :root[data-theme="light"] body{
+    background-image:
+      linear-gradient(rgba(140,106,26,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,106,26,.03) 1px,transparent 1px),
+      linear-gradient(rgba(140,106,26,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,106,26,.06) 1px,transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%,var(--glow1),transparent 60%),
+      radial-gradient(900px 400px at 95% 5%,var(--glow2),transparent 55%);
+  }
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .sheet{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    padding-bottom:20px;margin-bottom:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);position:relative;}
+  .top::before,.top::after{content:"";position:absolute;bottom:-1px;width:32px;height:1px;background:var(--accent);}
+  .top::before{left:0}.top::after{right:0}
+
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:38px;height:38px;border:1px solid var(--accent);border-radius:4px;
+    position:relative;flex:none;background:var(--panel2);overflow:visible;}
+  .mark::before,.mark::after{content:"";position:absolute;background:var(--accent);}
+  .mark::before{left:7px;right:18px;top:18px;height:2px;transform:rotate(-28deg) translateY(-4px);transform-origin:left center;}
+  .mark::after{left:18px;right:7px;top:18px;height:2px;transform:rotate(28deg) translateY(4px);transform-origin:right center;opacity:.6;}
+  .mark-corner{position:absolute;border-color:var(--accent);border-style:solid;width:7px;height:7px;border-width:0;}
+  .mark-corner.tl{top:3px;left:3px;border-top-width:1px;border-left-width:1px}
+  .mark-corner.tr{top:3px;right:3px;border-top-width:1px;border-right-width:1px}
+  .mark-corner.bl{bottom:3px;left:3px;border-bottom-width:1px;border-left-width:1px}
+  .mark-corner.br{bottom:3px;right:3px;border-bottom-width:1px;border-right-width:1px}
+
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+  .brand h1{margin:4px 0 0;font-size:20px;letter-spacing:.02em;font-weight:700}
+
+  .stamp{border:1px solid var(--warn);color:var(--warn);border-radius:3px;
+    padding:8px 12px 8px 32px;font:600 10px/1.3 var(--mono);letter-spacing:.14em;
+    text-transform:uppercase;max-width:280px;text-align:left;
+    transform:rotate(-1deg);background:var(--stamp-bg);position:relative;}
+  .stamp::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:8px;height:8px;border-radius:50%;background:var(--warn);
+    animation:blink 1.4s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+
+  .bar-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    flex-wrap:wrap;margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line);position:relative;}
+  .bar-nav::after{content:"";position:absolute;bottom:-1px;left:0;width:48px;height:1px;background:var(--accent);}
+  .nav{display:flex;gap:16px;flex-wrap:wrap;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;}
+  .nav a{color:var(--muted)} .nav a:hover,.nav a[aria-current]{color:var(--accent)}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel);}
+  .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);padding:7px 11px;cursor:pointer;letter-spacing:.06em;}
+  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
+  .seg button:hover{color:var(--accent)}
+
+  .card{background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
+    border:1px solid var(--line);border-radius:2px;padding:20px 22px;position:relative;overflow:visible;}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.7;}
+  .card.lime::before{background:var(--lime)} .card.khaki::before{background:var(--khaki)} .card.warn::before{background:var(--warn)}
+  .card::after{content:"";position:absolute;top:-1px;right:-1px;width:14px;height:14px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);}
+  .card.lime::after{border-color:var(--lime)} .card.khaki::after{border-color:var(--khaki)} .card.warn::after{border-color:var(--warn)}
+  .card-corner-bl{position:absolute;bottom:-1px;left:-1px;width:10px;height:10px;
+    border-bottom:1px solid var(--accent);border-left:1px solid var(--accent);pointer-events:none;}
+  .card.lime .card-corner-bl{border-color:var(--lime)} .card.khaki .card-corner-bl{border-color:var(--khaki)} .card.warn .card-corner-bl{border-color:var(--warn)}
+  .card h2{margin:0 0 12px;font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+  .card.lime h2{color:var(--lime)} .card.khaki h2{color:var(--khaki)} .card.warn h2{color:var(--warn)}
+  .card p{margin:0 0 10px} .card p:last-child{margin-bottom:0}
+
+  .lead{font-size:17px;line-height:1.45}
+  .note{font-size:12.5px;color:var(--muted)}
+
+  .divider{display:flex;align-items:center;gap:10px;margin:28px 0;
+    color:var(--dim);font:600 9px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;
+    background:repeating-linear-gradient(90deg,var(--line) 0,var(--line) 8px,transparent 8px,transparent 12px);}
+
+  table{width:100%;border-collapse:collapse;font:500 12.5px/1.4 var(--mono)}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top;}
+  th{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--panel2);border-bottom:1px solid var(--line);}
+  td.r,th.r{text-align:right}
+  tr:hover td{background:rgba(200,164,77,.03)}
+
+  .tag-v{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--lime);border:1px solid var(--lime);border-radius:3px;padding:1px 6px;white-space:nowrap}
+  .tag-r{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:1px 6px;white-space:nowrap}
+  .tag-x{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--warn);border:1px solid var(--warn);border-radius:3px;padding:1px 6px;white-space:nowrap}
+
+  .ref-entry{padding:10px 0;border-bottom:1px solid var(--line2);}
+  .ref-entry:last-child{border-bottom:0}
+  .ref-num{font:700 11px/1 var(--mono);color:var(--accent);min-width:40px;display:inline-block}
+  .ref-title{font-weight:600;font-size:14px;line-height:1.4;color:var(--ink)}
+  .ref-meta{font:500 12px/1.5 var(--mono);color:var(--muted);margin-top:3px}
+  .ref-doi{font:500 11px/1 var(--mono);color:var(--dim);margin-top:4px}
+
+  .foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font:500 11.5px/1.5 var(--mono);position:relative;}
+  .foot::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:1px;background:var(--accent);}
+  .foot p{margin:0 0 5px}
+
+  @media print{
+    body{background:#fff;color:#111} .card{background:#fff;border-color:#ccc}
+    .card::before,.card::after{display:none} .stamp{color:#b33;border-color:#b33}
+    .stamp::before{display:none} a{color:#111} .bar-nav,.tools{display:none}
+  }
+</style>
+</head>
+<body data-href-ru="references.html" data-href-en="references.html">
+<div class="sheet">
+
+  <!-- шапка -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <span class="mark-corner tl"></span><span class="mark-corner tr"></span>
+        <span class="mark-corner bl"></span><span class="mark-corner br"></span>
+      </div>
+      <div>
+        <div class="kicker">CMD · REFERENCES / источники</div>
+        <h1>Литература и источники</h1>
+      </div>
+    </div>
+    <div class="stamp">RESEARCH_ONLY<br>Не является прогнозом</div>
+  </div>
+
+  <!-- навигация -->
+  <div class="bar-nav">
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="science.html">Наука</a>
+      <a href="references.html" aria-current="page">Литература</a>
+      <a href="commercial.html">Коммерция</a>
+      <a href="roadmap.html">План</a>
+      <a href="monitor/index.html">Монитор</a>
+      <a href="theatre/index.html">Театры</a>
+      <a href="profile/index.html">Профиль страны</a>
+    </nav>
+    <div class="tools">
+      <span class="seg" id="theme-switch" role="group" aria-label="Светлая / Тёмная">
+        <button type="button" data-theme-set="light">Светлая</button>
+        <button type="button" data-theme-set="dark">Тёмная</button>
+      </span>
+      <span class="seg" id="lang-switch" role="group" aria-label="Язык">
+        <button type="button" data-lang-set="ru">RU</button>
+        <button type="button" data-lang-set="en">EN</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- intro -->
+  <div class="card lime" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Принципы работы с источниками</h2>
+    <p class="lead">Используем только открытые данные, данные в публичном домене или данные с явной лицензией на аналитическое использование. Каждый показатель имеет класс достоверности (A–D), источник и год.</p>
+    <p class="note">Котировки, военные бюджеты и численность — проверяемые публичные факты, а не чья-то собственность. Лицензии источников данных проверены по страницам правообладателей (ноябрь 2026 г.).</p>
+  </div>
+
+  <div class="divider">1 — ИСТОЧНИКИ ДАННЫХ</div>
+
+  <!-- источники данных -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Статус источников — 17 групп</h2>
+    <table>
+      <thead>
+        <tr><th>Источник</th><th>Что даёт</th><th>Лицензия / статус</th><th>Класс</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SIPRI Military Expenditure Database</strong></td>
+          <td>Военные расходы 173 стран, 1949–2025</td>
+          <td><span class="tag-v">VERIFIED</span> — коммерческое по лицензии, включая рейтинги</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td><strong>IMF World Economic Outlook</strong></td>
+          <td>ВВП, рост, дефицит, долг — 190 стран</td>
+          <td><span class="tag-v">VERIFIED</span> — публичный домен МВФ</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td><strong>Correlates of War NMC v7.0</strong></td>
+          <td>6 компонентов мощи 1816–2022; исторические ряды</td>
+          <td><span class="tag-v">VERIFIED</span> — открытые исследовательские данные</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td><strong>V-Dem (Varieties of Democracy)</strong></td>
+          <td>Электоральная демократия, 180+ стран</td>
+          <td><span class="tag-v">VERIFIED</span> — CC BY, Университет Гётеборга</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td><strong>World Bank Open Data</strong></td>
+          <td>Население, урбанизация, промышленность, логистика</td>
+          <td><span class="tag-v">VERIFIED</span> — CC BY 4.0</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td><strong>EIA (U.S. Energy Information Administration)</strong></td>
+          <td>Производство и потребление энергии, нефть, газ</td>
+          <td><span class="tag-v">VERIFIED</span> — публичный домен США</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td><strong>UCDP (Uppsala Conflict Data Program)</strong></td>
+          <td>Вооружённые конфликты, GED — гибели по событиям</td>
+          <td><span class="tag-v">VERIFIED</span> — CC BY, Университет Упсалы</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td><strong>Oryx (Visually Confirmed Losses)</strong></td>
+          <td>Потери техники России и Украины с визуальным подтверждением</td>
+          <td><span class="tag-v">VERIFIED</span> — открытый OSINT, атрибуция обязательна</td>
+          <td>B</td>
+        </tr>
+        <tr>
+          <td><strong>WarSpotting</strong></td>
+          <td>Независимая верификация потерь техники</td>
+          <td><span class="tag-v">VERIFIED</span> — открытый OSINT</td>
+          <td>B</td>
+        </tr>
+        <tr>
+          <td><strong>WIN/Gallup International 2023</strong></td>
+          <td>Готовность воевать за страну, 46 стран</td>
+          <td><span class="tag-v">VERIFIED</span> — опубликованные агрегаты</td>
+          <td>C</td>
+        </tr>
+        <tr>
+          <td><strong>World Values Survey</strong></td>
+          <td>Ценности и мораль, включая P15 «воля к сопротивлению»</td>
+          <td><span class="tag-v">VERIFIED</span> — CC BY, открытый доступ</td>
+          <td>C</td>
+        </tr>
+        <tr>
+          <td><strong>Global Firepower (GFP)</strong></td>
+          <td>Техника и численность, 145 стран, 2015–2026</td>
+          <td><span class="tag-r">RISKY</span> — «повторное использование не предусмотрено», решение владельца ожидает</td>
+          <td>A/B</td>
+        </tr>
+        <tr>
+          <td><strong>IISS Military Balance</strong></td>
+          <td>171 страна, детальный состав сил</td>
+          <td><span class="tag-x">ЗАКРЫТО</span> — платная лицензия, в пилоте не используется</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>TradingView / Investing.com / Binance</strong></td>
+          <td>Котировки и ценовые данные</td>
+          <td><span class="tag-x">ОТКЛОНЕНО</span> — ограничения на коммерческое использование и публикацию</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider">2 — НАУЧНАЯ ЛИТЕРАТУРА</div>
+
+  <!-- классика -->
+  <div class="card khaki" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Основополагающие работы по Ланчестеру</h2>
+
+    <div class="ref-entry">
+      <span class="ref-num">L-01</span>
+      <div class="ref-title">Осипов М.П. Влияние численности сражающихся сторон на их потери</div>
+      <div class="ref-meta">«Военный сборник», 1915. — Независимая формулировка линейного и квадратичного законов боя с проверкой на реальных сражениях.</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">L-02</span>
+      <div class="ref-title">Lanchester F.W. Aircraft in Warfare: The Dawn of the Fourth Arm</div>
+      <div class="ref-meta">Constable, London, 1916. — Западное название «законов Ланчестера»; статьи 1914 г. о роли авиации и законах концентрации.</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">L-03</span>
+      <div class="ref-title">Helmbold R.L. Some observations on the use of Lanchester's theory for prediction</div>
+      <div class="ref-meta">Operations Research, 1964. — Обобщённая форма с параметром α; «отношение Хельмболда» и связь с исходным соотношением сил.</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">L-04</span>
+      <div class="ref-title">Engel J.H. A verification of Lanchester's law</div>
+      <div class="ref-meta">Operations Research 2(2), 1954. — Проверка квадратичного закона на битве за Иводзиму (1945); первая эмпирическая верификация.</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">L-05</span>
+      <div class="ref-title">Lucas T.W., Turkes T. Fitting Lanchester equations to the Battles of Kursk and Ardennes</div>
+      <div class="ref-meta">Naval Research Logistics 51, 2004. — Ни линейный, ни квадратичный закон не подходят хорошо; разные законы дают сопоставимое качество подгонки.</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">L-06</span>
+      <div class="ref-title">Rubio-Campillo X. et al. The ecology of Roman battles in the mid-Republican period</div>
+      <div class="ref-meta">PLOS ONE 11(3), 2016. — 1 080 сражений 1620–1905 гг., ABC-отбор: ни линейный, ни квадратичный не подходят, лучше «усталость».</div>
+    </div>
+  </div>
+
+  <!-- современные модели боя -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Современные модели боя и дроны</h2>
+
+    <div class="ref-entry">
+      <span class="ref-num">M-01</span>
+      <div class="ref-title">Atkinson M.P., Kress M., MacKay N.J. Targeting, uncertainty, and the development of effective weapons</div>
+      <div class="ref-meta">Operations Research 69(5), 2021.</div>
+      <div class="ref-doi">doi: 10.1287/opre.2020.2022</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">M-02</span>
+      <div class="ref-title">Kress M., Caulkins J.P., Feichtinger G., Grass D., Seidl A. Lanchester model for three-way combat</div>
+      <div class="ref-meta">European Journal of Operational Research 264(1), 2018. — Решение для трёх сторон; основа для дронов как третьей силы.</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">M-03</span>
+      <div class="ref-title">Randow J., Allaire D., Mastroberardino S., Luo X. Modeling drone swarms with a PDE extension of Lanchester's laws</div>
+      <div class="ref-meta">Journal of Defense Modeling and Simulation, 2026.</div>
+      <div class="ref-doi">doi: 10.1177/15485129261436073</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">M-04</span>
+      <div class="ref-title">Gogerty N. From Square Law to Swarm Law: A Drone-extended Lanchester Model across Eight Conflicts</div>
+      <div class="ref-meta">SSRN 6881358, 2026. — Гипотеза «решает глубина производства» без проверки вне выборки. Наша проверка: гипотеза не подтвердилась (протокол 061ed46).</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">M-05</span>
+      <div class="ref-title">Chung D., Jeong B. Analyzing Russia–Ukraine War Patterns Based on Lanchester Model Using SINDy</div>
+      <div class="ref-meta">Mathematics 12(6):851, 2024. — Подгонка без проверки вне выборки.</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">M-06</span>
+      <div class="ref-title">Hughes W.P. Fleet Tactics and Coastal Combat, 2nd ed.</div>
+      <div class="ref-meta">Naval Institute Press, 1995. — Залповая модель для морского боя, ПВО и ракетных ударов.</div>
+    </div>
+  </div>
+
+  <!-- валидация и данные -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Валидация, потери и воля</h2>
+
+    <div class="ref-entry">
+      <span class="ref-num">V-01</span>
+      <div class="ref-title">Radford B.J., Dai J., Stoehr N., Schein A., Fernández L., Sajid I. Estimating conflict losses and reporting biases</div>
+      <div class="ref-meta">PNAS 120(34), 2023. — Статистическая модель с поправкой на смещение источника; вывод: Россия потеряла больше личного состава.</div>
+      <div class="ref-doi">doi: 10.1073/pnas.2307372120</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">V-02</span>
+      <div class="ref-title">Watling J., Reynolds N. Tactical Developments During the Third Year of the Russo-Ukrainian War</div>
+      <div class="ref-meta">RUSI, февраль 2025. — Дроны дают ≈ 2/3 потерь России; 60–80% FPV не долетают до цели.</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">V-03</span>
+      <div class="ref-title">Berthelsen E. Innovating at the pace of relevance: the case of Ukrainian unmanned systems</div>
+      <div class="ref-meta">Defence Studies, 2026. — До цели доходит 20–40% дронов; ≈ 90% парка расходуется за год.</div>
+      <div class="ref-doi">doi: 10.1080/14702436.2026.2692416</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">V-04</span>
+      <div class="ref-title">Podobnik B., Medvidovic L., Wild D., Boccaletti S. Empirical study and model of warfare dynamics: Willingness to risk</div>
+      <div class="ref-meta">Chaos, 2025. — Мировой опрос: медиана допустимых потерь 10%. Сходится с нашим порогом воли по CDB90 (медиана 16%).</div>
+      <div class="ref-doi">doi: 10.1063/5.0277615</div>
+    </div>
+
+    <div class="ref-entry">
+      <span class="ref-num">V-05</span>
+      <div class="ref-title">Plichta M. Precise Mass in Action: Assessing Ukraine's One-Way Attack Drone Campaign</div>
+      <div class="ref-meta">RUSI Journal 170(4):42–48, 2025. — Оценка кампании дальних ударов БПЛА-камикадзе.</div>
+    </div>
+  </div>
+
+  <div class="divider">3 — ДАННЫЕ И РЕЕСТРЫ</div>
+
+  <!-- реестры данных -->
+  <div class="card khaki" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Публичные базы данных проекта</h2>
+    <table>
+      <thead><tr><th>База</th><th>Охват</th><th>Используется для</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CDB90</strong> — Combat Data Base, U.S. Army</td><td>644 сражения 1900–1991 гг.</td><td>Калибровка α, d, порог воли m*, факторы множителей</td></tr>
+        <tr><td><strong>COW NMC v7.0</strong> — Correlates of War</td><td>1816–2022, 170+ стран</td><td>Исторические ряды; сверка с CINC (Спирмен 0,67)</td></tr>
+        <tr><td><strong>UCDP GED</strong> — Georeferenced Event Dataset</td><td>1989–2025, события конфликтов</td><td>Монитор очагов, эффективность по диадам</td></tr>
+        <tr><td><strong>SIPRI Arms Transfers</strong></td><td>1950–2025, сделки по ВВТ</td><td>X-показатели (импорт/экспорт вооружений)</td></tr>
+        <tr><td><strong>Maddison Project Database</strong></td><td>ВВП на душу с 1800 г.</td><td>Эффективность по историческим данным</td></tr>
+        <tr><td><strong>FAO, USGS, ITU</strong></td><td>Продовольствие, ресурсы, связь</td><td>Столп LOG, GEO, IND — третья очередь ETL</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider">4 — ПОЧЕМУ БЕЗ ПЛАТНЫХ ЛИЦЕНЗИЙ</div>
+
+  <!-- принцип открытости -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Принцип: проверяемость требует открытости</h2>
+    <p>Если данные закрыты, читатель не может проверить вывод. Это фундаментальное противоречие с целью проекта — проверяемой аналитикой.</p>
+    <p>Три следствия этого принципа:</p>
+    <table>
+      <thead><tr><th>Правило</th><th>Что это означает</th></tr></thead>
+      <tbody>
+        <tr><td>Только открытые или public domain</td><td>Любой может воспроизвести расчёт, имея те же данные</td></tr>
+        <tr><td>Класс достоверности обязателен</td><td>Читатель видит, насколько надёжен каждый показатель</td></tr>
+        <tr><td>Оценка ИИ — только расширенная серия</td><td>Класс D явно отделён от измеренных данных класса A–C</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">Численность армий, военные бюджеты, данные о конфликтах — проверяемые публичные факты. Они не являются ничьей собственностью и публикуются правительствами, международными организациями и академическими институтами.</p>
+  </div>
+
+  <!-- что не используем -->
+  <div class="card warn">
+    <span class="card-corner-bl"></span>
+    <h2>Источники, которые не используются в пилоте</h2>
+    <table>
+      <thead><tr><th>Источник</th><th>Причина</th></tr></thead>
+      <tbody>
+        <tr><td>IISS Military Balance</td><td>Платная лицензия; нет разрешения на публикацию производных данных</td></tr>
+        <tr><td>Jane's Defence (полный)</td><td>Платная лицензия; используется только открытая часть</td></tr>
+        <tr><td>TradingView, Investing.com</td><td>ToS запрещает извлечение и публикацию данных</td></tr>
+        <tr><td>Binance, централизованные биржи</td><td>Лицензионные ограничения на перепродажу данных</td></tr>
+        <tr><td>Global Firepower (коммерческое)</td><td>«Повторное использование не предусмотрено» — решение о статусе ожидает владельца</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <p>ИВМ «Ланчестер–Осипов» · <a href="index.html">offer/index.html</a> · Контакт: braimstill@gmail.com</p>
+    <p>RESEARCH_ONLY · Не является прогнозом · Не является инвестиционной рекомендацией</p>
+  </div>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-set]");
+    function paintTheme() {
+      var cur = root.getAttribute("data-theme") || "dark";
+      themeBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur)); });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeSet);
+        try { localStorage.setItem("ivm-flash-theme", b.dataset.themeSet); localStorage.setItem("ivm-theme", b.dataset.themeSet); } catch (e) {}
+        paintTheme();
+      });
+    });
+    paintTheme();
+    var langBtns = document.querySelectorAll("[data-lang-set]");
+    var curLang = document.documentElement.lang === "en" ? "en" : "ru";
+    langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
+        var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+        if (target) location.href = target;
+      });
+    });
+  })();
+</script>
+</body>
+</html>

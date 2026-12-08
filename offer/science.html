@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наука и метод — ИВМ «Ланчестер–Осипов»</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem("ivm-flash-theme") || localStorage.getItem("ivm-theme");
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg:       #0a0e0a;
+    --panel:    #1a2418;
+    --panel2:   #0f160e;
+    --line:     #2a3828;
+    --line2:    #1e2b1c;
+    --ink:      #e8e8e8;
+    --muted:    #8a9e88;
+    --dim:      #566854;
+    --accent:   #c8a44d;
+    --khaki:    #4a7c3f;
+    --lime:     #7ec44e;
+    --warn:     #ff6b57;
+    --on-accent:#0a0e0a;
+    --on-lime:  #0a0e0a;
+    --on-warn:  #0a0e0a;
+    --glow1:    rgba(200,164,77,.07);
+    --glow2:    rgba(74,124,63,.05);
+    --range:    rgba(200,164,77,.18);
+    --stamp-bg: rgba(255,107,87,.06);
+    --mono:     ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:     -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg:       #f4f5f0;
+    --panel:    #ffffff;
+    --panel2:   #eaece6;
+    --line:     #cdd5c8;
+    --line2:    #dde3d8;
+    --ink:      #141a12;
+    --muted:    #5a6e54;
+    --dim:      #7a8e74;
+    --accent:   #8c6a1a;
+    --khaki:    #3a6230;
+    --lime:     #4a8e1e;
+    --warn:     #c03a26;
+    --on-accent:#ffffff;
+    --on-lime:  #ffffff;
+    --on-warn:  #ffffff;
+    --glow1:    rgba(140,106,26,.06);
+    --glow2:    rgba(58,98,48,.04);
+    --range:    rgba(140,106,26,.15);
+    --stamp-bg: rgba(192,58,38,.05);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+      --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+      --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+      --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+      --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(rgba(200,164,77,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,77,.04) 1px, transparent 1px),
+      linear-gradient(rgba(200,164,77,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,77,.08) 1px, transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%, var(--glow1), transparent 60%),
+      radial-gradient(900px 400px at 95% 5%, var(--glow2), transparent 55%);
+    background-size: 5px 5px, 5px 5px, 50px 50px, 50px 50px, 100% 100%, 100% 100%;
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  :root[data-theme="light"] body {
+    background-image:
+      linear-gradient(rgba(140,106,26,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,106,26,.03) 1px, transparent 1px),
+      linear-gradient(rgba(140,106,26,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,106,26,.06) 1px, transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%, var(--glow1), transparent 60%),
+      radial-gradient(900px 400px at 95% 5%, var(--glow2), transparent 55%);
+  }
+  a { color: var(--accent); text-decoration: none }
+  a:hover { text-decoration: underline }
+  .sheet { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px }
+
+  .top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 18px; padding-bottom: 20px; margin-bottom: 20px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--line); position: relative;
+  }
+  .top::before, .top::after {
+    content: ""; position: absolute; bottom: -1px; width: 32px; height: 1px; background: var(--accent);
+  }
+  .top::before { left: 0 } .top::after { right: 0 }
+
+  .brand { display: flex; align-items: center; gap: 14px }
+  .mark {
+    width: 38px; height: 38px; border: 1px solid var(--accent); border-radius: 4px;
+    position: relative; flex: none; background: var(--panel2); overflow: visible;
+  }
+  .mark::before, .mark::after { content: ""; position: absolute; background: var(--accent); }
+  .mark::before { left: 7px; right: 18px; top: 18px; height: 2px; transform: rotate(-28deg) translateY(-4px); transform-origin: left center; }
+  .mark::after  { left: 18px; right: 7px; top: 18px; height: 2px; transform: rotate(28deg) translateY(4px); transform-origin: right center; opacity: .6; }
+  .mark-corner { position: absolute; border-color: var(--accent); border-style: solid; width: 7px; height: 7px; border-width: 0; }
+  .mark-corner.tl { top: 3px; left: 3px; border-top-width: 1px; border-left-width: 1px }
+  .mark-corner.tr { top: 3px; right: 3px; border-top-width: 1px; border-right-width: 1px }
+  .mark-corner.bl { bottom: 3px; left: 3px; border-bottom-width: 1px; border-left-width: 1px }
+  .mark-corner.br { bottom: 3px; right: 3px; border-bottom-width: 1px; border-right-width: 1px }
+
+  .kicker { font: 600 10px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  .brand h1 { margin: 4px 0 0; font-size: 20px; letter-spacing: .02em; font-weight: 700 }
+
+  .stamp {
+    border: 1px solid var(--warn); color: var(--warn); border-radius: 3px;
+    padding: 8px 12px 8px 32px; font: 600 10px/1.3 var(--mono); letter-spacing: .14em;
+    text-transform: uppercase; max-width: 280px; text-align: left;
+    transform: rotate(-1deg); background: var(--stamp-bg); position: relative;
+  }
+  .stamp::before {
+    content: ""; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 8px; height: 8px; border-radius: 50%; background: var(--warn);
+    animation: blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: .15 } }
+
+  .bar-nav {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    flex-wrap: wrap; margin: 0 0 24px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--line); position: relative;
+  }
+  .bar-nav::after {
+    content: ""; position: absolute; bottom: -1px; left: 0; width: 48px; height: 1px; background: var(--accent);
+  }
+  .nav { display: flex; gap: 16px; flex-wrap: wrap; font: 600 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .nav a { color: var(--muted) } .nav a:hover, .nav a[aria-current] { color: var(--accent) }
+  .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--panel); }
+  .seg button { border: 0; background: transparent; color: var(--muted); font: 600 11px/1 var(--mono); padding: 7px 11px; cursor: pointer; letter-spacing: .06em; }
+  .seg button[aria-pressed="true"] { background: var(--panel2); color: var(--ink) }
+  .seg button:hover { color: var(--accent) }
+
+  .grid { display: grid; gap: 16px }
+  .g2 { grid-template-columns: 1fr 1fr }
+  .g3 { grid-template-columns: repeat(3, 1fr) }
+  @media (max-width: 860px) { .g2, .g3 { grid-template-columns: 1fr } }
+
+  .card {
+    background: linear-gradient(160deg, var(--panel) 0%, var(--panel2) 100%);
+    border: 1px solid var(--line); border-radius: 2px; padding: 20px 22px;
+    position: relative; overflow: visible;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: .7;
+  }
+  .card.lime::before  { background: var(--lime) }
+  .card.khaki::before { background: var(--khaki) }
+  .card.warn::before  { background: var(--warn) }
+  .card::after {
+    content: ""; position: absolute; top: -1px; right: -1px;
+    width: 14px; height: 14px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent);
+  }
+  .card.lime::after  { border-color: var(--lime) }
+  .card.khaki::after { border-color: var(--khaki) }
+  .card.warn::after  { border-color: var(--warn) }
+  .card-corner-bl {
+    position: absolute; bottom: -1px; left: -1px; width: 10px; height: 10px;
+    border-bottom: 1px solid var(--accent); border-left: 1px solid var(--accent); pointer-events: none;
+  }
+  .card.lime .card-corner-bl  { border-color: var(--lime) }
+  .card.khaki .card-corner-bl { border-color: var(--khaki) }
+  .card.warn .card-corner-bl  { border-color: var(--warn) }
+  .card h2 { margin: 0 0 12px; font: 600 10px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  .card.lime h2  { color: var(--lime) }
+  .card.khaki h2 { color: var(--khaki) }
+  .card.warn h2  { color: var(--warn) }
+  .card p { margin: 0 0 10px }
+  .card p:last-child { margin-bottom: 0 }
+
+  .lead { font-size: 17px; line-height: 1.45 }
+  .note { font-size: 12.5px; color: var(--muted) }
+
+  .divider {
+    display: flex; align-items: center; gap: 10px; margin: 28px 0;
+    color: var(--dim); font: 600 9px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: ""; flex: 1; height: 1px;
+    background: repeating-linear-gradient(90deg, var(--line) 0, var(--line) 8px, transparent 8px, transparent 12px);
+  }
+
+  table { width: 100%; border-collapse: collapse; font: 500 12.5px/1.4 var(--mono) }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line2); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; background: var(--panel2); border-bottom: 1px solid var(--line); }
+  td.r, th.r { text-align: right }
+  tr:hover td { background: rgba(200,164,77,.03) }
+
+  /* формулы */
+  .formula-block {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 2px;
+    padding: 14px 18px; margin: 12px 0; font: 500 13.5px/1.7 var(--mono);
+    color: var(--ink); position: relative; overflow-x: auto;
+  }
+  .formula-block::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: .5;
+  }
+  .formula-block .fline { display: block; white-space: pre }
+  .formula-block .fcomment { color: var(--dim); font-size: 11.5px }
+
+  /* столпы */
+  .pillar-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px;
+  }
+  @media (max-width: 720px) { .pillar-row { grid-template-columns: repeat(2, 1fr) } }
+  .pillar {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 2px;
+    padding: 8px 10px; position: relative;
+  }
+  .pillar::after {
+    content: ""; position: absolute; top: -1px; right: -1px;
+    width: 6px; height: 6px; border-top: 1px solid var(--khaki); border-right: 1px solid var(--khaki);
+  }
+  .pillar .pname { font: 600 9px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin: 0 0 3px }
+  .pillar .pval  { font: 600 12px/1.3 var(--mono); color: var(--ink) }
+
+  /* kpi */
+  .kpi { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 20px }
+  .kpi-cell {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 2px;
+    padding: 12px 18px; min-width: 140px; position: relative;
+  }
+  .kpi-cell::after {
+    content: ""; position: absolute; top: -1px; right: -1px;
+    width: 10px; height: 10px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent);
+  }
+  .kpi-cell b { display: block; font: 700 26px/1.1 var(--mono); color: var(--accent) }
+  .kpi-cell span { font: 600 9.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim) }
+
+  .audit-row { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font: 500 12px/1.6 var(--mono); color: var(--muted); }
+  .audit-row b { color: var(--ink); font-weight: 600 }
+
+  .limit-list { margin: 10px 0 0; padding-left: 20px; font-size: 13px; color: var(--muted); line-height: 1.6 }
+  .limit-list li { margin: 0 0 5px }
+
+  .tag-new { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--lime); border: 1px solid var(--lime); border-radius: 3px; padding: 1px 6px; white-space: nowrap }
+  .tag-open { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 1px 6px; white-space: nowrap }
+  .tag-neg { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--warn); border: 1px solid var(--warn); border-radius: 3px; padding: 1px 6px; white-space: nowrap }
+
+  .foot { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font: 500 11.5px/1.5 var(--mono); position: relative; }
+  .foot::before { content: ""; position: absolute; top: -1px; left: 0; width: 48px; height: 1px; background: var(--accent); }
+  .foot p { margin: 0 0 5px }
+
+  @media print {
+    body { background: #fff; color: #111 }
+    .card { background: #fff; border-color: #ccc }
+    .card::before, .card::after { display: none }
+    .stamp { color: #b33; border-color: #b33 }
+    .stamp::before { display: none }
+    a { color: #111 }
+    .bar-nav, .tools { display: none }
+    .formula-block { background: #f5f5f5; border-color: #ccc }
+  }
+</style>
+</head>
+<body data-href-ru="science.html" data-href-en="science.html">
+<div class="sheet">
+
+  <!-- шапка -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <span class="mark-corner tl"></span><span class="mark-corner tr"></span>
+        <span class="mark-corner bl"></span><span class="mark-corner br"></span>
+      </div>
+      <div>
+        <div class="kicker">CMD · SCIENCE / метод</div>
+        <h1>Наука и метод</h1>
+      </div>
+    </div>
+    <div class="stamp">RESEARCH_ONLY<br>Не является прогнозом</div>
+  </div>
+
+  <!-- навигация -->
+  <div class="bar-nav">
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="science.html" aria-current="page">Наука</a>
+      <a href="references.html">Литература</a>
+      <a href="commercial.html">Коммерция</a>
+      <a href="roadmap.html">План</a>
+      <a href="monitor/index.html">Монитор</a>
+      <a href="theatre/index.html">Театры</a>
+      <a href="profile/index.html">Профиль страны</a>
+    </nav>
+    <div class="tools">
+      <span class="seg" id="theme-switch" role="group" aria-label="Светлая / Тёмная">
+        <button type="button" data-theme-set="light">Светлая</button>
+        <button type="button" data-theme-set="dark">Тёмная</button>
+      </span>
+      <span class="seg" id="lang-switch" role="group" aria-label="Язык">
+        <button type="button" data-lang-set="ru">RU</button>
+        <button type="button" data-lang-set="en">EN</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <div class="card lime" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Что измеряем и как доказываем</h2>
+    <p class="lead">ИВМ «Ланчестер–Осипов» — проверяемый индекс военного потенциала государств. Каждое число сопровождается интервалом, источником и зафиксированным протоколом расчёта. Промахи публикуются.</p>
+    <p class="note">RESEARCH_ONLY. Индекс измеряет потенциал, а не исход войны. Все формулы и параметры ниже взяты из кода ядра и зафиксированных протоколов проекта.</p>
+  </div>
+
+  <div class="divider">1 — ПОСТАНОВКА ПРОБЛЕМЫ</div>
+
+  <!-- проблема -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Почему существующие оценки неудовлетворительны</h2>
+    <p>Большинство рейтингов военной мощи складывают «штуки»: танки, самолёты, бюджет — с постоянными непрозрачными весами. Это математически неверно: боевая мощь пропорциональна <em>качеству × численности в степени α</em>, а не линейной сумме.</p>
+    <p>Три системных проблемы:</p>
+    <table>
+      <thead><tr><th>Проблема</th><th>Следствие</th><th>Наш ответ</th></tr></thead>
+      <tbody>
+        <tr><td>Веса произвольные или непрозрачные</td><td>результат нельзя воспроизвести</td><td>формулы и параметры открыты, зафиксированы протоколом</td></tr>
+        <tr><td>Нет интервалов неопределённости</td><td>место «7» неотличимо от «6» и «8»</td><td>Монте-Карло 10 000 итераций, интервал мест</td></tr>
+        <tr><td>Нет проверки на истории</td><td>модель не фальсифицируема</td><td>404 сражения CDB90, 10 войн 2018–2025, промахи открыты</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider">2 — МЕТОД</div>
+
+  <!-- метод -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>253 показателя → 12 столпов → ИВМ</h2>
+    <p>Индекс военной мощи строится в три уровня. Каждому показателю назначена роль: <strong>N</strong> численность (41), <strong>Q</strong> качество (57), <strong>M</strong> множитель (35), <strong>S</strong> устойчивость (81), <strong>P</strong> проекция (13), <strong>G</strong> сдерживание (11), <strong>C</strong> контекст (15).</p>
+    <div class="pillar-row">
+      <div class="pillar"><div class="pname">GRD</div><div class="pval">Сухопутные</div></div>
+      <div class="pillar"><div class="pname">AIR</div><div class="pval">Авиация</div></div>
+      <div class="pillar"><div class="pname">NAV</div><div class="pval">ВМС</div></div>
+      <div class="pillar"><div class="pname">STR</div><div class="pval">Стратегич.</div></div>
+      <div class="pillar"><div class="pname">C4I</div><div class="pval">Связь / Упр.</div></div>
+      <div class="pillar"><div class="pname">PER</div><div class="pval">Персонал</div></div>
+      <div class="pillar"><div class="pname">ECO</div><div class="pval">Экономика</div></div>
+      <div class="pillar"><div class="pname">IND</div><div class="pval">Промышленность</div></div>
+      <div class="pillar"><div class="pname">LOG</div><div class="pval">Логистика</div></div>
+      <div class="pillar"><div class="pname">GEO</div><div class="pval">География</div></div>
+      <div class="pillar"><div class="pname">ALL</div><div class="pval">Союзники</div></div>
+      <div class="pillar"><div class="pname">GOV</div><div class="pval">Управление</div></div>
+    </div>
+    <p class="note" style="margin-top:12px">Веса столпов «Сбалансированный»: GRD 12, AIR 12, NAV 9, STR 8, C4I 8, PER 8, ECO 9, IND 9, LOG 7, GEO 6, ALL 6, GOV 6. Пресеты: конвенциональный, затяжная война, экспедиционный, суша Европа.</p>
+  </div>
+
+  <!-- модель Ланчестера -->
+  <div class="card khaki" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Модель боя Ланчестера–Хельмболда</h2>
+    <p>Законы Ланчестера независимо сформулированы М. П. Осиповым (1915) и Ф. У. Ланчестером (1916). В программе используется обобщённая форма Хельмболда (1965) с калибруемым показателем α:</p>
+    <div class="formula-block">
+      <span class="fline">dA/dt = −a · A<sup style="font-size:10px">(1−α/2)</sup> · B<sup style="font-size:10px">(α/2)</sup> + r_A(t)</span>
+      <span class="fline">dB/dt = −b · B<sup style="font-size:10px">(1−α/2)</sup> · A<sup style="font-size:10px">(α/2)</sup> + r_B(t)</span>
+      <span class="fline fcomment">// инвариант без подкреплений: b·A^α − a·B^α = const</span>
+      <span class="fline fcomment">// α = 1 → линейный закон; α = 2 → квадратичный (N²)</span>
+    </div>
+    <p>По 404 сражениям CDB90 с поправкой на эффективность: <strong>α = 0,98 [0,80; 1,18]</strong>. Квадратичный закон (α = 2) отвергнут. По умолчанию α = 1,0 (линейный закон); в Монте-Карло 0,8–1,2.</p>
+    <p class="note">Предрегистрированная оценка: α = 0,65 [0,46; 0,84]. Значение фиксировано в коммите до расчёта и не подгонялось под известный результат.</p>
+  </div>
+
+  <div class="divider">3 — МАТЕМАТИКА</div>
+
+  <!-- формулы -->
+  <div class="grid g2" style="margin-bottom:16px">
+
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Индекс и мощь</h2>
+      <p>Свёртка столпов по формуле CES:</p>
+      <div class="formula-block">
+        <span class="fline">ИВМ = (Σ ω · P<sup style="font-size:10px">ρ</sup>)<sup style="font-size:10px">1/ρ</sup></span>
+        <span class="fline fcomment">// ρ = 0,5; диапазон МК: 0,3–0,7</span>
+        <span class="fline fcomment">// ρ &lt; 0 — «слабое звено» (замена хуже суммы)</span>
+      </div>
+      <p>Перевод индекса в условные единицы мощи:</p>
+      <div class="formula-block">
+        <span class="fline">M = exp(κ · ИВМ / 100)</span>
+        <span class="fline fcomment">// κ = 2,6·ln10 ≈ 6,0</span>
+        <span class="fline fcomment">// складывать можно M, но не баллы индекса</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Проекция и коалиции</h2>
+      <p>Потеря силы с расстоянием (градиент Боулдинга):</p>
+      <div class="formula-block">
+        <span class="fline">ИВМ(D) = ИВМ · e<sup style="font-size:10px">−D/λ</sup></span>
+        <span class="fline fcomment">// D — дальность от ближайшей базы</span>
+        <span class="fline fcomment">// λ — параметр проекции (калибруется)</span>
+      </div>
+      <p>Вклад коалиции:</p>
+      <div class="formula-block">
+        <span class="fline">F = F_своя + Σ ρ · s · F_j · e<sup style="font-size:10px">−D/λ</sup> · g(t−τ)</span>
+        <span class="fline fcomment">// ρ — надёжность, s — доля сил, τ — задержка</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="grid g2" style="margin-bottom:16px">
+
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Требуемое соотношение сил</h2>
+      <div class="formula-block">
+        <span class="fline">R = (e_B · d / e_A)<sup style="font-size:10px">1/α</sup></span>
+        <span class="fline fcomment">// d — коэффициент обороны</span>
+        <span class="fline fcomment">// d = 1,0 (подготовленная); d = 1,3 (поспешная)</span>
+        <span class="fline fcomment">// d_война RUS/UKR = 1,7 (по Oryx 2024–2025)</span>
+      </div>
+      <p class="note">При α = 1 и d = 3 получается классическое правило «3 : 1». При α = 2 (квадратичный) достаточно 1,73 : 1.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Анализ чувствительности (Соболь)</h2>
+      <p>Вклад каждого столпа и показателя в дисперсию итогового балла оценивается методом Соболя:</p>
+      <div class="formula-block">
+        <span class="fline">S_i = Var[E(Y|X_i)] / Var(Y)</span>
+        <span class="fline fcomment">// S_i — первого порядка (главный эффект)</span>
+        <span class="fline fcomment">// S_T — полный (включая взаимодействия)</span>
+      </div>
+      <p class="note">Позволяет ответить: какой столп или показатель больше всего влияет на балл и место страны.</p>
+    </div>
+
+  </div>
+
+  <div class="divider">4 — ДАННЫЕ</div>
+
+  <!-- данные -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>253 показателя — 12 столпов — 17 групп источников</h2>
+    <div class="kpi">
+      <div class="kpi-cell"><b>253</b><span>показателя в каталоге</span></div>
+      <div class="kpi-cell"><b>215</b><span>в составе индекса</span></div>
+      <div class="kpi-cell"><b>40</b><span>стран пилота</span></div>
+      <div class="kpi-cell"><b>177</b><span>стран расширенного набора</span></div>
+      <div class="kpi-cell"><b>2015–2025</b><span>исторический ряд</span></div>
+    </div>
+    <table>
+      <thead><tr><th>Класс</th><th>Описание</th><th>Доля в индексе</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong></td><td>Первичные публичные источники (SIPRI, МВФ, CoW NMC, V-Dem, GFP)</td><td>основная часть</td></tr>
+        <tr><td><strong>B</strong></td><td>Данные OSINT с верификацией (Oryx, WarSpotting, Janes открытая часть)</td><td>техника и потери</td></tr>
+        <tr><td><strong>C</strong></td><td>Экспертные оценки и опросы (WIN/Gallup, WVS)</td><td>показатели морали и воли</td></tr>
+        <tr><td><strong>D</strong></td><td>Оценки ИИ — только в расширенной серии, помечены отдельно</td><td>31,8% расширенной серии; 0,2% ядра</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">С 21.11.2026 индекс считается двумя сериями: публикуемое ядро (154 показателя, класс D 0,2%) и расширенная серия (215 показателей, класс D 31,8%, помечена отдельно).</p>
+  </div>
+
+  <div class="divider">5 — ВАЛИДАЦИЯ</div>
+
+  <!-- валидация -->
+  <div class="card lime" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Три уровня проверки</h2>
+    <div class="kpi">
+      <div class="kpi-cell"><b>404</b><span>сражения CDB90</span></div>
+      <div class="kpi-cell"><b>10</b><span>войн 2018–2025</span></div>
+      <div class="kpi-cell"><b>0,96</b><span>AUC монитора очагов</span></div>
+      <div class="kpi-cell"><b>0,125</b><span>AUC численности</span></div>
+    </div>
+    <table>
+      <thead><tr><th>Уровень</th><th>Что проверялось</th><th>Результат</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Закон боя (CDB90)</td>
+          <td>α по 404 сражениям 1900–1973 гг. с поправкой на эффективность</td>
+          <td>α = 0,98 [0,80; 1,18]; квадратичный закон (α = 2) отвергнут</td>
+          <td><span class="tag-new">ИЗМЕРЕНО</span></td>
+        </tr>
+        <tr>
+          <td>Прогноз на войнах</td>
+          <td>10 войн 2018–2025 гг., ретрогнозы зафиксированы до публикации исходов</td>
+          <td>Результаты в открытом журнале прогнозов; промахи опубликованы</td>
+          <td><span class="tag-open">ОТКРЫТО</span></td>
+        </tr>
+        <tr>
+          <td>Монитор очагов</td>
+          <td>Порядковый индекс против фактических конфликтов вне выборки</td>
+          <td>AUC 0,96; численность не предсказывает исход лучше случайного (AUC 0,125)</td>
+          <td><span class="tag-new">ИЗМЕРЕНО</span></td>
+        </tr>
+        <tr>
+          <td>Начало войн</td>
+          <td>Предсказывает ли ИВМ начало войны?</td>
+          <td>Не предсказывает лучше равновероятного — отрицательный результат опубликован</td>
+          <td><span class="tag-neg">ОТРИЦАТ.</span></td>
+        </tr>
+        <tr>
+          <td>Темп продвижения</td>
+          <td>R² соотношения сил против темпа продвижения по CDB90</td>
+          <td>R² = 0,013 (вне выборки) — соотношение не предсказывает темп</td>
+          <td><span class="tag-neg">ОТРИЦАТ.</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">Отрицательные результаты — не баги. Они показывают границы применимости и делают позитивные результаты надёжнее.</p>
+  </div>
+
+  <div class="divider">6 — НАУЧНАЯ НОВИЗНА</div>
+
+  <!-- новизна -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Что проверено и возможно ново</h2>
+    <p class="note" style="margin-bottom:12px">Не ново: индекс по Ланчестеру (Осипов 1915, TENET); дроны как третья сила (Gogerty 2026); уравнения по Oryx (Chung &amp; Jeong 2024); разведка и мораль в уравнениях (Дейтчман, Шаффер, Шумов, AKM 2021).</p>
+    <table>
+      <thead><tr><th>#</th><th>Возможно ново</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Индекс → сила (M = exp(κ·ИВМ)) с проверкой вне выборки на войнах по протоколу, зафиксированному <em>до</em> расчёта; отрицательный результат опубликован</td>
+          <td><span class="tag-new">СДЕЛАНО</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>α ≈ 1 после поправки на эффективность по CDB90; «закон между линейным и квадратичным» — возможно, следствие того, что нападают качественно сильнейшие</td>
+          <td><span class="tag-new">ИЗМЕРЕНО</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>d войны по отношению потерь техники; ошибка модели σ, откалиброванная по 10 войнам</td>
+          <td><span class="tag-new">ИЗМЕРЕНО</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Гипотеза «решает производство дронов» — проверена вне выборки, зафиксирована протоколом. Результат: не подтвердилась (отрицательный результат новый)</td>
+          <td><span class="tag-neg">ПРОВЕРЕНО</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- сравнение с конкурентами -->
+  <div class="card khaki" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Три критерия, которых нет у других индексов</h2>
+    <div class="grid g3" style="margin-top:4px">
+      <div>
+        <p><strong style="color:var(--lime)">1. Воспроизводимость</strong></p>
+        <p class="note">Реестр прогонов, одна команда, зафиксированный протокол. GFP и CINC формулу не публикуют или меняют без документации.</p>
+      </div>
+      <div>
+        <p><strong style="color:var(--lime)">2. Статистика</strong></p>
+        <p class="note">Проверка вне выборки, 90%-интервалы, индексы Соболя, ошибка модели σ. Без интервалов место «7» неотличимо от «6».</p>
+      </div>
+      <div>
+        <p><strong style="color:var(--lime)">3. Исходы</strong></p>
+        <p class="note">404 сражения CDB90, 10 войн, промахи опубликованы. Индексы, не проверенные на истории, нефальсифицируемы.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">7 — ОГРАНИЧЕНИЯ</div>
+
+  <!-- ограничения -->
+  <div class="card warn">
+    <span class="card-corner-bl"></span>
+    <h2>Что ИВМ не утверждает</h2>
+    <ul class="limit-list">
+      <li>ИВМ измеряет <em>потенциал</em>, а не реальную готовность, боевую эффективность или исход операции.</li>
+      <li>Модель не учитывает: внезапность, разведку, морально-психологическое состояние, логистические узкие места, политические ограничения, третьи стороны.</li>
+      <li>Коэффициенты нестационарны: α зависит от уровня боя, типа оружия и способа подсчёта сил.</li>
+      <li>Данные о качестве и готовности закрыты — часть показателей оценивается по доступным прокси с явной погрешностью.</li>
+      <li>Ядерное сдерживание не суммируется с обычными силами: это порог, а не слагаемое.</li>
+      <li>Асимметричные и гибридные конфликты модель описывает плохо.</li>
+      <li>Не используйте для принятия решений об инвестициях, страховании или военном планировании без независимой экспертизы.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <p>ИВМ «Ланчестер–Осипов» · <a href="index.html">offer/index.html</a> · Контакт: braimstill@gmail.com</p>
+    <p>RESEARCH_ONLY · Не является прогнозом · Не является инвестиционной рекомендацией</p>
+  </div>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-set]");
+    function paintTheme() {
+      var cur = root.getAttribute("data-theme") || "dark";
+      themeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur));
+      });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeSet);
+        try { localStorage.setItem("ivm-flash-theme", b.dataset.themeSet); localStorage.setItem("ivm-theme", b.dataset.themeSet); } catch (e) {}
+        paintTheme();
+      });
+    });
+    paintTheme();
+    var langBtns = document.querySelectorAll("[data-lang-set]");
+    var curLang = document.documentElement.lang === "en" ? "en" : "ru";
+    langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
+        var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+        if (target) location.href = target;
+      });
+    });
+  })();
+</script>
+</body>
+</html>

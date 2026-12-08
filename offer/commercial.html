@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коммерческая концепция — ИВМ «Ланчестер–Осипов»</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem("ivm-flash-theme") || localStorage.getItem("ivm-theme");
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg:#0a0e0a;--panel:#1a2418;--panel2:#0f160e;--line:#2a3828;--line2:#1e2b1c;
+    --ink:#e8e8e8;--muted:#8a9e88;--dim:#566854;--accent:#c8a44d;--khaki:#4a7c3f;
+    --lime:#7ec44e;--warn:#ff6b57;--on-accent:#0a0e0a;--on-lime:#0a0e0a;--on-warn:#0a0e0a;
+    --glow1:rgba(200,164,77,.07);--glow2:rgba(74,124,63,.05);
+    --range:rgba(200,164,77,.18);--stamp-bg:rgba(255,107,87,.06);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme:dark;
+  }
+  :root[data-theme="light"] {
+    --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+    --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+    --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+    --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+    --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+  }
+  @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+    --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+    --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+    --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+    --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+    --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+  }}
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(200,164,77,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(200,164,77,.04) 1px,transparent 1px),
+      linear-gradient(rgba(200,164,77,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(200,164,77,.08) 1px,transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%,var(--glow1),transparent 60%),
+      radial-gradient(900px 400px at 95% 5%,var(--glow2),transparent 55%);
+    background-size:5px 5px,5px 5px,50px 50px,50px 50px,100% 100%,100% 100%;
+    color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  :root[data-theme="light"] body{
+    background-image:
+      linear-gradient(rgba(140,106,26,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,106,26,.03) 1px,transparent 1px),
+      linear-gradient(rgba(140,106,26,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,106,26,.06) 1px,transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%,var(--glow1),transparent 60%),
+      radial-gradient(900px 400px at 95% 5%,var(--glow2),transparent 55%);
+  }
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .sheet{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    padding-bottom:20px;margin-bottom:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);position:relative;}
+  .top::before,.top::after{content:"";position:absolute;bottom:-1px;width:32px;height:1px;background:var(--accent);}
+  .top::before{left:0}.top::after{right:0}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:38px;height:38px;border:1px solid var(--accent);border-radius:4px;position:relative;flex:none;background:var(--panel2);overflow:visible;}
+  .mark::before,.mark::after{content:"";position:absolute;background:var(--accent);}
+  .mark::before{left:7px;right:18px;top:18px;height:2px;transform:rotate(-28deg) translateY(-4px);transform-origin:left center;}
+  .mark::after{left:18px;right:7px;top:18px;height:2px;transform:rotate(28deg) translateY(4px);transform-origin:right center;opacity:.6;}
+  .mark-corner{position:absolute;border-color:var(--accent);border-style:solid;width:7px;height:7px;border-width:0;}
+  .mark-corner.tl{top:3px;left:3px;border-top-width:1px;border-left-width:1px}
+  .mark-corner.tr{top:3px;right:3px;border-top-width:1px;border-right-width:1px}
+  .mark-corner.bl{bottom:3px;left:3px;border-bottom-width:1px;border-left-width:1px}
+  .mark-corner.br{bottom:3px;right:3px;border-bottom-width:1px;border-right-width:1px}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+  .brand h1{margin:4px 0 0;font-size:20px;letter-spacing:.02em;font-weight:700}
+  .stamp{border:1px solid var(--warn);color:var(--warn);border-radius:3px;
+    padding:8px 12px 8px 32px;font:600 10px/1.3 var(--mono);letter-spacing:.14em;
+    text-transform:uppercase;max-width:280px;text-align:left;
+    transform:rotate(-1deg);background:var(--stamp-bg);position:relative;}
+  .stamp::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:8px;height:8px;border-radius:50%;background:var(--warn);animation:blink 1.4s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+  .bar-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    flex-wrap:wrap;margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line);position:relative;}
+  .bar-nav::after{content:"";position:absolute;bottom:-1px;left:0;width:48px;height:1px;background:var(--accent);}
+  .nav{display:flex;gap:16px;flex-wrap:wrap;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;}
+  .nav a{color:var(--muted)} .nav a:hover,.nav a[aria-current]{color:var(--accent)}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel);}
+  .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);padding:7px 11px;cursor:pointer;letter-spacing:.06em;}
+  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
+  .seg button:hover{color:var(--accent)}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
+    border:1px solid var(--line);border-radius:2px;padding:20px 22px;position:relative;overflow:visible;}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.7;}
+  .card.lime::before{background:var(--lime)} .card.khaki::before{background:var(--khaki)} .card.warn::before{background:var(--warn)}
+  .card::after{content:"";position:absolute;top:-1px;right:-1px;width:14px;height:14px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);}
+  .card.lime::after{border-color:var(--lime)} .card.khaki::after{border-color:var(--khaki)} .card.warn::after{border-color:var(--warn)}
+  .card-corner-bl{position:absolute;bottom:-1px;left:-1px;width:10px;height:10px;
+    border-bottom:1px solid var(--accent);border-left:1px solid var(--accent);pointer-events:none;}
+  .card.lime .card-corner-bl{border-color:var(--lime)} .card.khaki .card-corner-bl{border-color:var(--khaki)} .card.warn .card-corner-bl{border-color:var(--warn)}
+  .card h2{margin:0 0 12px;font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+  .card.lime h2{color:var(--lime)} .card.khaki h2{color:var(--khaki)} .card.warn h2{color:var(--warn)}
+  .card p{margin:0 0 10px} .card p:last-child{margin-bottom:0}
+
+  .lead{font-size:17px;line-height:1.45}
+  .note{font-size:12.5px;color:var(--muted)}
+  .conf{color:var(--muted)}
+
+  .divider{display:flex;align-items:center;gap:10px;margin:28px 0;
+    color:var(--dim);font:600 9px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;
+    background:repeating-linear-gradient(90deg,var(--line) 0,var(--line) 8px,transparent 8px,transparent 12px);}
+
+  table{width:100%;border-collapse:collapse;font:500 12.5px/1.4 var(--mono)}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top;}
+  th{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--panel2);border-bottom:1px solid var(--line);}
+  td.r,th.r{text-align:right}
+  tr:hover td{background:rgba(200,164,77,.03)}
+  .track td{font-size:12px}
+
+  .kpi{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 20px}
+  .kpi-cell{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:12px 18px;min-width:140px;position:relative;}
+  .kpi-cell::after{content:"";position:absolute;top:-1px;right:-1px;width:10px;height:10px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);}
+  .kpi-cell b{display:block;font:700 26px/1.1 var(--mono);color:var(--accent)}
+  .kpi-cell span{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+  .price-lead{font:700 22px/1.2 var(--mono);color:var(--accent);margin:14px 0 4px;}
+  .card.khaki .price-lead{color:var(--khaki)}
+  .card.lime .price-lead{color:var(--lime)}
+
+  .tac-link{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);
+    border-radius:2px;padding:7px 12px;transition:border-color .15s,background .15s;position:relative;}
+  .tac-link::before{content:"▶";font-size:8px;opacity:.7;}
+  .tac-link:hover{border-color:var(--accent);background:rgba(200,164,77,.06);text-decoration:none;}
+
+  .flow-box{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:12px 0;}
+  .flow-step{background:var(--panel2);border:1px solid var(--line);border-radius:2px;
+    padding:8px 14px;font:600 11px/1.3 var(--mono);color:var(--ink);white-space:nowrap;position:relative;}
+  .flow-step::after{content:"";position:absolute;top:-1px;right:-1px;
+    width:6px;height:6px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);}
+  .flow-arrow{font:600 14px/1 var(--mono);color:var(--dim);padding:0 6px;}
+
+  .foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font:500 11.5px/1.5 var(--mono);position:relative;}
+  .foot::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:1px;background:var(--accent);}
+  .foot p{margin:0 0 5px}
+
+  @media print{
+    body{background:#fff;color:#111} .card{background:#fff;border-color:#ccc}
+    .card::before,.card::after{display:none} .stamp{color:#b33;border-color:#b33}
+    .stamp::before{display:none} a{color:#111} .bar-nav,.tools{display:none}
+    .price-lead{color:#111} .kpi-cell b{color:#111}
+  }
+</style>
+</head>
+<body data-href-ru="commercial.html" data-href-en="commercial.html">
+<div class="sheet">
+
+  <!-- шапка -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <span class="mark-corner tl"></span><span class="mark-corner tr"></span>
+        <span class="mark-corner bl"></span><span class="mark-corner br"></span>
+      </div>
+      <div>
+        <div class="kicker">CMD · COMMERCIAL / продукты</div>
+        <h1>Коммерческая концепция</h1>
+      </div>
+    </div>
+    <div class="stamp">Не является инвестиционной рекомендацией<br>Not investment advice</div>
+  </div>
+
+  <!-- навигация -->
+  <div class="bar-nav">
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="science.html">Наука</a>
+      <a href="references.html">Литература</a>
+      <a href="commercial.html" aria-current="page">Коммерция</a>
+      <a href="roadmap.html">План</a>
+      <a href="monitor/index.html">Монитор</a>
+      <a href="theatre/index.html">Театры</a>
+      <a href="profile/index.html">Профиль страны</a>
+    </nav>
+    <div class="tools">
+      <span class="seg" id="theme-switch" role="group" aria-label="Светлая / Тёмная">
+        <button type="button" data-theme-set="light">Светлая</button>
+        <button type="button" data-theme-set="dark">Тёмная</button>
+      </span>
+      <span class="seg" id="lang-switch" role="group" aria-label="Язык">
+        <button type="button" data-lang-set="ru">RU</button>
+        <button type="button" data-lang-set="en">EN</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <div class="card lime" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Решение 06.12.2026</h2>
+    <p class="lead">Модель строится вокруг решений клиентов и сценариев. Рейтинг ИВМ — входной слой. Конечный товар — ответ на вопрос клиента: что изменится при заданном сценарии, насколько вывод устойчив и какие данные его изменят.</p>
+    <p class="note">Цены ниже — гипотезы B2B-позиционирования. Они не являются обещанием выручки, оценкой компании или инвестиционной рекомендацией и должны проверяться продажами.</p>
+  </div>
+
+  <!-- продуктовая формула -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Продуктовая формула</h2>
+    <div class="flow-box">
+      <div class="flow-step">Данные и версии</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Рейтинг потенциала</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Доставляемая мощь</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Театр и сценарий</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Устойчивость</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--lime);color:var(--lime)">Решение клиента</div>
+    </div>
+    <p class="note">Рейтинг не является конечным товаром. Конечный товар — объяснимый вывод с интервалами, источниками и критическими допущениями.</p>
+  </div>
+
+  <div class="divider">ПРОДУКТОВЫЕ ПАКЕТЫ</div>
+
+  <div class="grid g3" style="margin-bottom:20px">
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Monitor</h2>
+      <p>40–80 стран, 10–20 театров, ежемесячные обновления, профили, интервалы, экспорт и до 5 пользователей.</p>
+      <div class="price-lead">€40–80 тыс./год</div>
+      <p class="note">Страновые профили, рейтинг с 90% интервалами, история 2015–2025</p>
+    </div>
+    <div class="card khaki">
+      <span class="card-corner-bl"></span>
+      <h2>Scenario</h2>
+      <p>Monitor плюс индивидуальные сценарии, доставляемая мощь, запасы, коалиции, санкционные и логистические шоки.</p>
+      <div class="price-lead">€120–300 тыс./год</div>
+      <p class="note">Theatre Risk Monitor, сценарии Ормуза, Прибалтики, санкций ОПК</p>
+    </div>
+    <div class="card lime">
+      <span class="card-corner-bl"></span>
+      <h2>Enterprise / Government</h2>
+      <p>Закрытый контур, API, данные клиента, настройка театров, SLA и обучение аналитиков.</p>
+      <div class="price-lead">€500 тыс.–2 млн/год</div>
+      <p class="note">Private deployment, собственные данные клиента, GovCloud</p>
+    </div>
+  </div>
+
+  <div class="divider">20 КОММЕРЧЕСКИХ НАПРАВЛЕНИЙ</div>
+
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Решения клиентов и ориентиры цен</h2>
+    <div style="overflow:auto">
+      <table class="track">
+        <thead>
+          <tr><th>#</th><th>Решение</th><th>Покупатели</th><th class="r">Ориентир</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td><strong>Страновой стратегический монитор</strong><br><span class="conf">Военная и промышленная устойчивость, источники, интервалы</span></td><td>банки, страховщики, промышленные и энергетические группы</td><td class="r">$50–120 тыс./год</td></tr>
+          <tr><td>02</td><td><strong>Монитор риска региона присутствия</strong><br><span class="conf">Ежемесячные изменения по выбранным странам и театрам</span></td><td>международные компании, телеком, добывающие группы</td><td class="r">$30–80 тыс./год</td></tr>
+          <tr><td>03</td><td><strong>Сценарий санкционного давления</strong><br><span class="conf">Влияние санкций на ОПК, поставки, ремонт и устойчивость</span></td><td>банки, экспортёры, логистика, сырьевые холдинги</td><td class="r">$80–200 тыс./проект</td></tr>
+          <tr><td>04</td><td><strong>Сценарий перебоев поставок</strong><br><span class="conf">Порт, пролив, граница, маршрут или узел снабжения</span></td><td>производители, авиакомпании, судоходство, автопром</td><td class="r">$100–250 тыс./проект</td></tr>
+          <tr><td>05</td><td><strong>Риск инфраструктурного актива</strong><br><span class="conf">Военный риск конкретного объекта или цепочки активов</span></td><td>энергетика, порты, железные дороги, дата-центры, связь</td><td class="r">$75–200 тыс./проект</td></tr>
+          <tr><td>06</td><td><strong>Theatre Risk Monitor</strong><br><span class="conf">Баланс доступной силы, готовность, логистика, устойчивость</span></td><td>ОПК, аналитические центры, государственные структуры</td><td class="r">$150–400 тыс./год</td></tr>
+          <tr><td>07</td><td><strong>Оборонное планирование</strong><br><span class="conf">Состав сил, готовность, снабжение и восполнение</span></td><td>министерства обороны, агентства закупок</td><td class="r">$500 тыс.–2 млн/год</td></tr>
+          <tr><td>08</td><td><strong>Приоритеты оборонных закупок</strong><br><span class="conf">Что быстрее изменит баланс: техника, БПЛА, ПВО, РЭБ или логистика</span></td><td>правительства, агентства вооружений, подрядчики</td><td class="r">$200–700 тыс./исследование</td></tr>
+          <tr><td>09</td><td><strong>Экспортный рынок вооружений</strong><br><span class="conf">Потребность, бюджет и устойчивость ОПК страны</span></td><td>оборонные производители, экспортные агентства</td><td class="r">$100–300 тыс./рынок</td></tr>
+          <tr><td>10</td><td><strong>Конкурентная разведка ОПК</strong><br><span class="conf">Производственные возможности конкурентов и узкие места</span></td><td>производители ракет, БПЛА, бронетехники, ПВО, РЭБ</td><td class="r">$150–500 тыс./год</td></tr>
+          <tr><td>11</td><td><strong>Проверка покупателя перед сделкой</strong><br><span class="conf">Платёжеспособность, бюджет, импортная зависимость</span></td><td>поставщики вооружений, банки, экспортёры</td><td class="r">$50–150 тыс./страна</td></tr>
+          <tr><td>12</td><td><strong>Инвестиционный военный риск</strong><br><span class="conf">Риск проекта на горизонте 5–15 лет</span></td><td>private equity, инфраструктурные и суверенные фонды</td><td class="r">$100–350 тыс./сделка</td></tr>
+          <tr><td>13</td><td><strong>Военное страхование и перестрахование</strong><br><span class="conf">Вероятность ухудшения режима и диапазон ущерба</span></td><td>страховщики, перестраховщики, брокеры</td><td class="r">$150–500 тыс./год</td></tr>
+          <tr><td>14</td><td><strong>Риск морских маршрутов</strong><br><span class="conf">Блокировка, удары, ограничение доступа и военная активность</span></td><td>судоходство, P&amp;I-клубы, порты, морские страховщики</td><td class="r">$100–300 тыс./год</td></tr>
+          <tr><td>15</td><td><strong>Риск авиационных маршрутов</strong><br><span class="conf">ПВО, дальние удары и закрытие воздушного пространства</span></td><td>авиакомпании, аэропорты, грузовые перевозчики</td><td class="r">$75–250 тыс./год</td></tr>
+          <tr><td>16</td><td><strong>Система раннего предупреждения</strong><br><span class="conf">Смена режима, аномалии и ускорение конфликта</span></td><td>правительства, банки, страховщики, центры безопасности</td><td class="r">$250–800 тыс./год</td></tr>
+          <tr><td>17</td><td><strong>Закрытый API</strong><br><span class="conf">Рейтинги, сценарии, источники, версии и журнал прогнозов</span></td><td>аналитические платформы, банки, консалтинг, ИТ-компании</td><td class="r">$75–300 тыс./год</td></tr>
+          <tr><td>18</td><td><strong>White-label платформа</strong><br><span class="conf">Продукт под брендом клиента с его пользователями</span></td><td>консалтинг, брокеры, банки, оборонные интеграторы</td><td class="r">$300 тыс.–1 млн/год</td></tr>
+          <tr><td>19</td><td><strong>Private deployment</strong><br><span class="conf">Закрытый контур, данные клиента, API и SLA</span></td><td>государства, крупные холдинги, оборонные группы</td><td class="r">$1–5 млн + $500 тыс.–2 млн/год</td></tr>
+          <tr><td>20</td><td><strong>Научно-аналитическая лицензия</strong><br><span class="conf">Методика, исторические наборы, эксперименты и API</span></td><td>университеты, think tanks, фонды</td><td class="r">$25–100 тыс./год</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider">ФИНАНСОВАЯ ЦЕЛЬ</div>
+
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Гипотеза рынка (проверяется продажами)</h2>
+    <div class="kpi">
+      <div class="kpi-cell"><b>$50–100 тыс.</b><span>пилот 8–12 нед.</span></div>
+      <div class="kpi-cell"><b>$100–250 тыс.</b><span>корп. лицензия/год</span></div>
+      <div class="kpi-cell"><b>$500 тыс.+</b><span>enterprise/год</span></div>
+      <div class="kpi-cell"><b>$5–15 млн</b><span>цель зрелого сценария</span></div>
+    </div>
+    <p>Зрелый сценарий: 15 корпоративных клиентов, 5 крупных клиентов, 1–2 закрытых внедрения и проектные исследования. Это финансовый ориентир и гипотеза рынка, которая проверяется продажами, конверсией в подписку, удержанием и доказанным снижением риска.</p>
+    <p class="note">Не является обещанием выручки, оценкой компании или инвестиционной рекомендацией.</p>
+  </div>
+
+  <div class="divider">КОНТРОЛИРУЕМАЯ САМООБУЧАЕМОСТЬ</div>
+
+  <div class="card khaki" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Что обновляется автоматически, что — по протоколу</h2>
+    <div class="grid g2" style="margin-top:4px">
+      <div>
+        <p><strong style="color:var(--lime)">Автоматически</strong></p>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6">
+          <li>Данные из публичных источников (SIPRI, МВФ, CoW)</li>
+          <li>Качество источников (класс достоверности)</li>
+          <li>Импутации и признаки смены режима</li>
+          <li>Ежемесячный ETL с pull request</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong style="color:var(--warn)">Только через протокол</strong></p>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6">
+          <li>α (показатель Ланчестера), ρ, κ</li>
+          <li>Веса столпов и формула CES</li>
+          <li>Причинные коэффициенты</li>
+          <li>Backtest + out-of-sample перед версией</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">СТАТУС ОБЕЩАНИЙ</div>
+
+  <div class="card warn">
+    <span class="card-corner-bl"></span>
+    <h2>Что сделано, что гипотеза, что впереди</h2>
+    <table>
+      <thead><tr><th>Категория</th><th>Примеры</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--lime)">Работает сейчас</strong></td>
+          <td>Рейтинг 40 стран с 90%-интервалами, 253 показателя, модель боя, монитор очагов, 10 войн валидации, открытый журнал прогнозов</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent)">Экспериментальный модуль</strong></td>
+          <td>Theatre Risk Monitor, Strategic Power Monitor, Country Profile — демо с захардкоженными значениями</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--muted)">Продуктовая гипотеза</strong></td>
+          <td>Закрытый API, white-label платформа, private deployment — в плане</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--dim)">Финансовый ориентир</strong></td>
+          <td>$5–15 млн/год зрелого сценария — гипотеза, проверяется продажами</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--lime)">Доказано историей</strong></td>
+          <td>α = 0,98 по CDB90; AUC монитора 0,96; гипотеза о дронах отвергнута вне выборки</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">Это защищает научную репутацию и делает коммерческое предложение проверяемым.</p>
+  </div>
+
+  <div class="divider">ДЕМО</div>
+
+  <div class="grid g3">
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Strategic Power Monitor</h2>
+      <p>Отношение доступной военной мощи на горизонтах 30/90/180 дней с 90%-интервалами, audit trail и явными ограничениями.</p>
+      <p class="note">RESEARCH_ONLY — сценарная оценка потенциала, не прогноз.</p>
+      <p><a class="tac-link" href="monitor/index.html">Открыть демо</a></p>
+    </div>
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Theatre Risk Monitor</h2>
+      <p>Баланс военного потенциала коалиций на театре: Прибалтика и Ормуз. Горизонты 30/90/180 дней, интервалы, логистический риск.</p>
+      <p class="note">RESEARCH_ONLY — сценарная оценка, не прогноз. tools/theatre_monitor.py v0.1.</p>
+      <p><a class="tac-link" href="theatre/index.html">Открыть демо</a></p>
+    </div>
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Country Profile</h2>
+      <p>150 стран, 25 ключевых показателей с источником и классом достоверности, место в рейтинге, история 2015–2025.</p>
+      <p class="note">RESEARCH_ONLY — индекс с 90%-интервалом, не прогноз.</p>
+      <p><a class="tac-link" href="profile/index.html">Открыть демо</a></p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>Контакт: braimstill@gmail.com · ИВМ «Ланчестер–Осипов» · не является инвестиционной рекомендацией</p>
+    <p>Решение владельца 06.12.2026 · <a href="index.html">offer/index.html</a></p>
+  </div>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-set]");
+    function paintTheme() {
+      var cur = root.getAttribute("data-theme") || "dark";
+      themeBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur)); });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeSet);
+        try { localStorage.setItem("ivm-flash-theme", b.dataset.themeSet); localStorage.setItem("ivm-theme", b.dataset.themeSet); } catch (e) {}
+        paintTheme();
+      });
+    });
+    paintTheme();
+    var langBtns = document.querySelectorAll("[data-lang-set]");
+    var curLang = document.documentElement.lang === "en" ? "en" : "ru";
+    langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
+        var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+        if (target) location.href = target;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
