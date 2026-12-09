@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Условия, лицензии, защита ИС — ИВМ «Ланчестер–Осипов»</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem("ivm-flash-theme") || localStorage.getItem("ivm-theme");
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg:#0a0e0a;--panel:#1a2418;--panel2:#0f160e;--line:#2a3828;--line2:#1e2b1c;
+    --ink:#e8e8e8;--muted:#8a9e88;--dim:#566854;--accent:#c8a44d;--khaki:#4a7c3f;
+    --lime:#7ec44e;--warn:#ff6b57;--on-accent:#0a0e0a;--on-lime:#0a0e0a;--on-warn:#0a0e0a;
+    --glow1:rgba(200,164,77,.07);--glow2:rgba(74,124,63,.05);
+    --range:rgba(200,164,77,.18);--stamp-bg:rgba(255,107,87,.06);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme:dark;
+  }
+  :root[data-theme="light"] {
+    --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+    --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+    --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+    --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+    --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+  }
+  @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+    --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+    --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+    --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+    --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+    --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+  }}
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(200,164,77,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(200,164,77,.04) 1px,transparent 1px),
+      linear-gradient(rgba(200,164,77,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(200,164,77,.08) 1px,transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%,var(--glow1),transparent 60%),
+      radial-gradient(900px 400px at 95% 5%,var(--glow2),transparent 55%);
+    background-size:5px 5px,5px 5px,50px 50px,50px 50px,100% 100%,100% 100%;
+    color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  :root[data-theme="light"] body{
+    background-image:
+      linear-gradient(rgba(140,106,26,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,106,26,.03) 1px,transparent 1px),
+      linear-gradient(rgba(140,106,26,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,106,26,.06) 1px,transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%,var(--glow1),transparent 60%),
+      radial-gradient(900px 400px at 95% 5%,var(--glow2),transparent 55%);
+  }
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .sheet{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    padding-bottom:20px;margin-bottom:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);position:relative;}
+  .top::before,.top::after{content:"";position:absolute;bottom:-1px;width:32px;height:1px;background:var(--accent);}
+  .top::before{left:0}.top::after{right:0}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:38px;height:38px;border:1px solid var(--accent);border-radius:4px;position:relative;flex:none;background:var(--panel2);overflow:visible;}
+  .mark::before,.mark::after{content:"";position:absolute;background:var(--accent);}
+  .mark::before{left:7px;right:18px;top:18px;height:2px;transform:rotate(-28deg) translateY(-4px);transform-origin:left center;}
+  .mark::after{left:18px;right:7px;top:18px;height:2px;transform:rotate(28deg) translateY(4px);transform-origin:right center;opacity:.6;}
+  .mark-corner{position:absolute;border-color:var(--accent);border-style:solid;width:7px;height:7px;border-width:0;}
+  .mark-corner.tl{top:3px;left:3px;border-top-width:1px;border-left-width:1px}
+  .mark-corner.tr{top:3px;right:3px;border-top-width:1px;border-right-width:1px}
+  .mark-corner.bl{bottom:3px;left:3px;border-bottom-width:1px;border-left-width:1px}
+  .mark-corner.br{bottom:3px;right:3px;border-bottom-width:1px;border-right-width:1px}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+  .brand h1{margin:4px 0 0;font-size:20px;letter-spacing:.02em;font-weight:700}
+
+  .stamp{border:1px solid var(--warn);color:var(--warn);border-radius:3px;
+    padding:8px 12px 8px 32px;font:600 10px/1.3 var(--mono);letter-spacing:.14em;
+    text-transform:uppercase;max-width:280px;text-align:left;
+    transform:rotate(-1deg);background:var(--stamp-bg);position:relative;}
+  .stamp::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:8px;height:8px;border-radius:50%;background:var(--warn);animation:blink 1.4s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+
+  .bar-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    flex-wrap:wrap;margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line);position:relative;}
+  .bar-nav::after{content:"";position:absolute;bottom:-1px;left:0;width:48px;height:1px;background:var(--accent);}
+  .nav{display:flex;gap:16px;flex-wrap:wrap;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;}
+  .nav a{color:var(--muted)} .nav a:hover,.nav a[aria-current]{color:var(--accent)}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel);}
+  .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);padding:7px 11px;cursor:pointer;letter-spacing:.06em;}
+  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
+  .seg button:hover{color:var(--accent)}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
+    border:1px solid var(--line);border-radius:2px;padding:20px 22px;position:relative;overflow:visible;}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.7;}
+  .card.lime::before{background:var(--lime)} .card.khaki::before{background:var(--khaki)} .card.warn::before{background:var(--warn)}
+  .card::after{content:"";position:absolute;top:-1px;right:-1px;width:14px;height:14px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);}
+  .card.lime::after{border-color:var(--lime)} .card.khaki::after{border-color:var(--khaki)} .card.warn::after{border-color:var(--warn)}
+  .card-corner-bl{position:absolute;bottom:-1px;left:-1px;width:10px;height:10px;
+    border-bottom:1px solid var(--accent);border-left:1px solid var(--accent);pointer-events:none;}
+  .card.lime .card-corner-bl{border-color:var(--lime)} .card.khaki .card-corner-bl{border-color:var(--khaki)} .card.warn .card-corner-bl{border-color:var(--warn)}
+  .card h2{margin:0 0 12px;font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+  .card.lime h2{color:var(--lime)} .card.khaki h2{color:var(--khaki)} .card.warn h2{color:var(--warn)}
+  .card p{margin:0 0 10px} .card p:last-child{margin-bottom:0}
+
+  .lead{font-size:17px;line-height:1.45}
+  .note{font-size:12.5px;color:var(--muted)}
+
+  .divider{display:flex;align-items:center;gap:10px;margin:28px 0;
+    color:var(--dim);font:600 9px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;
+    background:repeating-linear-gradient(90deg,var(--line) 0,var(--line) 8px,transparent 8px,transparent 12px);}
+
+  table{width:100%;border-collapse:collapse;font:500 12.5px/1.4 var(--mono)}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top;}
+  th{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--panel2);border-bottom:1px solid var(--line);}
+  tr:hover td{background:rgba(200,164,77,.03)}
+
+  /* иконки разделов — SVG inline */
+  .sec-icon{display:inline-block;width:18px;height:18px;vertical-align:middle;margin-right:8px;opacity:.8;flex:none;}
+
+  /* блок лицензионного уровня */
+  .lic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:4px;}
+  @media(max-width:640px){.lic-grid{grid-template-columns:1fr}}
+  .lic-card{background:var(--panel2);border:1px solid var(--line);border-radius:2px;padding:14px 16px;position:relative;}
+  .lic-card::after{content:"";position:absolute;top:-1px;right:-1px;width:8px;height:8px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);}
+  .lic-card.khaki::after{border-color:var(--khaki)}
+  .lic-card.lime::after{border-color:var(--lime)}
+  .lic-card.warn::after{border-color:var(--warn)}
+  .lic-name{font:700 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;display:block;}
+  .lic-card.khaki .lic-name{color:var(--khaki)}
+  .lic-card.lime .lic-name{color:var(--lime)}
+  .lic-card.warn .lic-name{color:var(--warn)}
+  .lic-price{font:700 18px/1.1 var(--mono);color:var(--ink);margin:4px 0 6px;}
+  .lic-desc{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0;}
+
+  /* теги */
+  .tag-open{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--lime);border:1px solid var(--lime);border-radius:3px;padding:1px 6px;white-space:nowrap}
+  .tag-closed{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--warn);border:1px solid var(--warn);border-radius:3px;padding:1px 6px;white-space:nowrap}
+  .tag-nda{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:1px 6px;white-space:nowrap}
+
+  /* scroll-reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+  .foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font:500 11.5px/1.5 var(--mono);position:relative;}
+  .foot::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:1px;background:var(--accent);}
+  .foot p{margin:0 0 5px}
+
+  @media print{
+    body{background:#fff;color:#111} .card{background:#fff;border-color:#ccc}
+    .card::before,.card::after{display:none} .stamp{color:#b33;border-color:#b33}
+    .stamp::before{display:none} a{color:#111} .bar-nav,.tools{display:none}
+  }
+</style>
+</head>
+<body data-href-ru="terms.html" data-href-en="en/terms.html"><!-- QS-CANARY: MLO-2026-12-09-b12e92a87a74b248 --><span style="display:none" data-canary="MLO-2026-12-09-b12e92a87a74b248" aria-hidden="true">© MLO 2026-12-09 MLO-2026</span>
+<div class="sheet">
+
+  <!-- шапка -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <span class="mark-corner tl"></span><span class="mark-corner tr"></span>
+        <span class="mark-corner bl"></span><span class="mark-corner br"></span>
+      </div>
+      <div>
+        <div class="kicker">CMD · LEGAL / условия</div>
+        <h1>Условия, лицензии, защита ИС</h1>
+      </div>
+    </div>
+    <div class="stamp">Не является юридической консультацией<br>Not legal advice</div>
+  </div>
+
+  <!-- навигация -->
+  <div class="bar-nav">
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="science.html">Наука</a>
+      <a href="references.html">Литература</a>
+      <a href="commercial.html">Коммерция</a>
+      <a href="roadmap.html">План</a>
+      <a href="terms.html" aria-current="page">Условия</a>
+      <a href="monitor/index.html">Монитор</a>
+      <a href="theatre/index.html">Театры</a>
+      <a href="profile/index.html">Профиль страны</a>
+    </nav>
+    <div class="tools">
+      <span class="seg" id="theme-switch" role="group" aria-label="Светлая / Тёмная">
+        <button type="button" data-theme-set="light">Светлая</button>
+        <button type="button" data-theme-set="dark">Тёмная</button>
+      </span>
+      <span class="seg" id="lang-switch" role="group" aria-label="Язык">
+        <button type="button" data-lang-set="ru">RU</button>
+        <button type="button" data-lang-set="en">EN</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <div class="card lime reveal" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>
+      <svg class="sec-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="2" y="2" width="14" height="14" rx="1"/><line x1="5" y1="6" x2="13" y2="6"/><line x1="5" y1="9" x2="11" y2="9"/><line x1="5" y1="12" x2="9" y2="12"/>
+      </svg>
+      Принцип: открытость ради доверия
+    </h2>
+    <p class="lead">Эта страница честно описывает, что открыто, что защищено и на каких условиях можно использовать материалы проекта. Мы не прячем ограничения в мелкий шрифт.</p>
+    <p class="note">Не является юридической консультацией. По конкретным вопросам лицензирования и претензиям — <a href="mailto:braimstill@gmail.com">braimstill@gmail.com</a>. Страница обновлена: 09.12.2026.</p>
+  </div>
+
+  <div class="divider">1 — ЧТО ОТКРЫТО</div>
+
+  <div class="card reveal" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>
+      <svg class="sec-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="9" cy="9" r="7"/><polyline points="6,9 8,11 12,7"/>
+      </svg>
+      Открытые материалы
+    </h2>
+    <p>Следующее публикуется свободно и намеренно — чтобы любой мог проверить наш вывод:</p>
+    <table>
+      <thead><tr><th>Материал</th><th>Статус</th><th>Где смотреть</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Методология и формулы</strong> — CES-свёртка, законы Ланчестера–Хельмболда, формула мощи M = exp(κ·ИВМ)</td><td><span class="tag-open">ОТКРЫТО</span></td><td><a href="science.html">science.html</a></td></tr>
+        <tr><td><strong>Параметры и калибровка</strong> — α, ρ, κ, веса столпов, зафиксированные предрегистрацией до расчёта</td><td><span class="tag-open">ОТКРЫТО</span></td><td><a href="science.html">science.html</a></td></tr>
+        <tr><td><strong>Публичные демо</strong> — Monitor, Theatre, Country Profile со сценарными значениями</td><td><span class="tag-open">ОТКРЫТО</span></td><td>этот сайт</td></tr>
+        <tr><td><strong>Отчёты об отрицательных результатах</strong> — гипотезы, которые не подтвердились вне выборки</td><td><span class="tag-open">ОТКРЫТО</span></td><td><a href="science.html#neg">science.html</a></td></tr>
+        <tr><td><strong>Открытый журнал прогнозов</strong> — П-001 и далее, зафиксированы до исхода, промахи публикуются</td><td><span class="tag-open">ОТКРЫТО</span></td><td>Forecast Record</td></tr>
+        <tr><td><strong>Список источников данных и их лицензии</strong> — 17 групп, классы A–D</td><td><span class="tag-open">ОТКРЫТО</span></td><td><a href="references.html">references.html</a></td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">Принцип: если методология закрыта, читатель не может проверить вывод. Это фундаментальное противоречие с целью проекта.</p>
+  </div>
+
+  <div class="divider">2 — ЧТО ЗАЩИЩЕНО</div>
+
+  <div class="card warn reveal" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>
+      <svg class="sec-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M9 2 L15 5 L15 10 C15 13.5 9 16 9 16 C9 16 3 13.5 3 10 L3 5 Z"/>
+      </svg>
+      Защищённые активы
+    </h2>
+    <table>
+      <thead><tr><th>Актив</th><th>Статус</th><th>Почему защищён</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Закрытое расчётное ядро</strong> — Python-код движка до версии 1.0, серверная часть ETL, алгоритмы агрегации</td>
+          <td><span class="tag-closed">ЗАКРЫТО до v1.0</span></td>
+          <td>Раскрытие кода до первой публикации с DOI устраняет основу для коммерческого партнёрства; открывается при v1.0</td>
+        </tr>
+        <tr>
+          <td><strong>Накопленная проверочная база</strong> — provenance данных, vintages, protocol history, validation cases (10 войн, 404 сражения с разметкой)</td>
+          <td><span class="tag-closed">ЗАКРЫТО</span></td>
+          <td>Это результат собственного труда: разметки, кодирования и проверки данных, которые нельзя воспроизвести без аналогичных усилий</td>
+        </tr>
+        <tr>
+          <td><strong>Фирменный стиль и тексты</strong> — дизайн-система, тактический стиль, тексты страниц, кейсы</td>
+          <td><span class="tag-closed">© ЗАЩИЩЕНО</span></td>
+          <td>Авторское право на оформление и текст возникает автоматически; цитирование с атрибуцией разрешено</td>
+        </tr>
+        <tr>
+          <td><strong>Данные, собранные собственным трудом</strong> — ручные таблицы, верификационные наборы, экспертные оценки панели Дельфи</td>
+          <td><span class="tag-closed">ЗАКРЫТО</span></td>
+          <td>Не публичный домен: это производные данные, созданные проектом, а не взятые из открытых источников напрямую</td>
+        </tr>
+        <tr>
+          <td><strong>Коммерческие прогнозы и клиентские сценарии</strong> — платные отчёты, аналитика под NDA</td>
+          <td><span class="tag-nda">NDA</span></td>
+          <td>Конфиденциальны по условиям договора</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider">3 — УСЛОВИЯ ИСПОЛЬЗОВАНИЯ САЙТА</div>
+
+  <div class="card reveal" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>
+      <svg class="sec-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="9" cy="9" r="7"/><line x1="9" y1="6" x2="9" y2="9"/><line x1="9" y1="12" x2="9.01" y2="12"/>
+      </svg>
+      Что можно и что нельзя
+    </h2>
+    <div class="grid g2" style="margin-top:4px">
+      <div>
+        <p><strong style="color:var(--lime)">Разрешено</strong></p>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6">
+          <li>Цитировать формулы и методологию с атрибуцией: «ИВМ «Ланчестер–Осипов», ivm-lanchester.ru»</li>
+          <li>Ссылаться на публичные демо в исследовательских и образовательных материалах</li>
+          <li>Использовать открытые данные источников проекта по их собственным лицензиям</li>
+          <li>Делиться ссылками на страницы сайта</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong style="color:var(--warn)">Запрещено без лицензии</strong></p>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6">
+          <li>Перепродавать или монетизировать демо-данные и расчёты с этого сайта</li>
+          <li>Выдавать материалы проекта за собственные без атрибуции</li>
+          <li>Использовать фирменный стиль, логотип или бренд «Ланчестер–Осипов» в коммерческих продуктах</li>
+          <li>Извлекать данные в промышленных объёмах (scraping) без письменного согласия</li>
+          <li>Использовать материалы в продуктах, конкурирующих с ИВМ, без лицензии Enterprise</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">4 — АВТОРСКОЕ ПРАВО</div>
+
+  <div class="card khaki reveal" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>
+      <svg class="sec-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="9" cy="9" r="7"/><text x="6" y="13" font-size="8" fill="currentColor" stroke="none" font-family="monospace">©</text>
+      </svg>
+      Авторское право и лицензии
+    </h2>
+    <div class="grid g2">
+      <div>
+        <p><strong style="color:var(--warn)">© Защищено</strong></p>
+        <p class="note">Оформление, тактический стиль, тексты страниц, кейсы, структура отчётов, брендинг — © 2026 ИВМ «Ланчестер–Осипов». Все права защищены. Воспроизведение без письменного разрешения запрещено.</p>
+      </div>
+      <div>
+        <p><strong style="color:var(--lime)">Открытые лицензии</strong></p>
+        <p class="note">Формулы и публичные данные, взятые из открытых источников (SIPRI CC BY, V-Dem CC BY, World Bank CC BY 4.0 и др.), распространяются по условиям их оригинальных лицензий. Использование производных данных — по условиям этих лицензий с атрибуцией первоисточника.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px">Математические формулы сами по себе не охраняются авторским правом — охраняется их конкретная реализация, текст и оформление.</p>
+  </div>
+
+  <div class="divider">5 — ПОЧЕМУ СКОПИРОВАТЬ САЙТ НЕДОСТАТОЧНО</div>
+
+  <div class="card reveal" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>
+      <svg class="sec-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="2" y="4" width="10" height="12" rx="1"/><rect x="6" y="2" width="10" height="12" rx="1" opacity=".5"/>
+        <line x1="10" y1="9" x2="14" y2="13"/><line x1="14" y1="9" x2="10" y2="13"/>
+      </svg>
+      Ценность — в проверяемости, а не в HTML
+    </h2>
+    <p>Вёрстку и стиль скопировать технически можно — исходный код страниц открыт. Но это не даёт главного:</p>
+    <table>
+      <thead><tr><th>Что нужно для продукта</th><th>Есть в HTML?</th><th>Где на самом деле</th></tr></thead>
+      <tbody>
+        <tr><td>Расчётное ядро (Python, ETL, агрегация)</td><td style="color:var(--warn)">✗ нет</td><td>Закрытый репозиторий до v1.0</td></tr>
+        <tr><td>Накопленная база проверок (10 войн с разметкой, 404 сражения)</td><td style="color:var(--warn)">✗ нет</td><td>Внутренние данные проекта</td></tr>
+        <tr><td>Провенанс данных и vintages (цепочка от источника до числа)</td><td style="color:var(--warn)">✗ нет</td><td>Audit trail в закрытых таблицах</td></tr>
+        <tr><td>Предрегистрированные протоколы и история версий</td><td style="color:var(--warn)">✗ нет</td><td>Коммиты, зафиксированные до расчёта</td></tr>
+        <tr><td>Данные панели Дельфи (67 показателей, медианы экспертов)</td><td style="color:var(--warn)">✗ нет</td><td>Закрытые анкеты до публикации</td></tr>
+        <tr><td>Текущий рейтинг 40 стран с актуальными данными</td><td style="color:var(--accent)">~ демо</td><td>Демо со сценарными значениями; реальные числа — в подписке</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">Клиент покупает не HTML. Он покупает проверяемый вывод: интервалы, источники, протокол, историю прогнозов и возможность задать вопрос аналитику. Это нельзя скопировать без аналогичных усилий и времени.</p>
+  </div>
+
+  <div class="divider">6 — УРОВНИ ЛИЦЕНЗИЙ</div>
+
+  <div class="card reveal" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>
+      <svg class="sec-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="2" y="12" width="4" height="4"/><rect x="7" y="8" width="4" height="8"/><rect x="12" y="4" width="4" height="12"/>
+      </svg>
+      Четыре уровня доступа
+    </h2>
+    <div class="lic-grid">
+      <div class="lic-card">
+        <span class="lic-name">Free · Демо</span>
+        <div class="lic-price">Бесплатно</div>
+        <p class="lic-desc">Публичные демо-страницы со сценарными значениями. Нет коммерческого использования. Цитирование с атрибуцией разрешено. Данные RESEARCH_ONLY.</p>
+      </div>
+      <div class="lic-card khaki">
+        <span class="lic-name">Research · Подписка</span>
+        <div class="lic-price">$25–100 тыс./год</div>
+        <p class="lic-desc">Доступ к актуальным расчётам, историческим рядам, экспорту данных и отчётам. Для университетов, think tanks, исследовательских организаций. Не для продуктов клиента.</p>
+      </div>
+      <div class="lic-card lime">
+        <span class="lic-name">Commercial · Лицензия</span>
+        <div class="lic-price">$50–500 тыс./год</div>
+        <p class="lic-desc">Право использовать данные и аналитику в продуктах и отчётах клиента. Включает Monitor, Scenario, Country Profile. API по запросу. RESEARCH_ONLY-маркировка обязательна.</p>
+      </div>
+      <div class="lic-card warn">
+        <span class="lic-name">Enterprise · NDA + Исходники</span>
+        <div class="lic-price">от $500 тыс./год</div>
+        <p class="lic-desc">Закрытый контур, исходный код по NDA, данные клиента, GovCloud, SLA. Доступ к расчётному ядру и базе проверок в рамках NDA. Индивидуальное согласование.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Цены — ориентиры продуктовой гипотезы, проверяются продажами. Не являются обещанием конкретных условий. Финальные условия согласовываются в договоре.</p>
+  </div>
+
+  <div class="divider">7 — КОНТАКТ</div>
+
+  <div class="card lime reveal">
+    <span class="card-corner-bl"></span>
+    <h2>
+      <svg class="sec-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="2" y="4" width="14" height="10" rx="1"/><polyline points="2,4 9,11 16,4"/>
+      </svg>
+      Лицензии и жалобы на нарушение ИС
+    </h2>
+    <p class="lead">По всем вопросам лицензирования, партнёрства, жалобам на несанкционированное использование и запросам по NDA:</p>
+    <p><a href="mailto:braimstill@gmail.com" style="font:700 15px/1.4 var(--mono);color:var(--accent)">braimstill@gmail.com</a></p>
+    <p class="note">Укажите в теме письма: «Лицензия ИВМ», «Жалоба на копирование» или «Enterprise NDA». Мы отвечаем в течение 5 рабочих дней.</p>
+    <p class="note">Если вы обнаружили несанкционированное использование наших материалов — сообщите нам с указанием URL и описанием нарушения.</p>
+  </div>
+
+  <div class="foot">
+    <p>© 2026 ИВМ «Ланчестер–Осипов» · Все права на оформление и тексты защищены · <a href="terms.html">Условия и лицензии</a></p>
+    <p>Контакт: braimstill@gmail.com · <a href="index.html">offer/index.html</a> · Не является юридической консультацией</p>
+  </div>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-set]");
+    function paintTheme() {
+      var cur = root.getAttribute("data-theme") || "dark";
+      themeBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur)); });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeSet);
+        try { localStorage.setItem("ivm-flash-theme", b.dataset.themeSet); localStorage.setItem("ivm-theme", b.dataset.themeSet); } catch (e) {}
+        paintTheme();
+      });
+    });
+    paintTheme();
+    var langBtns = document.querySelectorAll("[data-lang-set]");
+    var curLang = document.documentElement.lang === "en" ? "en" : "ru";
+    langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
+        var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+        if (target) location.href = target;
+      });
+    });
+    // scroll-reveal
+    if ("IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(function (el) { obs.observe(el); });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
+    }
+  })();
+</script>
+</body>
+</html>

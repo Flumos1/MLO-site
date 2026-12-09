@@ -166,7 +166,7 @@
   }
 </style>
 </head>
-<body data-href-ru="commercial.html" data-href-en="commercial.html">
+<body data-href-ru="commercial.html" data-href-en="commercial.html"><!-- QS-CANARY: MLO-2026-12-09-8da006f71a11634a --><span style="display:none" data-canary="MLO-2026-12-09-8da006f71a11634a" aria-hidden="true">© MLO 2026-12-09 MLO-2026</span>
 <div class="sheet">
 
   <!-- шапка -->
@@ -192,6 +192,8 @@
       <a href="references.html">Литература</a>
       <a href="commercial.html" aria-current="page">Коммерция</a>
       <a href="roadmap.html">План</a>
+      <a href="process.html">Как работаем</a>
+      <a href="terms.html">Условия</a>
       <a href="monitor/index.html">Монитор</a>
       <a href="theatre/index.html">Театры</a>
       <a href="profile/index.html">Профиль страны</a>
@@ -398,6 +400,76 @@
       <p><a class="tac-link" href="profile/index.html">Открыть демо</a></p>
     </div>
   </div>
+
+  <div class="divider">ЦЕНА И ОКУПАЕМОСТЬ</div>
+
+  <div class="grid g3">
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Free</h2>
+      <p class="price-lead">$0</p>
+      <p>Публичный рейтинг, 1–2 демо-сценария, методология. Без коммерческого использования.</p>
+    </div>
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Research</h2>
+      <p class="price-lead">$5–30 тыс.</p>
+      <p>Отчёт по стране или театру: интервалы, источники, audit trail. Диагностика за проект.</p>
+    </div>
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Commercial</h2>
+      <p class="price-lead">$40–300 тыс./год</p>
+      <p>Монитор, сценарии, API, до N пользователей. Банки, страховщики, корпорации.</p>
+    </div>
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Enterprise</h2>
+      <p class="price-lead">$500 тыс.–2 млн/год</p>
+      <p>Закрытый контур, данные клиента, SLA, NDA, обучение. Госструктуры и холдинги.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Калькулятор окупаемости</h2>
+    <p class="note">Грубая оценка: сколько стоит не знать, и за сколько это окупает продукт. Иллюстрация, а не обещание — гипотеза B2B-позиционирования.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:720px;margin-top:10px">
+      <label style="font:500 12px/1.4 var(--mono);color:var(--muted)">Экспозиция, USD млн
+        <input id="roi-exp" type="number" value="500" min="0" step="10" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:3px">
+      </label>
+      <label style="font:500 12px/1.4 var(--mono);color:var(--muted)">Стран присутствия
+        <input id="roi-countries" type="number" value="12" min="1" step="1" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:3px">
+      </label>
+      <label style="font:500 12px/1.4 var(--mono);color:var(--muted)">Вероятность события/год, %
+        <input id="roi-prob" type="number" value="8" min="0" max="100" step="1" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:3px">
+      </label>
+      <label style="font:500 12px/1.4 var(--mono);color:var(--muted)">Тариф, USD тыс./год
+        <input id="roi-price" type="number" value="80" min="1" step="5" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:3px">
+      </label>
+    </div>
+    <div id="roi-out" style="margin-top:14px;font-family:var(--mono);font-size:13px;line-height:1.9"></div>
+  </div>
+  <script>
+  (function(){
+    function fmt(n){return n.toLocaleString('ru-RU',{maximumFractionDigits:0});}
+    function calc(){
+      var exp=+document.getElementById('roi-exp').value||0;
+      var cnt=+document.getElementById('roi-countries').value||1;
+      var prob=(+document.getElementById('roi-prob').value||0)/100;
+      var price=+document.getElementById('roi-price').value||0;
+      var share=Math.min(0.15,0.03+cnt*0.004);
+      var risk=exp*prob*share*0.5*1000;
+      var roi=price>0?risk/price:0;
+      document.getElementById('roi-out').innerHTML=
+        'Экспозиция под риском (оценка): <b>$'+fmt(risk)+' тыс.</b><br>'+
+        'Цена продукта: <b>$'+fmt(price)+' тыс./год</b><br>'+
+        'Окупаемость при одном предотвращённом событии: <b>'+(roi>0?roi.toFixed(1):'—')+'×</b>';
+    }
+    ['roi-exp','roi-countries','roi-prob','roi-price'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',calc);});
+    calc();
+  })();
+  </script>
 
   <div class="foot">
     <p>Контакт: braimstill@gmail.com · ИВМ «Ланчестер–Осипов» · не является инвестиционной рекомендацией</p>
