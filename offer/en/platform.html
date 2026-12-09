@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we offer — MPI</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem("ivm-flash-theme") || localStorage.getItem("ivm-theme");
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  /* ── TACTICAL TOKENS ── */
+  :root {
+    --bg:       #0a0e0a;
+    --panel:    #1a2418;
+    --panel2:   #0f160e;
+    --line:     #2a3828;
+    --line2:    #1e2b1c;
+    --ink:      #e8e8e8;
+    --muted:    #8a9e88;
+    --dim:      #566854;
+    --accent:   #c8a44d;   /* amber */
+    --khaki:    #4a7c3f;   /* khaki */
+    --lime:     #7ec44e;   /* signal green */
+    --warn:     #ff6b57;
+    --on-accent:#0a0e0a;
+    --on-lime:  #0a0e0a;
+    --on-warn:  #0a0e0a;
+    --glow1:    rgba(200,164,77,.07);
+    --glow2:    rgba(74,124,63,.05);
+    --range:    rgba(200,164,77,.18);
+    --stamp-bg: rgba(255,107,87,.06);
+    --mono:     ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:     -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg:       #f4f5f0;
+    --panel:    #ffffff;
+    --panel2:   #eaece6;
+    --line:     #cdd5c8;
+    --line2:    #dde3d8;
+    --ink:      #141a12;
+    --muted:    #5a6e54;
+    --dim:      #7a8e74;
+    --accent:   #8c6a1a;
+    --khaki:    #3a6230;
+    --lime:     #4a8e1e;
+    --warn:     #c03a26;
+    --on-accent:#ffffff;
+    --on-lime:  #ffffff;
+    --on-warn:  #ffffff;
+    --glow1:    rgba(140,106,26,.06);
+    --glow2:    rgba(58,98,48,.04);
+    --range:    rgba(140,106,26,.15);
+    --stamp-bg: rgba(192,58,38,.05);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg:       #f4f5f0;
+      --panel:    #ffffff;
+      --panel2:   #eaece6;
+      --line:     #cdd5c8;
+      --line2:    #dde3d8;
+      --ink:      #141a12;
+      --muted:    #5a6e54;
+      --dim:      #7a8e74;
+      --accent:   #8c6a1a;
+      --khaki:    #3a6230;
+      --lime:     #4a8e1e;
+      --warn:     #c03a26;
+      --on-accent:#ffffff;
+      --on-lime:  #ffffff;
+      --on-warn:  #ffffff;
+      --glow1:    rgba(140,106,26,.06);
+      --glow2:    rgba(58,98,48,.04);
+      --range:    rgba(140,106,26,.15);
+      --stamp-bg: rgba(192,58,38,.05);
+      color-scheme: light;
+    }
+  }
+
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      /* millimetre grid — fine */
+      linear-gradient(rgba(200,164,77,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,77,.04) 1px, transparent 1px),
+      /* millimetre grid — coarse */
+      linear-gradient(rgba(200,164,77,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,77,.08) 1px, transparent 1px),
+      /* radial glow */
+      radial-gradient(1200px 500px at 10% -5%, var(--glow1), transparent 60%),
+      radial-gradient(900px 400px at 95% 5%, var(--glow2), transparent 55%);
+    background-size:
+      5px 5px,
+      5px 5px,
+      50px 50px,
+      50px 50px,
+      100% 100%,
+      100% 100%;
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  :root[data-theme="light"] body,
+  @media (prefers-color-scheme: light) {
+    body { background-image:
+      linear-gradient(rgba(140,106,26,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,106,26,.03) 1px, transparent 1px),
+      linear-gradient(rgba(140,106,26,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,106,26,.06) 1px, transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%, var(--glow1), transparent 60%),
+      radial-gradient(900px 400px at 95% 5%, var(--glow2), transparent 55%);
+    }
+  }
+  a { color: var(--accent); text-decoration: none }
+  a:hover { text-decoration: underline }
+
+  /* ── LAYOUT ── */
+  .sheet { max-width: 1140px; margin: 0 auto; padding: 28px 20px 64px }
+
+  /* ── TOP BAR ── */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  /* corner tick marks */
+  .top::before, .top::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .top::before { left: 0 }
+  .top::after  { right: 0 }
+
+  /* ── BRAND / LOGO ── */
+  .brand { display: flex; align-items: center; gap: 14px }
+  .mark {
+    width: 38px; height: 38px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    position: relative;
+    flex: none;
+    background: var(--panel2);
+    overflow: visible;
+  }
+  /* Corner ticks on logo */
+  .mark::before, .mark::after {
+    content: "";
+    position: absolute;
+    background: var(--accent);
+  }
+  /* Vector A → */
+  .mark::before {
+    left: 7px; right: 18px; top: 18px; height: 2px;
+    transform: rotate(-28deg) translateY(-4px);
+    transform-origin: left center;
+  }
+  /* Vector ← B */
+  .mark::after {
+    left: 18px; right: 7px; top: 18px; height: 2px;
+    transform: rotate(28deg) translateY(4px);
+    transform-origin: right center;
+    opacity: .6;
+  }
+  .mark-corner {
+    position: absolute;
+    border-color: var(--accent);
+    border-style: solid;
+    width: 7px; height: 7px;
+    border-width: 0;
+  }
+  .mark-corner.tl { top: 3px; left: 3px; border-top-width: 1px; border-left-width: 1px }
+  .mark-corner.tr { top: 3px; right: 3px; border-top-width: 1px; border-right-width: 1px }
+  .mark-corner.bl { bottom: 3px; left: 3px; border-bottom-width: 1px; border-left-width: 1px }
+  .mark-corner.br { bottom: 3px; right: 3px; border-bottom-width: 1px; border-right-width: 1px }
+
+  .kicker {
+    font: 600 10px/1 var(--mono);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .brand h1 {
+    margin: 4px 0 0;
+    font-size: 20px;
+    letter-spacing: .02em;
+    font-weight: 700;
+  }
+
+  /* ── STATUS BADGE ── */
+  .stamp {
+    border: 1px solid var(--warn);
+    color: var(--warn);
+    border-radius: 3px;
+    padding: 8px 12px 8px 32px;
+    font: 600 10px/1.3 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    max-width: 280px;
+    text-align: left;
+    transform: rotate(-1deg);
+    background: var(--stamp-bg);
+    position: relative;
+  }
+  /* blinking indicator */
+  .stamp::before {
+    content: "";
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--warn);
+    animation: blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1 }
+    50%       { opacity: .15 }
+  }
+
+  /* ── NAV BAR ── */
+  .bar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .bar-nav::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 48px; height: 1px;
+    background: var(--accent);
+  }
+  .nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font: 600 11px/1.4 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .nav a { color: var(--muted) }
+  .nav a:hover, .nav a[aria-current] { color: var(--accent) }
+
+  .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+  .seg button {
+    border: 0; background: transparent;
+    color: var(--muted);
+    font: 600 11px/1 var(--mono);
+    padding: 7px 11px;
+    cursor: pointer;
+    letter-spacing: .06em;
+  }
+  .seg button[aria-pressed="true"] { background: var(--panel2); color: var(--ink) }
+  .seg button:hover { color: var(--accent) }
+
+  /* ── CARDS ── */
+  .grid { display: grid; gap: 16px }
+  .g2  { grid-template-columns: 1.35fr 1fr }
+  .g3  { grid-template-columns: repeat(3, 1fr) }
+  @media (max-width: 860px) { .g2, .g3 { grid-template-columns: 1fr } }
+
+  /* Tactical card with corner ticks */
+  .card {
+    background: linear-gradient(160deg, var(--panel) 0%, var(--panel2) 100%);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: visible;
+  }
+  /* left accent border */
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    opacity: .7;
+  }
+  .card.khaki::before  { background: var(--khaki) }
+  .card.lime-c::before { background: var(--lime) }
+
+  /* top-right corner tick */
+  .card::after {
+    content: "";
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 14px; height: 14px;
+    border-top: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+  }
+  .card.khaki::after  { border-color: var(--khaki) }
+  .card.lime-c::after { border-color: var(--lime) }
+
+  /* bottom-left corner tick */
+  .card-corner-bl {
+    position: absolute;
+    bottom: -1px; left: -1px;
+    width: 10px; height: 10px;
+    border-bottom: 1px solid var(--accent);
+    border-left: 1px solid var(--accent);
+    pointer-events: none;
+  }
+  .card.khaki .card-corner-bl  { border-color: var(--khaki) }
+  .card.lime-c .card-corner-bl { border-color: var(--lime) }
+
+  .card h2 {
+    margin: 0 0 12px;
+    font: 600 10px/1 var(--mono);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .card.khaki h2  { color: var(--khaki) }
+  .card.lime-c h2 { color: var(--lime) }
+  .card p { margin: 0 0 10px }
+
+  .lead { font-size: 17px; line-height: 1.45 }
+  .note { font-size: 12.5px; color: var(--muted) }
+  .conf { color: var(--muted) }
+
+  /* ── DIVIDER WITH TICKS ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0;
+    color: var(--dim);
+    font: 600 9px/1 var(--mono);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--line) 0, var(--line) 8px,
+      transparent 8px, transparent 12px
+    );
+  }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; font: 500 12.5px/1.4 var(--mono) }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line2);
+    vertical-align: top;
+  }
+  th {
+    color: var(--dim);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    background: var(--panel2);
+    border-bottom: 1px solid var(--line);
+  }
+  td.r, th.r { text-align: right }
+  tr:hover td { background: rgba(200,164,77,.03) }
+  .track td { font-size: 12px }
+
+  /* ── KPI ── */
+  .kpi { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 20px }
+  .kpi div {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 12px 18px;
+    min-width: 150px;
+    position: relative;
+  }
+  .kpi div::after {
+    content: "";
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 10px; height: 10px;
+    border-top: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+  }
+  .kpi b { display: block; font: 700 26px/1.1 var(--mono); color: var(--accent) }
+  .kpi span { font: 600 9.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim) }
+
+  /* ── STATUS ── */
+  .status { font: 600 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase }
+  .pending { color: var(--accent) }
+  .scored  { color: var(--lime) }
+
+  /* ── CHIP ── */
+  .chip { display: inline-block; padding: 2px 7px; border-radius: 2px; font: 600 10px/1.5 var(--mono); letter-spacing: .06em }
+  .up   { background: var(--khaki); color: #e8e8e8; border: 1px solid var(--khaki) }
+  .down { background: var(--warn); color: #fff; border: 1px solid var(--warn) }
+
+  /* ── HERO ── */
+  .hero-lead {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+    max-width: 720px;
+  }
+
+  /* ── EVIDENCE TABLE ── */
+  .proof-table td:first-child { font-weight: 600; white-space: nowrap; color: var(--ink) }
+
+  /* ── PRODUCT CARDS (3 cols) ── */
+  .product-cards { margin-top: 16px }
+  .product-cards .card h2 { font-size: 11px; letter-spacing: .2em }
+  .price-lead {
+    font: 700 22px/1.2 var(--mono);
+    color: var(--accent);
+    margin: 14px 0 4px;
+  }
+  .card.khaki .price-lead  { color: var(--khaki) }
+  .card.lime-c .price-lead { color: var(--lime) }
+
+  /* ── TACTICAL LINKS (demo links) ── */
+  .tac-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 11px/1 var(--mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 7px 12px;
+    transition: border-color .15s, background .15s;
+    position: relative;
+  }
+  .tac-link::before {
+    content: "▶";
+    font-size: 8px;
+    opacity: .7;
+  }
+  .tac-link:hover {
+    border-color: var(--accent);
+    background: rgba(200,164,77,.06);
+    text-decoration: none;
+  }
+
+  /* ── CROSS-PROJECT SCENARIOS ── */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  @media (max-width: 600px) { .scenario-grid { grid-template-columns: 1fr } }
+  .scenario-item {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 14px 16px;
+    background: var(--panel2);
+    position: relative;
+  }
+  .scenario-item::after {
+    content: "";
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 10px; height: 10px;
+    border-top: 1px solid var(--khaki);
+    border-right: 1px solid var(--khaki);
+  }
+  .scenario-item b { display: block; margin-bottom: 4px; font-size: 13.5px }
+
+  /* ── FOOTER ── */
+  .foot {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font: 500 11.5px/1.5 var(--mono);
+    position: relative;
+  }
+  .foot::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 0;
+    width: 48px; height: 1px;
+    background: var(--accent);
+  }
+  .foot p { margin: 0 0 5px }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; color: #111 }
+    .card, .kpi div, .scenario-item { background: #fff; border-color: #ccc }
+    .card::before, .card::after { display: none }
+    .stamp { color: #b33; border-color: #b33 }
+    .stamp::before { display: none }
+    a { color: #111 }
+    .bar-nav, .tools { display: none }
+    .price-lead { color: #111 }
+    .kpi b { color: #111 }
+  }
+</style>
+</head>
+<body data-href-ru="../platform.html" data-href-en="platform.html"><!-- QS-CANARY: MLO-2026-12-09-ad9dc6f8d59bb547 --><span style="display:none" data-canary="MLO-2026-12-09-ad9dc6f8d59bb547" aria-hidden="true">© MLO 2026-12-09 MLO-2026</span><div class="sheet">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><span class="mark-corner tl"></span><span class="mark-corner tr"></span><span class="mark-corner bl"></span><span class="mark-corner br"></span></div>
+      <div><div class="kicker">CMD · PLATFORM / unified platform</div><h1>Unified platform</h1></div>
+    </div>
+    <div class="stamp">Is not investment advice</div>
+  </div>
+
+  <div class="bar-nav">
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="science.html">Science</a>
+      <a href="references.html">References</a>
+      <a href="commercial.html">Commercial</a>
+      <a href="buyers.html">Who</a>
+      <a href="products.html">Products</a>
+      <a href="journal.html">Forecast log</a>
+      <a href="demo.html">Demo case</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="process.html">How we work</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <div class="tools">
+      <span class="seg" id="theme-switch" role="group" aria-label="Тема"><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></span>
+      <span class="seg" id="lang-switch" role="group" aria-label="Язык"><button type="button" data-lang-set="ru">RU</button><button type="button" data-lang-set="en">EN</button></span>
+    </div>
+  </div>
+
+  <div class="card amber-c">
+    <span class="card-corner-bl"></span>
+    <h2>Unified analytics platform</h2>
+<p class="lead">Three specialised tools — military, economic, and financial — are connected into an end-to-end analytics pipeline. The output of each layer feeds the next.</p><p class="note">Status: RESEARCH_ONLY. All numbers are scenario estimates, not investment advice.</p>
+  </div>
+<div class="grid g2">  <div class="card khaki">
+    <span class="card-corner-bl"></span>
+    <h2>IVM — Military Power Index</h2>
+<p><b>Military power, theatres, scenarios.</b></p><ul><li>Lanchester–Osipov index across 253 indicators, 40 countries.</li><li>Theatres: Hormuz, Baltic, Taiwan Strait, Arctic.</li><li>Scenario analysis of coalitions and confrontations.</li></ul><p><a class="tac-link" href="https://flumos1.github.io/MLO-site/offer/">Go to IVM site →</a></p>
+  </div>
+  <div class="card lime">
+    <span class="card-corner-bl"></span>
+    <h2>AMFE — World economy</h2>
+<p><b>MRIO, CPI forecast, supply chains.</b></p><ul><li>Multi-Regional Input-Output tables for 44 countries.</li><li>CPI and supply-shock forecasts.</li><li>Global supply-chain disruption analysis.</li></ul><p><a class="tac-link" href="https://flumos1.github.io/Word-economic-model-/">Go to AMFE site →</a></p>
+  </div>
+</div>
+<div class="grid g2">  <div class="card warn">
+    <span class="card-corner-bl"></span>
+    <h2>DREAM — Portfolio risk</h2>
+<p><b>VaR/ES, stress tests on open data.</b></p><ul><li>Value-at-Risk and Expected Shortfall.</li><li>Geopolitical stress tests driven by IVM scenarios.</li><li>Runs entirely on open data.</li></ul><p><a class="tac-link" href="https://flumos1.github.io/DREAM-site/">Go to DREAM site →</a></p>
+  </div>
+  <div class="card amber">
+    <span class="card-corner-bl"></span>
+    <h2>QuoteSpring — Open quotes</h2>
+<p><b>CC0 · public blockchain · open data.</b></p><ul><li>Quotes from public blockchains under CC0 licence.</li><li>Direct feed into DREAM with no commercial provider dependency.</li><li>Data repository open for audit.</li></ul><p><a class="tac-link" href="https://github.com/Flumos1/QuoteSpring-Data">QuoteSpring repository →</a></p>
+  </div>
+</div>
+  <div class="card lime-c">
+    <span class="card-corner-bl"></span>
+    <h2>Data flow diagram</h2>
+<div style="overflow:auto"><table class="track"><tr><th>Source</th><th>Output</th><th>Feeds</th></tr><tr><td><b>IVM</b></td><td>Military power, scenarios</td><td>AMFE</td></tr><tr><td><b>AMFE</b></td><td>Oil, freight, CPI</td><td>DREAM</td></tr><tr><td><b>QuoteSpring</b></td><td>CC0 quotes</td><td>DREAM</td></tr><tr><td><b>DREAM</b></td><td>VaR/ES, stress</td><td>Client</td></tr></table></div><p class="note">One-way flow. No circular accounting by design.</p>
+  </div>
+  <div class="card amber-c">
+    <span class="card-corner-bl"></span>
+    <h2>Demo case: Hormuz blockade</h2>
+<p class="lead">End-to-end example: from IVM military assessment — through AMFE economics — to DREAM market risk.</p><p><a class="tac-link" href="demo.html">Open demo case →</a></p>
+  </div>
+
+
+<div class="foot">
+    <p>© 2026 IVM Lanchester–Osipov · All rights reserved · <a href="terms.html">Terms</a></p>
+  
+    <p>Contact: braimstill@gmail.com · MPI Lanchester–Osipov · not investment advice</p>
+      <p>© 2026 IVM Lanchester–Osipov · All rights reserved on design and text · <a href="terms.html">Terms &amp; licences</a></p>
+  </div>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-set]");
+    function paintTheme() {
+      var cur = root.getAttribute("data-theme") || "dark";
+      themeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur));
+      });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeSet);
+        try {
+          localStorage.setItem("ivm-flash-theme", b.dataset.themeSet);
+          localStorage.setItem("ivm-theme", b.dataset.themeSet);
+        } catch (e) {}
+        paintTheme();
+      });
+    });
+    paintTheme();
+    var langBtns = document.querySelectorAll("[data-lang-set]");
+    var curLang = document.documentElement.lang === "en" ? "en" : "ru";
+    langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
+        var target = b.dataset.langSet 
