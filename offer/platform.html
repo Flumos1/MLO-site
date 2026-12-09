@@ -637,4 +637,11 @@
       b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
       b.addEventListener("click", function () {
         try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
-        var target = b.dataset.langSet 
+        var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+        if (target) location.href = target;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
