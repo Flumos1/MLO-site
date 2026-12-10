@@ -533,7 +533,7 @@
   }
 </style>
 </head>
-<body data-href-ru="../trust.html" data-href-en="trust.html"><!-- QS-CANARY: MLO-2026-12-10-b07bb8d611339d3a --><span style="display:none" data-canary="MLO-2026-12-10-b07bb8d611339d3a" aria-hidden="true">© MLO 2026-12-10 MLO-2026</span><div class="sheet">
+<body data-href-ru="../trust.html" data-href-en="trust.html"><!-- QS-CANARY: MLO-2026-12-10-fde1a8ebc88d22b8 --><span style="display:none" data-canary="MLO-2026-12-10-fde1a8ebc88d22b8" aria-hidden="true">© MLO 2026-12-10 MLO-2026</span><div class="sheet">
 
   <div class="top">
     <div class="brand">
@@ -585,7 +585,25 @@
   </div>
 
 
-<div class="foot">
+  <div class="card" id="trust-live">
+    <span class="card-corner-bl"></span>
+    <h2>Trust score (live)</h2>
+    <div id="trust-live-body" class="note">loading…</div>
+  </div>
+  <script>
+  (function(){
+    var el=document.getElementById('trust-live-body'); if(!el) return;
+    var path=(location.pathname.indexOf('/en/')>-1)?'../data/trust_score.json':'data/trust_score.json';
+    fetch(path).then(function(r){return r.json();}).then(function(d){
+      var s='Status: '+d.status+' · forecasts '+d.n_log+' · resolved '+d.n_resolved;
+      if(d.status==='measured'){ s+=' · Brier '+d.brier+' · edge '+d.edge+' · hit '+d.hit_rate; }
+      else { s+=' · Brier not published until outcomes'; }
+      el.textContent=s;
+    }).catch(function(){ el.textContent='Forming (no outcomes).'; });
+  })();
+  </script>
+
+  <div class="foot">
     <p>© 2026 IVM Lanchester–Osipov · All rights reserved · <a href="terms.html">Terms</a></p>
   
     <p>Contact: braimstill@gmail.com · MPI Lanchester–Osipov · not investment advice</p>

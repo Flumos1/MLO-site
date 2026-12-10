@@ -533,7 +533,7 @@
   }
 </style>
 </head>
-<body data-href-ru="trust.html" data-href-en="en/trust.html"><!-- QS-CANARY: MLO-2026-12-10-a4f620c7d4e7dcb9 --><span style="display:none" data-canary="MLO-2026-12-10-a4f620c7d4e7dcb9" aria-hidden="true">© MLO 2026-12-10 MLO-2026</span><div class="sheet">
+<body data-href-ru="trust.html" data-href-en="en/trust.html"><!-- QS-CANARY: MLO-2026-12-10-2c673f968f1fef93 --><span style="display:none" data-canary="MLO-2026-12-10-2c673f968f1fef93" aria-hidden="true">© MLO 2026-12-10 MLO-2026</span><div class="sheet">
 
   <div class="top">
     <div class="brand">
@@ -585,7 +585,25 @@
   </div>
 
 
-<div class="foot">
+  <div class="card" id="trust-live">
+    <span class="card-corner-bl"></span>
+    <h2>Trust score (живой)</h2>
+    <div id="trust-live-body" class="note">загрузка…</div>
+  </div>
+  <script>
+  (function(){
+    var el=document.getElementById('trust-live-body'); if(!el) return;
+    var path=(location.pathname.indexOf('/en/')>-1)?'../data/trust_score.json':'data/trust_score.json';
+    fetch(path).then(function(r){return r.json();}).then(function(d){
+      var s='Статус: '+d.status+' · прогнозов '+d.n_log+' · разрешено '+d.n_resolved;
+      if(d.status==='measured'){ s+=' · Brier '+d.brier+' · edge '+d.edge+' · hit '+d.hit_rate; }
+      else { s+=' · Brier не публикуется до исходов'; }
+      el.textContent=s;
+    }).catch(function(){ el.textContent='Формируется (нет исходов).'; });
+  })();
+  </script>
+
+  <div class="foot">
     <p>© 2026 ИВМ «Ланчестер–Осипов» · Права на оформление и тексты защищены · <a href="terms.html">Условия</a></p>
   
     <p>Контакт: braimstill@gmail.com · ИВМ «Ланчестер–Осипов» · не является инвестиционной рекомендацией</p>
