@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap — MPI «Lanchester–Osipov»</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem("ivm-flash-theme") || localStorage.getItem("ivm-theme");
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg:#0a0e0a;--panel:#1a2418;--panel2:#0f160e;--line:#2a3828;--line2:#1e2b1c;
+    --ink:#e8e8e8;--muted:#8a9e88;--dim:#566854;--accent:#c8a44d;--khaki:#4a7c3f;
+    --lime:#7ec44e;--warn:#ff6b57;--on-accent:#0a0e0a;--on-lime:#0a0e0a;--on-warn:#0a0e0a;
+    --glow1:rgba(200,164,77,.07);--glow2:rgba(74,124,63,.05);
+    --range:rgba(200,164,77,.18);--stamp-bg:rgba(255,107,87,.06);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme:dark;
+  }
+  :root[data-theme="light"] {
+    --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+    --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+    --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+    --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+    --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+  }
+  @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+    --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+    --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+    --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+    --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+    --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+  }}
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(200,164,77,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(200,164,77,.04) 1px,transparent 1px),
+      linear-gradient(rgba(200,164,77,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(200,164,77,.08) 1px,transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%,var(--glow1),transparent 60%),
+      radial-gradient(900px 400px at 95% 5%,var(--glow2),transparent 55%);
+    background-size:5px 5px,5px 5px,50px 50px,50px 50px,100% 100%,100% 100%;
+    color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  :root[data-theme="light"] body{
+    background-image:
+      linear-gradient(rgba(140,106,26,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,106,26,.03) 1px,transparent 1px),
+      linear-gradient(rgba(140,106,26,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,106,26,.06) 1px,transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%,var(--glow1),transparent 60%),
+      radial-gradient(900px 400px at 95% 5%,var(--glow2),transparent 55%);
+  }
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .sheet{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    padding-bottom:20px;margin-bottom:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);position:relative;}
+  .top::before,.top::after{content:"";position:absolute;bottom:-1px;width:32px;height:1px;background:var(--accent);}
+  .top::before{left:0}.top::after{right:0}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:38px;height:38px;border:1px solid var(--accent);border-radius:4px;position:relative;flex:none;background:var(--panel2);overflow:visible;}
+  .mark::before,.mark::after{content:"";position:absolute;background:var(--accent);}
+  .mark::before{left:7px;right:18px;top:18px;height:2px;transform:rotate(-28deg) translateY(-4px);transform-origin:left center;}
+  .mark::after{left:18px;right:7px;top:18px;height:2px;transform:rotate(28deg) translateY(4px);transform-origin:right center;opacity:.6;}
+  .mark-corner{position:absolute;border-color:var(--accent);border-style:solid;width:7px;height:7px;border-width:0;}
+  .mark-corner.tl{top:3px;left:3px;border-top-width:1px;border-left-width:1px}
+  .mark-corner.tr{top:3px;right:3px;border-top-width:1px;border-right-width:1px}
+  .mark-corner.bl{bottom:3px;left:3px;border-bottom-width:1px;border-left-width:1px}
+  .mark-corner.br{bottom:3px;right:3px;border-bottom-width:1px;border-right-width:1px}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+  .brand h1{margin:4px 0 0;font-size:20px;letter-spacing:.02em;font-weight:700}
+  .stamp{border:1px solid var(--warn);color:var(--warn);border-radius:3px;
+    padding:8px 12px 8px 32px;font:600 10px/1.3 var(--mono);letter-spacing:.14em;
+    text-transform:uppercase;max-width:280px;text-align:left;
+    transform:rotate(-1deg);background:var(--stamp-bg);position:relative;}
+  .stamp::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:8px;height:8px;border-radius:50%;background:var(--warn);animation:blink 1.4s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+  .bar-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    flex-wrap:wrap;margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line);position:relative;}
+  .bar-nav::after{content:"";position:absolute;bottom:-1px;left:0;width:48px;height:1px;background:var(--accent);}
+  .nav{display:flex;gap:16px;flex-wrap:wrap;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;}
+  .nav a{color:var(--muted)} .nav a:hover,.nav a[aria-current]{color:var(--accent)}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel);}
+  .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);padding:7px 11px;cursor:pointer;letter-spacing:.06em;}
+  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
+  .seg button:hover{color:var(--accent)}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
+    border:1px solid var(--line);border-radius:2px;padding:20px 22px;position:relative;overflow:visible;}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.7;}
+  .card.lime::before{background:var(--lime)} .card.khaki::before{background:var(--khaki)} .card.warn::before{background:var(--warn)}
+  .card::after{content:"";position:absolute;top:-1px;right:-1px;width:14px;height:14px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);}
+  .card.lime::after{border-color:var(--lime)} .card.khaki::after{border-color:var(--khaki)} .card.warn::after{border-color:var(--warn)}
+  .card-corner-bl{position:absolute;bottom:-1px;left:-1px;width:10px;height:10px;
+    border-bottom:1px solid var(--accent);border-left:1px solid var(--accent);pointer-events:none;}
+  .card.lime .card-corner-bl{border-color:var(--lime)} .card.khaki .card-corner-bl{border-color:var(--khaki)} .card.warn .card-corner-bl{border-color:var(--warn)}
+  .card h2{margin:0 0 12px;font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+  .card.lime h2{color:var(--lime)} .card.khaki h2{color:var(--khaki)} .card.warn h2{color:var(--warn)}
+  .card p{margin:0 0 10px} .card p:last-child{margin-bottom:0}
+
+  .lead{font-size:17px;line-height:1.45}
+  .note{font-size:12.5px;color:var(--muted)}
+
+  .divider{display:flex;align-items:center;gap:10px;margin:28px 0;
+    color:var(--dim);font:600 9px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;
+    background:repeating-linear-gradient(90deg,var(--line) 0,var(--line) 8px,transparent 8px,transparent 12px);}
+
+  table{width:100%;border-collapse:collapse;font:500 12.5px/1.4 var(--mono)}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top;}
+  th{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--panel2);border-bottom:1px solid var(--line);}
+  tr:hover td{background:rgba(200,164,77,.03)}
+
+  /* milestone timeline */
+  .timeline{margin:0;padding:0;list-style:none}
+  .tl-item{display:grid;grid-template-columns:120px 24px 1fr;gap:0 12px;margin-bottom:0;position:relative;}
+  .tl-item::before{content:"";position:absolute;left:144px;top:24px;bottom:-1px;width:1px;background:var(--line);}
+  .tl-item:last-child::before{display:none}
+  .tl-date{font:600 11px/1 var(--mono);color:var(--dim);padding-top:6px;text-align:right}
+  .tl-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);background:var(--panel2);margin-top:4px;flex:none;position:relative;z-index:1;}
+  .tl-dot.done{background:var(--lime);border-color:var(--lime)}
+  .tl-dot.active{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px rgba(200,164,77,.4)}
+  .tl-dot.future{border-color:var(--dim)}
+  .tl-body{padding:4px 0 20px}
+  .tl-title{font:600 13px/1.3 var(--mono);color:var(--ink);margin:0 0 4px}
+  .tl-desc{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
+
+  .status-done{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--lime);border:1px solid var(--lime);border-radius:3px;padding:1px 6px;white-space:nowrap}
+  .status-wip{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:1px 6px;white-space:nowrap}
+  .status-plan{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--dim);border:1px solid var(--dim);border-radius:3px;padding:1px 6px;white-space:nowrap}
+
+  .kpi{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 20px}
+  .kpi-cell{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:12px 18px;min-width:140px;position:relative;}
+  .kpi-cell::after{content:"";position:absolute;top:-1px;right:-1px;width:10px;height:10px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);}
+  .kpi-cell b{display:block;font:700 26px/1.1 var(--mono);color:var(--accent)}
+  .kpi-cell span{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+  .foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font:500 11.5px/1.5 var(--mono);position:relative;}
+  .foot::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:1px;background:var(--accent);}
+  .foot p{margin:0 0 5px}
+
+  @media print{
+    body{background:#fff;color:#111} .card{background:#fff;border-color:#ccc}
+    .card::before,.card::after{display:none} .stamp{color:#b33;border-color:#b33}
+    .stamp::before{display:none} a{color:#111} .bar-nav,.tools{display:none}
+  }
+</style>
+</head>
+<body data-href-ru="../roadmap.html" data-href-en="roadmap.html"><!-- QS-CANARY: MLO-2026-12-10-00e88afa23e80909 --><span style="display:none" data-canary="MLO-2026-12-10-00e88afa23e80909" aria-hidden="true">© MLO 2026-12-10 MLO-2026</span>
+<div class="sheet">
+
+  <!-- header -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <span class="mark-corner tl"></span><span class="mark-corner tr"></span>
+        <span class="mark-corner bl"></span><span class="mark-corner br"></span>
+      </div>
+      <div>
+        <div class="kicker">CMD · ROADMAP / plan</div>
+        <h1>Development plan</h1>
+      </div>
+    </div>
+    <div class="stamp">RESEARCH_ONLY<br>Not a forecast</div>
+  </div>
+
+  <!-- navigation -->
+  <div class="bar-nav">
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="../science.html">Science</a>
+      <a href="../references.html">References</a>
+      <a href="../commercial.html">Commercial</a>
+      <a href="roadmap.html" aria-current="page">Roadmap</a>
+      <a href="../monitor/index.html">Monitor</a>
+      <a href="../theatre/index.html">Theatres</a>
+      <a href="../profile/index.html">Country profile</a>
+    </nav>
+    <div class="tools">
+      <span class="seg" id="theme-switch" role="group" aria-label="Light / Dark">
+        <button type="button" data-theme-set="light">Light</button>
+        <button type="button" data-theme-set="dark">Dark</button>
+      </span>
+      <span class="seg" id="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-set="ru">RU</button>
+        <button type="button" data-lang-set="en">EN</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- intro -->
+  <div class="card lime" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Project status — December 2026</h2>
+    <p class="lead">Version 0.9 reached. Preparing to show experts and enter B2B pilots. The readiness criteria for version 1.0 are below.</p>
+    <p class="note">Page date: 08.12.2026 · Next milestone: Delphi panel by 22.01.2027 · Version 1.0 by 05.02.2027.</p>
+  </div>
+
+  <!-- kpi -->
+  <div class="kpi">
+    <div class="kpi-cell"><b>253</b><span>indicators in catalog</span></div>
+    <div class="kpi-cell"><b>40</b><span>pilot countries</span></div>
+    <div class="kpi-cell"><b>177</b><span>wide-set countries</span></div>
+    <div class="kpi-cell"><b>11</b><span>Word documents</span></div>
+    <div class="kpi-cell"><b>68</b><span>tests in CI</span></div>
+    <div class="kpi-cell"><b>7th</b><span>place among 15 organizations</span></div>
+  </div>
+
+  <div class="divider">MILESTONE 0.9 — DONE</div>
+
+  <!-- A1-A11 done -->
+  <div class="card khaki" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Stages A1–A11 — ready to show experts</h2>
+    <table>
+      <thead><tr><th>Stage</th><th>What was done</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>Automatic data checks: format, ranges, outliers, page copies</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>A2</td><td>"Report an error" button and feedback (GitHub Issues / email)</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>A3–A4</td><td>Model passport (numbers on the "For experts" page): catalog, imputation, classes, Sobol, AUC, monitor</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>A5</td><td>One-pagers (investor + military expert) and a 10-minute demo scenario (documents 10–11)</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>A6</td><td>Country passports: 25 key numbers with class, source, discrepancies and notes for 9 countries</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>A7</td><td>Terms of use for 17 source groups, table on the "For experts" page</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>A8</td><td>Wide set hidden until re-verification (verification P01: 50% &lt; 90% threshold)</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>A9</td><td>Pilot rating golden test (golden_pilot_2025.json), 68 tests in CI</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>A10</td><td>Monthly CI pipeline (on the 3rd), pull request with rating shifts</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>A11</td><td>Offer site with 20 cases, packages, demo, commercial concept (06.12.2026)</td><td><span class="status-done">DONE</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider">TIMELINE</div>
+
+  <!-- timeline -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Key project milestones</h2>
+    <ul class="timeline" style="margin-top:12px">
+
+      <li class="tl-item">
+        <div class="tl-date">Oct 2026</div>
+        <div class="tl-dot done" aria-label="Done"></div>
+        <div class="tl-body">
+          <div class="tl-title">Wide set — 177 countries <span class="status-done">DONE</span></div>
+          <div class="tl-desc">Pilot 40 + 137 new countries; automatic data checks; efficiency from open features; country passports; competitive ranking of 15 organizations (7th place).</div>
+        </div>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-date">Nov 2026</div>
+        <div class="tl-dot done" aria-label="Done"></div>
+        <div class="tl-body">
+          <div class="tl-title">Two calculation series, model passport <span class="status-done">DONE</span></div>
+          <div class="tl-desc">Core (154 indicators, class D 0.2%) and wide series (215, class D 31.8%). Model passport auto-generated. Leading indicators (25 pairs, 7 manual). Core code closed until v1.0.</div>
+        </div>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-date">06.12.2026</div>
+        <div class="tl-dot done" aria-label="Done"></div>
+        <div class="tl-body">
+          <div class="tl-title">Commercial concept accepted <span class="status-done">DONE</span></div>
+          <div class="tl-desc">Owner's decision: the model is built around client decisions, the rating is the entry layer. 20 commercial cases, 3 packages, financial hypothesis $5–15M/yr. Offer site rebuilt.</div>
+        </div>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-date">08.12.2026</div>
+        <div class="tl-dot active" aria-label="Now"></div>
+        <div class="tl-body">
+          <div class="tl-title">Science / References / Commercial / Roadmap pages <span class="status-wip">NOW</span></div>
+          <div class="tl-desc">Four new offer/ pages in terminal style: methodology with formulas, sources, commercial concept, roadmap. Navigation updated.</div>
+        </div>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-date">By 22.01.2027</div>
+        <div class="tl-dot future" aria-label="Planned"></div>
+        <div class="tl-body">
+          <div class="tl-title">Delphi panel — 7–10 experts <span class="status-plan">PLAN</span></div>
+          <div class="tl-desc">67 questions (M1–M9), two rounds, Cook calibration, medians and σ into the index. Result: class A data instead of class D for 67 indicators. Invitations sent.</div>
+        </div>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-date">By 05.02.2027</div>
+        <div class="tl-dot future" aria-label="Planned"></div>
+        <div class="tl-body">
+          <div class="tl-title">Version 1.0 <span class="status-plan">PLAN</span></div>
+          <div class="tl-desc">Expert panel completed; CDB90 preprint published on Zenodo with DOI; Forecast Record public; first B2B pilots sent.</div>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="divider">VERSION 1.0 READINESS CRITERIA</div>
+
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>10 "ready to show" criteria</h2>
+    <table>
+      <thead><tr><th>#</th><th>Criterion</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Core is reproducible in a clean venv (48 tests pass)</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>2</td><td>Pilot data verified by the automatic audit chain</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>3</td><td>Model passport is generated automatically, numbers are not hard-coded</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>4</td><td>All 11 Word documents build with one command (RU + EN)</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>5</td><td>Site opens on mobile without horizontal scroll</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>6</td><td>Public forecast log: P-001 fixed before the period</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>7</td><td>Source terms of use verified and published</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>8</td><td>Feedback form and "Report an error" button work</td><td><span class="status-done">DONE</span></td></tr>
+        <tr><td>9</td><td>Delphi expert panel completed (medians added to the index)</td><td><span class="status-plan">BY 22.01</span></td></tr>
+        <tr><td>10</td><td>CDB90 preprint published on Zenodo with DOI</td><td><span class="status-plan">BY 05.02</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider">PATH TO SECOND PLACE IN THE RANKING</div>
+
+  <div class="card khaki" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Path to position 2 (currently 7th)</h2>
+    <p>Among 15 military-power organizations and ratings, MPI is currently 7th (64 of 100 points). First place is ViEWS (82). After the plan — 2nd (78). Among military-power indexes — already first.</p>
+    <table>
+      <thead><tr><th>Criterion</th><th>Now</th><th>Ceiling without budget</th><th>What is needed</th></tr></thead>
+      <tbody>
+        <tr><td>Verification &amp; science</td><td style="color:var(--lime)">5/5</td><td>5/5</td><td>Already achieved</td></tr>
+        <tr><td>Transparency</td><td style="color:var(--lime)">4/5</td><td>5/5</td><td>Open the core code at version 1.0</td></tr>
+        <tr><td>Data &amp; coverage</td><td style="color:var(--accent)">3/5</td><td>4/5</td><td>Expert panel (67 indicators A instead of D)</td></tr>
+        <tr><td>Update frequency</td><td style="color:var(--accent)">3/5</td><td>4/5</td><td>Monthly CI → manual quarterly</td></tr>
+        <tr><td>Staff &amp; recognition</td><td style="color:var(--dim)">2/5</td><td>3/5</td><td>First publications and B2B pilots</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">The no-budget ceiling is about 78–80 points: we hit staff, frequency and closed IISS/Janes data. Top positions for Janes (87) and ACLED (80) require a team and paid data.</p>
+  </div>
+
+  <div class="divider">RISKS</div>
+
+  <div class="card warn">
+    <span class="card-corner-bl"></span>
+    <h2>Key risks and responses</h2>
+    <table>
+      <thead><tr><th>Risk</th><th>Probability</th><th>Response</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Experts do not answer the Delphi panel</td>
+          <td>Medium</td>
+          <td>Backup experts on the list; a 2-week delay is acceptable</td>
+        </tr>
+        <tr>
+          <td>GFP restricts data use</td>
+          <td>Medium</td>
+          <td>Owner's decision pending; alternative — IISS (paid) or Janes open part</td>
+        </tr>
+        <tr>
+          <td>First B2B pilot is delayed</td>
+          <td>High</td>
+          <td>Start with an academic / think-tank license ($25–100k); in parallel — scientific publications</td>
+        </tr>
+        <tr>
+          <td>Core code copied before v1.0</td>
+          <td>Low</td>
+          <td>On-site JS calculations are visible; fundamentally can't close without a server; protection — publication with DOI and date</td>
+        </tr>
+        <tr>
+          <td>Forecast P-001 is wrong</td>
+          <td>Medium</td>
+          <td>That is normal: the log's goal is honesty, not accuracy; misses are published</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <p>MPI «Lanchester–Osipov» · <a href="index.html">offer/index.html</a> · Contact: braimstill@gmail.com</p>
+    <p>RESEARCH_ONLY · Page date: 08.12.2026 · Not an investment recommendation</p>
+      <p>© 2026 MPI «Lanchester–Osipov» · All design and text rights reserved · <a href="terms.html">Terms and licenses</a></p>
+  </div>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-set]");
+    function paintTheme() {
+      var cur = root.getAttribute("data-theme") || "dark";
+      themeBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur)); });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeSet);
+        try { localStorage.setItem("ivm-flash-theme", b.dataset.themeSet); localStorage.setItem("ivm-theme", b.dataset.themeSet); } catch (e) {}
+        paintTheme();
+      });
+    });
+    paintTheme();
+    var langBtns = document.querySelectorAll("[data-lang-set]");
+    var curLang = document.documentElement.lang === "en" ? "en" : "ru";
+    langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
+        var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+        if (target) location.href = target;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
