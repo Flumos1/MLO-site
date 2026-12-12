@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science and method - MPI <Lanchester-Osipov></title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var t = localStorage.getItem("ivm-flash-theme") || localStorage.getItem("ivm-theme");
+      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg:       #0a0e0a;
+    --panel:    #1a2418;
+    --panel2:   #0f160e;
+    --line:     #2a3828;
+    --line2:    #1e2b1c;
+    --ink:      #e8e8e8;
+    --muted:    #8a9e88;
+    --dim:      #566854;
+    --accent:   #c8a44d;
+    --khaki:    #4a7c3f;
+    --lime:     #7ec44e;
+    --warn:     #ff6b57;
+    --on-accent:#0a0e0a;
+    --on-lime:  #0a0e0a;
+    --on-warn:  #0a0e0a;
+    --glow1:    rgba(200,164,77,.07);
+    --glow2:    rgba(74,124,63,.05);
+    --range:    rgba(200,164,77,.18);
+    --stamp-bg: rgba(255,107,87,.06);
+    --mono:     ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:     -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg:       #f4f5f0;
+    --panel:    #ffffff;
+    --panel2:   #eaece6;
+    --line:     #cdd5c8;
+    --line2:    #dde3d8;
+    --ink:      #141a12;
+    --muted:    #5a6e54;
+    --dim:      #7a8e74;
+    --accent:   #8c6a1a;
+    --khaki:    #3a6230;
+    --lime:     #4a8e1e;
+    --warn:     #c03a26;
+    --on-accent:#ffffff;
+    --on-lime:  #ffffff;
+    --on-warn:  #ffffff;
+    --glow1:    rgba(140,106,26,.06);
+    --glow2:    rgba(58,98,48,.04);
+    --range:    rgba(140,106,26,.15);
+    --stamp-bg: rgba(192,58,38,.05);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg:#f4f5f0;--panel:#ffffff;--panel2:#eaece6;--line:#cdd5c8;--line2:#dde3d8;
+      --ink:#141a12;--muted:#5a6e54;--dim:#7a8e74;--accent:#8c6a1a;--khaki:#3a6230;
+      --lime:#4a8e1e;--warn:#c03a26;--on-accent:#ffffff;--on-lime:#ffffff;--on-warn:#ffffff;
+      --glow1:rgba(140,106,26,.06);--glow2:rgba(58,98,48,.04);
+      --range:rgba(140,106,26,.15);--stamp-bg:rgba(192,58,38,.05);color-scheme:light;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(rgba(200,164,77,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,77,.04) 1px, transparent 1px),
+      linear-gradient(rgba(200,164,77,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,77,.08) 1px, transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%, var(--glow1), transparent 60%),
+      radial-gradient(900px 400px at 95% 5%, var(--glow2), transparent 55%);
+    background-size: 5px 5px, 5px 5px, 50px 50px, 50px 50px, 100% 100%, 100% 100%;
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  :root[data-theme="light"] body {
+    background-image:
+      linear-gradient(rgba(140,106,26,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,106,26,.03) 1px, transparent 1px),
+      linear-gradient(rgba(140,106,26,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,106,26,.06) 1px, transparent 1px),
+      radial-gradient(1200px 500px at 10% -5%, var(--glow1), transparent 60%),
+      radial-gradient(900px 400px at 95% 5%, var(--glow2), transparent 55%);
+  }
+  a { color: var(--accent); text-decoration: none }
+  a:hover { text-decoration: underline }
+  .sheet { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px }
+
+  .top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 18px; padding-bottom: 20px; margin-bottom: 20px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--line); position: relative;
+  }
+  .top::before, .top::after {
+    content: ""; position: absolute; bottom: -1px; width: 32px; height: 1px; background: var(--accent);
+  }
+  .top::before { left: 0 } .top::after { right: 0 }
+
+  .brand { display: flex; align-items: center; gap: 14px }
+  .mark {
+    width: 38px; height: 38px; border: 1px solid var(--accent); border-radius: 4px;
+    position: relative; flex: none; background: var(--panel2); overflow: visible;
+  }
+  .mark::before, .mark::after { content: ""; position: absolute; background: var(--accent); }
+  .mark::before { left: 7px; right: 18px; top: 18px; height: 2px; transform: rotate(-28deg) translateY(-4px); transform-origin: left center; }
+  .mark::after  { left: 18px; right: 7px; top: 18px; height: 2px; transform: rotate(28deg) translateY(4px); transform-origin: right center; opacity: .6; }
+  .mark-corner { position: absolute; border-color: var(--accent); border-style: solid; width: 7px; height: 7px; border-width: 0; }
+  .mark-corner.tl { top: 3px; left: 3px; border-top-width: 1px; border-left-width: 1px }
+  .mark-corner.tr { top: 3px; right: 3px; border-top-width: 1px; border-right-width: 1px }
+  .mark-corner.bl { bottom: 3px; left: 3px; border-bottom-width: 1px; border-left-width: 1px }
+  .mark-corner.br { bottom: 3px; right: 3px; border-bottom-width: 1px; border-right-width: 1px }
+
+  .kicker { font: 600 10px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  .brand h1 { margin: 4px 0 0; font-size: 20px; letter-spacing: .02em; font-weight: 700 }
+
+  .stamp {
+    border: 1px solid var(--warn); color: var(--warn); border-radius: 3px;
+    padding: 8px 12px 8px 32px; font: 600 10px/1.3 var(--mono); letter-spacing: .14em;
+    text-transform: uppercase; max-width: 280px; text-align: left;
+    transform: rotate(-1deg); background: var(--stamp-bg); position: relative;
+  }
+  .stamp::before {
+    content: ""; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 8px; height: 8px; border-radius: 50%; background: var(--warn);
+    animation: blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: .15 } }
+
+  .bar-nav {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    flex-wrap: wrap; margin: 0 0 24px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--line); position: relative;
+  }
+  .bar-nav::after {
+    content: ""; position: absolute; bottom: -1px; left: 0; width: 48px; height: 1px; background: var(--accent);
+  }
+  .nav { display: flex; gap: 16px; flex-wrap: wrap; font: 600 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .nav a { color: var(--muted) } .nav a:hover, .nav a[aria-current] { color: var(--accent) }
+  .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--panel); }
+  .seg button { border: 0; background: transparent; color: var(--muted); font: 600 11px/1 var(--mono); padding: 7px 11px; cursor: pointer; letter-spacing: .06em; }
+  .seg button[aria-pressed="true"] { background: var(--panel2); color: var(--ink) }
+  .seg button:hover { color: var(--accent) }
+
+  .grid { display: grid; gap: 16px }
+  .g2 { grid-template-columns: 1fr 1fr }
+  .g3 { grid-template-columns: repeat(3, 1fr) }
+  @media (max-width: 860px) { .g2, .g3 { grid-template-columns: 1fr } }
+
+  .card {
+    background: linear-gradient(160deg, var(--panel) 0%, var(--panel2) 100%);
+    border: 1px solid var(--line); border-radius: 2px; padding: 20px 22px;
+    position: relative; overflow: visible;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: .7;
+  }
+  .card.lime::before  { background: var(--lime) }
+  .card.khaki::before { background: var(--khaki) }
+  .card.warn::before  { background: var(--warn) }
+  .card::after {
+    content: ""; position: absolute; top: -1px; right: -1px;
+    width: 14px; height: 14px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent);
+  }
+  .card.lime::after  { border-color: var(--lime) }
+  .card.khaki::after { border-color: var(--khaki) }
+  .card.warn::after  { border-color: var(--warn) }
+  .card-corner-bl {
+    position: absolute; bottom: -1px; left: -1px; width: 10px; height: 10px;
+    border-bottom: 1px solid var(--accent); border-left: 1px solid var(--accent); pointer-events: none;
+  }
+  .card.lime .card-corner-bl  { border-color: var(--lime) }
+  .card.khaki .card-corner-bl { border-color: var(--khaki) }
+  .card.warn .card-corner-bl  { border-color: var(--warn) }
+  .card h2 { margin: 0 0 12px; font: 600 10px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  .card.lime h2  { color: var(--lime) }
+  .card.khaki h2 { color: var(--khaki) }
+  .card.warn h2  { color: var(--warn) }
+  .card p { margin: 0 0 10px }
+  .card p:last-child { margin-bottom: 0 }
+
+  .lead { font-size: 17px; line-height: 1.45 }
+  .note { font-size: 12.5px; color: var(--muted) }
+
+  .divider {
+    display: flex; align-items: center; gap: 10px; margin: 28px 0;
+    color: var(--dim); font: 600 9px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: ""; flex: 1; height: 1px;
+    background: repeating-linear-gradient(90deg, var(--line) 0, var(--line) 8px, transparent 8px, transparent 12px);
+  }
+
+  table { width: 100%; border-collapse: collapse; font: 500 12.5px/1.4 var(--mono) }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line2); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; background: var(--panel2); border-bottom: 1px solid var(--line); }
+  td.r, th.r { text-align: right }
+  tr:hover td { background: rgba(200,164,77,.03) }
+
+  /* формулы */
+  .formula-block {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 2px;
+    padding: 14px 18px; margin: 12px 0; font: 500 13.5px/1.7 var(--mono);
+    color: var(--ink); position: relative; overflow-x: auto;
+  }
+  .formula-block::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: .5;
+  }
+  .formula-block .fline { display: block; white-space: pre }
+  .formula-block .fcomment { color: var(--dim); font-size: 11.5px }
+
+  /* столпы */
+  .pillar-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px;
+  }
+  @media (max-width: 720px) { .pillar-row { grid-template-columns: repeat(2, 1fr) } }
+  .pillar {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 2px;
+    padding: 8px 10px; position: relative;
+  }
+  .pillar::after {
+    content: ""; position: absolute; top: -1px; right: -1px;
+    width: 6px; height: 6px; border-top: 1px solid var(--khaki); border-right: 1px solid var(--khaki);
+  }
+  .pillar .pname { font: 600 9px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin: 0 0 3px }
+  .pillar .pval  { font: 600 12px/1.3 var(--mono); color: var(--ink) }
+
+  /* kpi */
+  .kpi { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 20px }
+  .kpi-cell {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 2px;
+    padding: 12px 18px; min-width: 140px; position: relative;
+  }
+  .kpi-cell::after {
+    content: ""; position: absolute; top: -1px; right: -1px;
+    width: 10px; height: 10px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent);
+  }
+  .kpi-cell b { display: block; font: 700 26px/1.1 var(--mono); color: var(--accent) }
+  .kpi-cell span { font: 600 9.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim) }
+
+  .audit-row { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font: 500 12px/1.6 var(--mono); color: var(--muted); }
+  .audit-row b { color: var(--ink); font-weight: 600 }
+
+  .limit-list { margin: 10px 0 0; padding-left: 20px; font-size: 13px; color: var(--muted); line-height: 1.6 }
+  .limit-list li { margin: 0 0 5px }
+
+  .tag-new { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--lime); border: 1px solid var(--lime); border-radius: 3px; padding: 1px 6px; white-space: nowrap }
+  .tag-open { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 1px 6px; white-space: nowrap }
+  .tag-neg { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--warn); border: 1px solid var(--warn); border-radius: 3px; padding: 1px 6px; white-space: nowrap }
+
+  .foot { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font: 500 11.5px/1.5 var(--mono); position: relative; }
+  .foot::before { content: ""; position: absolute; top: -1px; left: 0; width: 48px; height: 1px; background: var(--accent); }
+  .foot p { margin: 0 0 5px }
+
+  @media print {
+    body { background: #fff; color: #111 }
+    .card { background: #fff; border-color: #ccc }
+    .card::before, .card::after { display: none }
+    .stamp { color: #b33; border-color: #b33 }
+    .stamp::before { display: none }
+    a { color: #111 }
+    .bar-nav, .tools { display: none }
+    .formula-block { background: #f5f5f5; border-color: #ccc }
+  }
+</style>
+</head>
+<body data-href-ru="../science.html" data-href-en="science.html"><!-- QS-CANARY: MLO-2026-12-10-6b302af385671c69 --><span style="display:none" data-canary="MLO-2026-12-10-6b302af385671c69" aria-hidden="true">© MLO 2026-12-10 MLO-2026</span>
+<div class="sheet">
+
+  <!-- header -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <span class="mark-corner tl"></span><span class="mark-corner tr"></span>
+        <span class="mark-corner bl"></span><span class="mark-corner br"></span>
+      </div>
+      <div>
+        <div class="kicker">CMD · SCIENCE / method</div>
+        <h1>Science and method</h1>
+      </div>
+    </div>
+    <div class="stamp">RESEARCH_ONLY<br>Not a forecast</div>
+  </div>
+
+  <!-- navigation -->
+  <div class="bar-nav">
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="science.html" aria-current="page">Science</a>
+      <a href="references.html">References</a>
+      <a href="commercial.html">Commercial</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="../monitor/index.html">Monitor</a>
+      <a href="../theatre/index.html">Theatres</a>
+      <a href="../profile/index.html">Country profile</a>
+    </nav>
+    <div class="tools">
+      <span class="seg" id="theme-switch" role="group" aria-label="Light / Dark">
+        <button type="button" data-theme-set="light">Light</button>
+        <button type="button" data-theme-set="dark">Dark</button>
+      </span>
+      <span class="seg" id="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-set="ru">RU</button>
+        <button type="button" data-lang-set="en">EN</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <div class="card lime" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>What we measure and how we prove it</h2>
+    <p class="lead">MPI Lanchester–Osipov is a verifiable index of the military potential of states. Every number comes with an interval, a source and a fixed calculation protocol. Misses are published.</p>
+    <p class="note">RESEARCH_ONLY. The index measures potential, not the outcome of a war. All formulas and parameters below come from the core code and the project's fixed protocols.</p>
+  </div>
+
+  <div class="divider">1 — PROBLEM STATEMENT</div>
+
+  <!-- problem -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Why existing assessments are unsatisfactory</h2>
+    <p>Most military power rankings add up "pieces": tanks, aircraft, budget — with constant opaque weights. This is mathematically wrong: combat power is proportional to <em>quality × size to the power α</em>, not a linear sum.</p>
+    <p>Three systemic problems:</p>
+    <table>
+      <thead><tr><th>Problem</th><th>Consequence</th><th>Our answer</th></tr></thead>
+      <tbody>
+        <tr><td>Weights are arbitrary or opaque</td><td>the result cannot be reproduced</td><td>formulas and parameters are open, fixed by protocol</td></tr>
+        <tr><td>No uncertainty intervals</td><td>place "7" is indistinguishable from "6" and "8"</td><td>Monte Carlo, 10,000 iterations, a rank interval</td></tr>
+        <tr><td>No testing on history</td><td>the model is not falsifiable</td><td>404 CDB90 battles, 10 wars of 2018–2025, misses open</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider">2 — METHOD</div>
+
+  <!-- method -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>253 indicators → 12 pillars → MPI</h2>
+    <p>The military potential index is built on three levels. Each indicator is assigned a role: <strong>N</strong> size (41), <strong>Q</strong> quality (57), <strong>M</strong> multiplier (35), <strong>S</strong> sustainability (81), <strong>P</strong> projection (13), <strong>G</strong> deterrence (11), <strong>C</strong> context (15).</p>
+    <div class="pillar-row">
+      <div class="pillar"><div class="pname">GRD</div><div class="pval">Land</div></div>
+      <div class="pillar"><div class="pname">AIR</div><div class="pval">Aviation</div></div>
+      <div class="pillar"><div class="pname">NAV</div><div class="pval">Navy</div></div>
+      <div class="pillar"><div class="pname">STR</div><div class="pval">Strategic</div></div>
+      <div class="pillar"><div class="pname">C4I</div><div class="pval">Comm. / Ctrl</div></div>
+      <div class="pillar"><div class="pname">PER</div><div class="pval">Personnel</div></div>
+      <div class="pillar"><div class="pname">ECO</div><div class="pval">Economy</div></div>
+      <div class="pillar"><div class="pname">IND</div><div class="pval">Industry</div></div>
+      <div class="pillar"><div class="pname">LOG</div><div class="pval">Logistics</div></div>
+      <div class="pillar"><div class="pname">GEO</div><div class="pval">Geography</div></div>
+      <div class="pillar"><div class="pname">ALL</div><div class="pval">Allies</div></div>
+      <div class="pillar"><div class="pname">GOV</div><div class="pval">Governance</div></div>
+    </div>
+    <p class="note" style="margin-top:12px">"Balanced" pillar weights: GRD 12, AIR 12, NAV 9, STR 8, C4I 8, PER 8, ECO 9, IND 9, LOG 7, GEO 6, ALL 6, GOV 6. Presets: conventional, protracted war, expeditionary, land Europe.</p>
+  </div>
+
+  <!-- Lanchester model -->
+  <div class="card khaki" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>The Lanchester–Helmbold combat model</h2>
+    <p>Lanchester's laws were formulated independently by M. P. Osipov (1915) and F. W. Lanchester (1916). The programme uses the generalised Helmbold form (1965) with a calibratable exponent α:</p>
+    <div class="formula-block">
+      <span class="fline">dA/dt = −a · A<sup style="font-size:10px">(1−α/2)</sup> · B<sup style="font-size:10px">(α/2)</sup> + r_A(t)</span>
+      <span class="fline">dB/dt = −b · B<sup style="font-size:10px">(1−α/2)</sup> · A<sup style="font-size:10px">(α/2)</sup> + r_B(t)</span>
+      <span class="fline fcomment">// invariant without reinforcements: b·A^α − a·B^α = const</span>
+      <span class="fline fcomment">// α = 1 → linear law; α = 2 → square law (N²)</span>
+    </div>
+    <p>On 404 CDB90 battles with an effectiveness adjustment: <strong>α = 0.98 [0.80; 1.18]</strong>. The square law (α = 2) is rejected. Default α = 1.0 (linear law); Monte Carlo 0.8–1.2.</p>
+    <p class="note">Pre-registered estimate: α = 0.65 [0.46; 0.84]. The value was fixed in a commit before the calculation and was not tuned to the known result.</p>
+  </div>
+
+  <div class="divider">3 — MATHEMATICS</div>
+
+  <!-- formulas -->
+  <div class="grid g2" style="margin-bottom:16px">
+
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Index and power</h2>
+      <p>Pillar aggregation by the CES formula:</p>
+      <div class="formula-block">
+        <span class="fline">MPI = (Σ ω · P<sup style="font-size:10px">ρ</sup>)<sup style="font-size:10px">1/ρ</sup></span>
+        <span class="fline fcomment">// ρ = 0.5; Monte Carlo range: 0.3–0.7</span>
+        <span class="fline fcomment">// ρ &lt; 0 — "weakest link" (substitution is worse than a sum)</span>
+      </div>
+      <p>Converting the index into conventional units of power:</p>
+      <div class="formula-block">
+        <span class="fline">M = exp(κ · MPI / 100)</span>
+        <span class="fline fcomment">// κ = 2.6·ln10 ≈ 6.0</span>
+        <span class="fline fcomment">// M may be summed, index scores may not</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Projection and coalitions</h2>
+      <p>Loss of power with distance (Boulding gradient):</p>
+      <div class="formula-block">
+        <span class="fline">MPI(D) = MPI · e<sup style="font-size:10px">−D/λ</sup></span>
+        <span class="fline fcomment">// D — distance from the nearest base</span>
+        <span class="fline fcomment">// λ — projection parameter (calibrated)</span>
+      </div>
+      <p>A coalition's contribution:</p>
+      <div class="formula-block">
+        <span class="fline">F = F_own + Σ ρ · s · F_j · e<sup style="font-size:10px">−D/λ</sup> · g(t−τ)</span>
+        <span class="fline fcomment">// ρ — reliability, s — force share, τ — delay</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="grid g2" style="margin-bottom:16px">
+
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Required force ratio</h2>
+      <div class="formula-block">
+        <span class="fline">R = (e_B · d / e_A)<sup style="font-size:10px">1/α</sup></span>
+        <span class="fline fcomment">// d — defence coefficient</span>
+        <span class="fline fcomment">// d = 1.0 (prepared); d = 1.3 (hasty)</span>
+        <span class="fline fcomment">// d_war RUS/UKR = 1.7 (per Oryx 2024–2025)</span>
+      </div>
+      <p class="note">With α = 1 and d = 3 the classic "3 : 1" rule follows. With α = 2 (square law) 1.73 : 1 suffices.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-corner-bl"></span>
+      <h2>Sensitivity analysis (Sobol)</h2>
+      <p>The contribution of each pillar and indicator to the variance of the final score is estimated by the Sobol method:</p>
+      <div class="formula-block">
+        <span class="fline">S_i = Var[E(Y|X_i)] / Var(Y)</span>
+        <span class="fline fcomment">// S_i — first order (main effect)</span>
+        <span class="fline fcomment">// S_T — total (including interactions)</span>
+      </div>
+      <p class="note">Answers the question: which pillar or indicator affects a country's score and rank the most.</p>
+    </div>
+
+  </div>
+
+  <div class="divider">4 — DATA</div>
+
+  <!-- data -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>253 indicators — 12 pillars — 17 source groups</h2>
+    <div class="kpi">
+      <div class="kpi-cell"><b>253</b><span>indicators in catalog</span></div>
+      <div class="kpi-cell"><b>215</b><span>in the index composition</span></div>
+      <div class="kpi-cell"><b>40</b><span>pilot countries</span></div>
+      <div class="kpi-cell"><b>177</b><span>wide-set countries</span></div>
+      <div class="kpi-cell"><b>2015–2025</b><span>historical series</span></div>
+    </div>
+    <table>
+      <thead><tr><th>Class</th><th>Description</th><th>Share in the index</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong></td><td>Primary public sources (SIPRI, IMF, CoW NMC, V-Dem, GFP)</td><td>the main part</td></tr>
+        <tr><td><strong>B</strong></td><td>Verified OSINT data (Oryx, WarSpotting, open part of Janes)</td><td>equipment and losses</td></tr>
+        <tr><td><strong>C</strong></td><td>Expert estimates and surveys (WIN/Gallup, WVS)</td><td>morale and will indicators</td></tr>
+        <tr><td><strong>D</strong></td><td>AI estimates — only in the extended series, labelled separately</td><td>31.8% of the extended series; 0.2% of the core</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">Since 21.11.2026 the index is computed in two series: the published core (154 indicators, class D 0.2%) and the extended series (215 indicators, class D 31.8%, labelled separately).</p>
+  </div>
+
+  <div class="divider">5 — VALIDATION</div>
+
+  <!-- validation -->
+  <div class="card lime" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Three levels of testing</h2>
+    <div class="kpi">
+      <div class="kpi-cell"><b>404</b><span>CDB90 battles</span></div>
+      <div class="kpi-cell"><b>10</b><span>wars of 2018–2025</span></div>
+      <div class="kpi-cell"><b>0.96</b><span>flashpoint monitor AUC</span></div>
+      <div class="kpi-cell"><b>0.125</b><span>size AUC</span></div>
+    </div>
+    <table>
+      <thead><tr><th>Level</th><th>What was tested</th><th>Result</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Combat law (CDB90)</td>
+          <td>α on 404 battles of 1900–1973 with an effectiveness adjustment</td>
+          <td>α = 0.98 [0.80; 1.18]; the square law (α = 2) is rejected</td>
+          <td><span class="tag-new">MEASURED</span></td>
+        </tr>
+        <tr>
+          <td>Forecast on wars</td>
+          <td>10 wars of 2018–2025, hindcasts fixed before outcomes were published</td>
+          <td>Results in the open forecast log; misses published</td>
+          <td><span class="tag-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td>Flashpoint monitor</td>
+          <td>Ordinal index against actual out-of-sample conflicts</td>
+          <td>AUC 0.96; size does not predict the outcome better than chance (AUC 0.125)</td>
+          <td><span class="tag-new">MEASURED</span></td>
+        </tr>
+        <tr>
+          <td>Onset of wars</td>
+          <td>Does the MPI predict the onset of war?</td>
+          <td>No better than an even chance — a negative result published</td>
+          <td><span class="tag-neg">NEGATIVE</span></td>
+        </tr>
+        <tr>
+          <td>Rate of advance</td>
+          <td>R² of the force ratio against the rate of advance per CDB90</td>
+          <td>R² = 0.013 (out of sample) — the ratio does not predict the rate</td>
+          <td><span class="tag-neg">NEGATIVE</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">Negative results are not bugs. They show the limits of applicability and make the positive results more reliable.</p>
+  </div>
+
+  <div class="divider">6 — SCIENTIFIC NOVELTY</div>
+
+  <!-- novelty -->
+  <div class="card" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>What is tested and possibly new</h2>
+    <p class="note" style="margin-bottom:12px">Not new: a Lanchester index (Osipov 1915, TENET); drones as a third force (Gogerty 2026); equations from Oryx (Chung &amp; Jeong 2024); intelligence and morale in the equations (Deitchman, Shaffer, Shumov, AKM 2021).</p>
+    <table>
+      <thead><tr><th>#</th><th>Possibly new</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Index → power (M = exp(κ·MPI)) with out-of-sample testing on wars under a protocol fixed <em>before</em> the calculation; a negative result published</td>
+          <td><span class="tag-new">DONE</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>α ≈ 1 after the effectiveness adjustment on CDB90; a "law between the linear and the square" — possibly a consequence of the qualitatively stronger side attacking</td>
+          <td><span class="tag-new">MEASURED</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>War's d from the equipment loss ratio; model error σ calibrated on 10 wars</td>
+          <td><span class="tag-new">MEASURED</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>The hypothesis "drone production decides" — tested out of sample, fixed by protocol. Result: not confirmed (a new negative result)</td>
+          <td><span class="tag-neg">TESTED</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- comparison with competitors -->
+  <div class="card khaki" style="margin-bottom:16px">
+    <span class="card-corner-bl"></span>
+    <h2>Three criteria other indices lack</h2>
+    <div class="grid g3" style="margin-top:4px">
+      <div>
+        <p><strong style="color:var(--lime)">1. Reproducibility</strong></p>
+        <p class="note">A run registry, one command, a fixed protocol. GFP and CINC do not publish their formula or change it without documentation.</p>
+      </div>
+      <div>
+        <p><strong style="color:var(--lime)">2. Statistics</strong></p>
+        <p class="note">Out-of-sample testing, 90% intervals, Sobol indices, model error σ. Without intervals, place "7" is indistinguishable from "6".</p>
+      </div>
+      <div>
+        <p><strong style="color:var(--lime)">3. Outcomes</strong></p>
+        <p class="note">404 CDB90 battles, 10 wars, misses published. Indices not tested on history are not falsifiable.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">7 — LIMITATIONS</div>
+
+  <!-- limitations -->
+  <div class="card warn">
+    <span class="card-corner-bl"></span>
+    <h2>What the MPI does not claim</h2>
+    <ul class="limit-list">
+      <li>The MPI measures <em>potential</em>, not actual readiness, combat effectiveness or the outcome of an operation.</li>
+      <li>The model does not account for: surprise, intelligence, morale and psychological state, logistics bottlenecks, political constraints, third parties.</li>
+      <li>The coefficients are non-stationary: α depends on the level of combat, the type of weapon and the way forces are counted.</li>
+      <li>Data on quality and readiness are closed — some indicators are estimated from available proxies with an explicit error.</li>
+      <li>Nuclear deterrence is not added to conventional forces: it is a threshold, not a term.</li>
+      <li>The model describes asymmetric and hybrid conflicts poorly.</li>
+      <li>Do not use it for investment, insurance or military-planning decisions without independent expertise.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <p>MPI Lanchester–Osipov · <a href="index.html">offer/index.html</a> · Contact: braimstill@gmail.com</p>
+    <p>RESEARCH_ONLY · Not a forecast · Not an investment recommendation</p>
+    <p>© 2026 MPI Lanchester–Osipov · All rights to the design and texts reserved · <a href="terms.html">Terms and licences</a></p>
+  </div>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtns = document.querySelectorAll("[data-theme-set]");
+    function paintTheme() {
+      var cur = root.getAttribute("data-theme") || "dark";
+      themeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur));
+      });
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.setAttribute("data-theme", b.dataset.themeSet);
+        try { localStorage.setItem("ivm-flash-theme", b.dataset.themeSet); localStorage.setItem("ivm-theme", b.dataset.themeSet); } catch (e) {}
+        paintTheme();
+      });
+    });
+    paintTheme();
+    var langBtns = document.querySelectorAll("[data-lang-set]");
+    var curLang = document.documentElement.lang === "en" ? "en" : "ru";
+    langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langSet === curLang));
+      b.addEventListener("click", function () {
+        try { localStorage.setItem("ivm-lang", b.dataset.langSet); } catch (e) {}
+        var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+        if (target) location.href = target;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
