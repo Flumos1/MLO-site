@@ -3,7 +3,7 @@
  "kind": "country",
  "license": "CC BY 4.0",
  "attribution": "ИВМ Ланчестера–Осипова, https://flumos1.github.io/MLO-site/",
- "generated": "2026-12-08",
+ "generated": "2026-12-15",
  "iso3": "AFG",
  "data": {
   "pilot40": {
@@ -30,7 +30,7 @@
     "STR": 0.0,
     "C4I": 1.75,
     "PER": 37.61,
-    "ECO": 22.03,
+    "ECO": 22.04,
     "IND": 5.05,
     "LOG": 13.59,
     "GEO": 39.33,
