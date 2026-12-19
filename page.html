@@ -3003,6 +3003,11 @@ function renderCompetitors() {
   const w = cmpWeights(), sw = w.reduce((a, b) => a + b, 0) || 1;
   const tot = (s) => s.reduce((a, v, i) => a + (v / 5) * w[i], 0) / sw * 100;
   const rows = CMP.orgs.map((o) => ({ o, t: tot(o.scores) })).sort((a, b) => b.t - a.t);
+  const rankOf = (r) => {
+    const equal = rows.filter((x) => Math.abs(x.t - r.t) < 1e-9);
+    const first = rows.indexOf(equal[0]) + 1;
+    return equal.length > 1 ? `${first}–${first + equal.length - 1}` : `${first}`;
+  };
   $("cmp2-note").textContent = (LANG === "en" ? CMP.note_en : CMP.note) + " " + L(`Обновлено ${CMP.updated}.`, `Updated ${CMP.updated}.`);
   document.querySelectorAll("#cmp2-preset button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === cmpUI.preset)));
   $("cmp2-sliders").hidden = cmpUI.preset !== "custom";
@@ -3013,9 +3018,9 @@ function renderCompetitors() {
     }));
   }
   $("cmp2-head").innerHTML = `<tr><th class="num">#</th><th>${L("Структура", "Organisation")}</th>${CMP.criteria.map((c, i) => `<th class="num" title="${esc(LANG === "en" ? c.en : c.ru)} · ${L("вес", "weight")} ${w[i]}">${CMP_SHORT[c.id][LANG === "en" ? 1 : 0]}<br><span class="muted">${w[i]}</span></th>`).join("")}<th class="num">${L("Итог", "Total")}</th><th></th></tr>`;
-  $("cmp2-rank").innerHTML = rows.map((r, i) => `<tr class="${r.o.self ? "self" : ""}${r.o.plan ? " plan" : ""}"><td class="num">${i + 1}</td><td>${esc(cmpL(r.o, "name"))}${r.o.country ? ` <span class="muted small">${r.o.country}</span>` : ""}</td>` +
+  $("cmp2-rank").innerHTML = rows.map((r, i) => `<tr class="${r.o.self ? "self" : ""}${r.o.plan ? " plan" : ""}"><td class="num">${rankOf(r)}</td><td>${esc(cmpL(r.o, "name"))}${r.o.country ? ` <span class="muted small">${r.o.country}</span>` : ""}</td>` +
     r.o.scores.map((v) => `<td class="num sc" style="--v:${v}">${v}</td>`).join("") + `<td class="num"><b>${fmt(r.t, 0)}</b></td><td><div class="tbar"><i style="width:${r.t.toFixed(1)}%"></i></div></td></tr>`).join("");
-  const now = rows.findIndex((r) => r.o.id === "ivm_now") + 1, plan = rows.findIndex((r) => r.o.id === "ivm_plan") + 1;
+  const now = rankOf(rows.find((r) => r.o.id === "ivm_now")), plan = rankOf(rows.find((r) => r.o.id === "ivm_plan"));
   $("cmp2-summary").textContent = L(`При этих весах ИВМ сейчас — ${now}-е место из ${rows.length}, после плана — ${plan}-е. Рейтинг зависит от весов: исследователю важнее проверка и прозрачность, заказчику — данные, штат и узнаваемость.`,
     `With these weights the MPI ranks ${now} of ${rows.length} now and ${plan} after the plan. The ranking depends on the weights: a researcher values testing and transparency, a client values data, staff and recognition.`);
   const counts = {}; CMP.matrix.forEach((m) => { counts[m.res] = (counts[m.res] || 0) + 1; });
