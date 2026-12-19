@@ -3,9 +3,9 @@
  "kind": "forecast-log",
  "license": "CC BY 4.0",
  "attribution": "ИВМ Ланчестера–Осипова, https://flumos1.github.io/MLO-site/",
- "generated": "2026-12-15",
+ "generated": "2026-12-19",
  "data": {
-  "updated": "2026-11-14",
+  "updated": "2026-12-19",
   "rule": "Прогноз фиксируется коммитом до проверяемого периода; протокол не меняется после расчёта; результат публикуется в любом случае, в том числе промах.",
   "rule_en": "A forecast is fixed by a commit before the period under test; the protocol does not change after the calculation; the result is published in any case, including a miss.",
   "entries": [
@@ -60,9 +60,9 @@
     "fixed": "2026-11-10",
     "commit": "c8be38c",
     "resolves": "2026-12-16",
-    "status": "pending",
-    "ru_note": "27 единиц, 80% интервал 17–43; проверка по снимкам data/pilot/snapshots/losses_2026-12-07/14.json (tools/snapshot_losses.py); поток — core/lanmil/forecast_stream.py, скоринг — python core/forecast_stream.py --score.",
-    "en_note": "27 units, 80% interval 17–43; scored from data/pilot/snapshots/losses_2026-12-07/14.json; stream module core/lanmil/forecast_stream.py."
+    "status": "scored",
+    "ru_note": "Факт: 2 (Oryx RUS 24 363 → 24 365; UKR 12 428 без изменений), период 7–14.12.2026. Прогноз 27 [17–43] не покрыт: interval score 176, |ln(факт/прогноз)| 2,60. Оценка 15.12.2026, опубликовано 19.12.2026 после слияния PR #19. Значение 2 требует проверки на задержку обновления Oryx; по протоколу первое доступное значение не переписывается.",
+    "en_note": "Observed: 2 (Oryx RUS 24,363 → 24,365; UKR 12,428 unchanged), period 7–14 Dec 2026. Forecast 27 [17–43] missed: interval score 176, |ln(observed/forecast)| 2.60. Scored 15 Dec 2026, published 19 Dec 2026 after PR #19 merge. The value 2 needs a source-lag check; under the protocol the first available value is not revised."
    },
    {
     "id": "П-005",
