@@ -533,7 +533,7 @@
   }
 </style>
 </head>
-<body data-href-ru="../demo.html" data-href-en="demo.html"><!-- QS-CANARY: MLO-2026-12-10-576c0d87626e8d3a --><span style="display:none" data-canary="MLO-2026-12-10-576c0d87626e8d3a" aria-hidden="true">© MLO 2026-12-10 MLO-2026</span><div class="sheet">
+<body data-href-ru="../demo.html" data-href-en="demo.html"><style id="eco-global-style">.ecosystem-global{position:sticky;top:0;z-index:999;display:flex;gap:5px;flex-wrap:wrap;padding:7px 2%;background:rgba(5,12,24,.95);border-bottom:1px solid #31516d;backdrop-filter:blur(12px)}.ecosystem-global a{color:#b9d8eb;text-decoration:none;border:1px solid #31516d;border-radius:999px;padding:4px 9px;font:600 10px system-ui;transition:.2s}.ecosystem-global a:hover{color:#fff;background:#16506d;transform:translateY(-2px)}</style><nav class="ecosystem-global" aria-label="Research ecosystem"><a href="https://flumos1.github.io/Research-Systems/">Портал</a><a href="https://flumos1.github.io/MLO-site/">ИВМ</a><a href="https://flumos1.github.io/Word-economic-model-/">AMFE</a><a href="https://flumos1.github.io/DREAM-site/">DREAM</a><a href="https://flumos1.github.io/QuoteSpring/">QuoteSpring</a><a href="https://flumos1.github.io/QuoteSpring-Data-Terminal/">Data Terminal</a><a href="https://flumos1.github.io/Data-Catalog/">Catalog</a><a href="https://flumos1.github.io/MLO-Conflict-Map/">Conflict Map</a></nav><!-- QS-CANARY: MLO-2026-12-10-576c0d87626e8d3a --><span style="display:none" data-canary="MLO-2026-12-10-576c0d87626e8d3a" aria-hidden="true">© MLO 2026-12-10 MLO-2026</span><div class="sheet">
 
   <div class="top">
     <div class="brand">
@@ -635,5 +635,52 @@
     });
   })();
 </script>
-</body>
+<script id="eco-prefs">(function(){try{
+var SITE='ivm',HOME='/MLO-site/',root=document.documentElement;
+function curTheme(){var t=root.getAttribute('data-theme');if(t==='light'||t==='dark')return t;try{if(root.classList&&root.classList.contains('light'))return 'light';}catch(e){}return 'dark';}
+function curLang(){
+ if(SITE==='quotespring'){var b=document.querySelector('#lang');if(b){var x=(b.textContent||'').trim().toUpperCase();return (x==='EN'||x==='')?'ru':'en';}}
+ var h=(root.lang||'').toLowerCase().slice(0,2);return h==='en'?'en':'ru';
+}
+function setThemeTo(target){
+ if(curTheme()===target)return;
+ if(SITE==='amfe'){var b=document.querySelector('.theme-toggle');if(b){b.click();if(curTheme()!==target){b.click();}}else{root.setAttribute('data-theme',target);}try{localStorage.setItem('amfe-theme',target)}catch(e){}return;}
+ if(SITE==='ivm'){var b2=document.querySelector('#theme-switch button[data-v="'+target+'"]');if(b2){b2.click();}else root.setAttribute('data-theme',target);return;}
+ if(SITE==='dream'){var b3=document.querySelector('#theme-switch [data-theme-set="'+target+'"]');if(b3){b3.click();}else root.setAttribute('data-theme',target);return;}
+ var tb=document.querySelector('#theme');
+ if(tb){tb.click();if(curTheme()!==target){tb.click();}}else root.setAttribute('data-theme',target);
+}
+function setLangTo(target){
+ if(target===curLang())return;
+ if(SITE==='amfe'){
+  var a=document.querySelector('a[hreflang="'+target+'"]');
+  if(a&&a.getAttribute('href')){try{var u=new URL(a.href,location.href);u.search=location.search;location.replace(u.toString());}catch(e){}}
+  return;
+ }
+ if(SITE==='ivm'){var b=document.querySelector('#lang-switch button[data-v="'+target+'"]');if(b)b.click();return;}
+ if(SITE==='dream'){var d=document.querySelector('#lang-switch [data-lang-set="'+target+'"]');if(d)d.click();return;}
+ if(SITE==='quotespring'){
+  if(location.pathname.indexOf('/en/')!==-1){if(target==='ru'){try{var u2=new URL('../index.html',location.href);u2.search=location.search;location.replace(u2.toString());}catch(e){}}return;}
+  var qb=document.querySelector('#lang');if(qb)qb.click();return;
+ }
+ var lb=document.querySelector('#lang');
+ if(lb){lb.click();if(curLang()!==target){lb.click();}}
+}
+try{
+ var q=new URLSearchParams(location.search);
+ var t=q.get('eco_theme');if(t==='light'||t==='dark')setThemeTo(t);
+ var l=q.get('eco_lang');if(l==='ru'||l==='en')setLangTo(l);
+}catch(e){}
+document.addEventListener('click',function(e){
+ try{
+  var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+  var u=new URL(a.getAttribute('href'),location.href);
+  if(u.origin!=='https://flumos1.github.io')return;
+  if(u.pathname.indexOf(HOME)===0)return;
+  var ct=curTheme(),cl=curLang();
+  u.searchParams.set('eco_theme',ct);u.searchParams.set('eco_lang',cl);
+  a.setAttribute('href',u.toString());
+ }catch(e){}
+},true);
+}catch(e){}})();</script></body>
 </html>
